@@ -10,20 +10,23 @@
   <style>
     :root {
       --bg-page: #ffffff;
-      --bg-studio: #f5f5f4;
-      --bg-studio-hover: #ececea;
-      --bg-ink: #0f0f10;
-      --bg-ink-soft: #1a1a1c;
-      --text-main: #0f0f10;
-      --text-muted: #66666b;
-      --text-subtle: #8c8c91;
-      --border: #e5e5e3;
-      --border-strong: #c8c8c4;
-      --accent: #d97706;
-      --accent-bright: #eab308;
+      --bg-studio: #faf7f2;
+      --bg-studio-hover: #f2ece1;
+      --bg-ink: #3b1a08;
+      --bg-ink-soft: #4e250f;
+      --brand-brown: #5c2e14;
+      --brand-maroon: #7a1c24;
+      --brand-maroon-soft: #fdf2f2;
+      --text-main: #22120a;
+      --text-muted: #635147;
+      --text-subtle: #8c7a6f;
+      --border: #e7dfd5;
+      --border-strong: #cfc2b2;
+      --accent: #7a1c24;
+      --accent-bright: #f5b81d;
       --accent-tint: #fef3c7;
       --success: #15803d;
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --radius: 2px;
       --radius-md: 4px;
       --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -144,10 +147,10 @@
       border-bottom: 2px solid transparent;
       transition: color 0.18s, border-color 0.18s;
     }
-    .nav-link:hover { color: var(--text-main); }
+    .nav-link:hover { color: var(--brand-maroon); }
     .nav-link.active {
-      color: var(--text-main);
-      border-bottom-color: var(--text-main);
+      color: var(--brand-brown);
+      border-bottom-color: var(--brand-maroon);
     }
 
     .nav-actions {
@@ -204,11 +207,11 @@
       text-transform: uppercase;
       transition: border-color 0.18s, background 0.18s;
     }
-    .icon-btn:hover { border-color: var(--text-main); }
+    .icon-btn:hover { border-color: var(--brand-brown); }
     .icon-btn.wish-filtered {
-      background: var(--text-main);
+      background: var(--brand-maroon);
       color: #ffffff;
-      border-color: var(--text-main);
+      border-color: var(--brand-maroon);
     }
     .icon-btn.wish-filtered .badge-count {
       background: #ffffff;
@@ -234,7 +237,7 @@
       color: #ffffff;
       border-color: var(--bg-ink);
     }
-    .cart-cta:hover { background: #262629; border-color: #262629; }
+    .cart-cta:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
     .cart-cta .badge-count {
       background: var(--accent-bright);
       color: var(--bg-ink);
@@ -339,7 +342,7 @@
       gap: 8px;
       height: 46px;
       padding: 0 24px;
-      background: var(--bg-ink);
+      background: var(--brand-brown);
       color: #ffffff;
       border-radius: var(--radius);
       font-family: var(--font-display);
@@ -349,7 +352,7 @@
       text-transform: uppercase;
       transition: background 0.18s, transform 0.18s;
     }
-    .btn-primary-solid:hover { background: #262629; }
+    .btn-primary-solid:hover { background: var(--brand-maroon); }
 
     .btn-outline-solid {
       display: inline-flex;
@@ -359,18 +362,18 @@
       height: 46px;
       padding: 0 22px;
       background: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--text-main);
+      color: var(--brand-brown);
+      border: 1px solid var(--brand-brown);
       border-radius: var(--radius);
       font-family: var(--font-display);
       font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      transition: background 0.18s, color 0.18s;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
     .btn-outline-solid:hover {
-      background: var(--bg-ink);
+      background: var(--brand-brown);
       color: #ffffff;
     }
 
@@ -478,7 +481,7 @@
       top: 10px;
       left: 10px;
       z-index: 2;
-      background: var(--bg-ink);
+      background: var(--brand-maroon);
       color: #ffffff;
       font-family: var(--font-display);
       font-size: 0.64rem;
@@ -542,16 +545,16 @@
     }
     .stage-btn-add {
       background: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--text-main);
+      color: var(--brand-brown);
+      border: 1px solid var(--brand-brown);
     }
     .stage-btn-add:hover { background: var(--bg-studio); }
     .stage-btn-buy {
-      background: var(--bg-ink);
+      background: var(--brand-brown);
       color: #ffffff;
-      border: 1px solid var(--bg-ink);
+      border: 1px solid var(--brand-brown);
     }
-    .stage-btn-buy:hover { background: #262629; }
+    .stage-btn-buy:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
 
     .stage-dots {
       display: flex;
@@ -566,7 +569,7 @@
       background: var(--border);
       transition: background 0.2s;
     }
-    .stage-dot.active { background: var(--bg-ink); }
+    .stage-dot.active { background: var(--brand-maroon); }
 
     /* ---------------- Quick Drop Marquee Strip ---------------- */
     .trending-feed-section {
@@ -780,7 +783,7 @@
       flex-direction: column;
       transition: border-color 0.2s var(--ease);
     }
-    .product-card:hover { border-color: var(--text-main); }
+    .product-card:hover { border-color: var(--brand-brown); }
 
     .card-media {
       position: relative;
@@ -840,10 +843,10 @@
       color: var(--text-main);
       transition: border-color 0.16s, background 0.16s, color 0.16s;
     }
-    .circle-action:hover { border-color: var(--text-main); }
+    .circle-action:hover { border-color: var(--brand-brown); color: var(--brand-maroon); }
     .circle-action.wish-active {
-      background: var(--bg-ink);
-      border-color: var(--bg-ink);
+      background: var(--brand-maroon);
+      border-color: var(--brand-maroon);
       color: #ffffff;
     }
 
@@ -901,8 +904,9 @@
       font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.05em;
-      color: var(--success);
-      background: #dcfce7;
+      color: var(--brand-maroon);
+      background: var(--brand-maroon-soft);
+      border: 1px solid rgba(122, 28, 36, 0.18);
       padding: 3px 6px;
       border-radius: var(--radius);
     }
@@ -1021,21 +1025,22 @@
     }
     .btn-add-cart {
       background: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--text-main);
+      color: var(--brand-brown);
+      border: 1px solid var(--brand-brown);
     }
     .btn-add-cart:hover { background: var(--bg-studio); }
     .btn-buy-now {
-      background: var(--bg-ink);
+      background: var(--brand-brown);
       color: #ffffff;
-      border: 1px solid var(--bg-ink);
+      border: 1px solid var(--brand-brown);
     }
-    .btn-buy-now:hover { background: #262629; }
+    .btn-buy-now:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
 
     /* ---------------- Starter Bundle Banner ---------------- */
     .bundle-banner {
       margin-top: 64px;
-      background: var(--bg-ink);
+      background: linear-gradient(135deg, var(--bg-ink) 0%, #4e2212 60%, var(--brand-maroon) 100%);
+      border-top: 3px solid var(--accent-bright);
       color: #ffffff;
       border-radius: var(--radius-md);
       padding: 36px;
@@ -1062,7 +1067,7 @@
       margin-bottom: 10px;
     }
     .bundle-sub {
-      color: #a1a1aa;
+      color: #e7dfd5;
       font-size: 0.9rem;
       margin-bottom: 20px;
       max-width: 44ch;
@@ -1083,7 +1088,7 @@
     .bundle-mrp {
       font-size: 1rem;
       text-decoration: line-through;
-      color: #71717a;
+      color: #cbbba9;
       font-variant-numeric: tabular-nums;
     }
     .bundle-off {
@@ -1133,8 +1138,8 @@
       gap: 10px;
     }
     .bundle-thumb {
-      background: #1a1a1c;
-      border: 1px solid #2b2b2f;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: var(--radius);
       padding: 10px;
       text-align: center;
@@ -1151,7 +1156,7 @@
       display: block;
       font-size: 0.72rem;
       font-weight: 600;
-      color: #d4d4d8;
+      color: #f5efe6;
     }
 
     /* ---------------- Collections Strip ---------------- */
@@ -1173,7 +1178,7 @@
       transition: border-color 0.18s, background 0.18s;
     }
     .collection-card:hover {
-      border-color: var(--text-main);
+      border-color: var(--brand-brown);
       background: #ffffff;
     }
     .collection-num {
@@ -1210,7 +1215,8 @@
     /* ---------------- Footer ---------------- */
     footer {
       background: var(--bg-ink);
-      color: #d4d4d8;
+      border-top: 3px solid var(--brand-maroon);
+      color: #e7dfd5;
       padding: 52px 24px 28px;
     }
     .footer-inner {
@@ -1220,7 +1226,7 @@
       grid-template-columns: 1.5fr 1fr 1fr 1fr;
       gap: 32px;
       padding-bottom: 36px;
-      border-bottom: 1px solid #27272a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .footer-brand-name {
       font-family: var(--font-display);
@@ -1242,7 +1248,7 @@
     .footer-col a, .footer-col p {
       display: block;
       font-size: 0.82rem;
-      color: #a1a1aa;
+      color: #d6c8b8;
       margin-bottom: 8px;
     }
     .footer-col a:hover { color: #ffffff; }
@@ -1255,7 +1261,7 @@
       flex-wrap: wrap;
       gap: 10px;
       font-size: 0.74rem;
-      color: #71717a;
+      color: #b7a593;
     }
 
     /* ---------------- Overlays, Drawer, Modals ---------------- */
