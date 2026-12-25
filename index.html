@@ -46,163 +46,131 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     img { display: block; max-width: 100%; }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    .full-wrap { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 22px; }
 
-    /* ---------------- Quiet Top Strip ---------------- */
-    .top-announcement {
-      background: var(--brand-espresso);
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 0.78rem;
-      font-weight: 400;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+    /* ---------------- Floating -> Sticky Minimal Header ---------------- */
+    .site-header {
+      position: fixed;
+      top: 14px;
+      left: 22px;
+      right: 22px;
+      z-index: 70;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59, 26, 8, 0.12);
+      border-radius: 10px;
+      transition: top 0.25s var(--ease), left 0.25s var(--ease), right 0.25s var(--ease), border-radius 0.25s var(--ease), background 0.25s var(--ease);
     }
-    .promo-pill {
-      color: var(--brand-gold);
-      font-weight: 500;
-      border-bottom: 1px solid rgba(245, 184, 29, 0.4);
-      font-size: 0.76rem;
-      transition: opacity 0.2s;
-    }
-    .promo-pill:hover { opacity: 0.8; }
-
-    /* ---------------- Minimal Header ---------------- */
-    .navbar {
-      position: sticky;
+    .site-header.scrolled {
       top: 0;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      left: 0;
+      right: 0;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      background: rgba(255, 255, 255, 0.97);
     }
     .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 28px;
-      height: 66px;
+      width: 100%;
+      padding: 0 18px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
-    .brand {
+    .nav-left-group {
       display: flex;
       align-items: center;
-      gap: 11px;
-      flex-shrink: 0;
+      gap: 24px;
     }
-    .brand-logo { width: 34px; height: 34px; object-fit: contain; }
-    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-text-top {
-      font-size: 0.98rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+    .mobile-menu-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      place-items: center;
       color: var(--text-main);
     }
-    .brand-text-sub {
-      font-size: 0.7rem;
-      font-weight: 400;
-      color: var(--text-muted);
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
     }
-
+    .brand-logo { width: 28px; height: 28px; object-fit: contain; }
+    .brand-text-top {
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--brand-espresso);
+    }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 20px;
     }
     .nav-link {
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      padding: 6px 0;
+      padding: 4px 0;
       border-bottom: 1.5px solid transparent;
       transition: color 0.18s, border-color 0.18s;
     }
     .nav-link:hover { color: var(--brand-maroon); }
     .nav-link.active {
-      color: var(--brand-brown);
+      color: var(--brand-espresso);
       border-bottom-color: var(--brand-maroon);
     }
-
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-box input {
-      width: 190px;
-      height: 36px;
-      padding: 0 12px 0 32px;
-      border: 1px solid var(--border);
+    .nav-meta-pill {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--brand-brown);
       background: var(--bg-warm);
-      border-radius: var(--radius);
-      font-family: var(--font);
-      font-size: 0.82rem;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s, background 0.2s, width 0.22s;
-    }
-    .search-box input::placeholder { color: var(--text-subtle); }
-    .search-box input:focus {
-      border-color: var(--brand-brown);
-      background: #ffffff;
-      width: 225px;
-    }
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      color: var(--text-subtle);
-      pointer-events: none;
-      display: inline-flex;
-    }
-
-    .icon-btn {
-      height: 36px;
-      padding: 0 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 999px;
+      padding: 5px 11px;
+      white-space: nowrap;
+      transition: border-color 0.18s;
+    }
+    .nav-meta-pill:hover { border-color: var(--brand-maroon); }
+    .circle-icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
       background: #ffffff;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--text-main);
       transition: border-color 0.18s, background 0.18s;
     }
-    .icon-btn:hover { border-color: var(--brand-brown); }
-    .icon-btn.wish-filtered {
+    .circle-icon-btn:hover { border-color: var(--brand-brown); }
+    .circle-icon-btn.wish-filtered {
       background: var(--brand-maroon);
       color: #ffffff;
       border-color: var(--brand-maroon);
     }
-    .icon-btn.wish-filtered .badge-count {
-      background: rgba(255, 255, 255, 0.2);
+    .circle-icon-btn.wish-filtered .badge-count {
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-    }
-
-    .badge-count {
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--bg-warm-soft);
-      color: var(--text-main);
-      font-size: 0.72rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
     .cart-cta {
       background: var(--brand-espresso);
@@ -210,326 +178,918 @@
       border-color: var(--brand-espresso);
     }
     .cart-cta:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
-    .cart-cta .badge-count {
-      background: var(--brand-gold);
-      color: var(--brand-espresso);
+    .badge-count {
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--bg-warm-soft);
+      color: var(--text-main);
+      font-size: 0.7rem;
       font-weight: 600;
-    }
-
-    /* Mobile Sub-Bar */
-    .mobile-subbar {
-      display: none;
-      padding: 8px 16px 10px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-    }
-    .mobile-search-wrap {
-      position: relative;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 8px;
+      justify-content: center;
     }
-    .mobile-search-wrap input {
-      width: 100%;
+    .cart-cta .badge-count { background: var(--brand-gold); color: var(--brand-espresso); }
+
+    /* Expandable Search Bar inside Header */
+    .header-search-bar {
+      display: none;
+      padding: 10px 18px 12px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .header-search-bar.open { display: flex; align-items: center; gap: 10px; }
+    .header-search-bar input {
+      flex: 1;
       height: 36px;
-      padding: 0 12px 0 32px;
+      padding: 0 12px;
       border: 1px solid var(--border);
-      background: var(--bg-warm);
       border-radius: var(--radius);
+      background: var(--bg-warm);
       font-family: var(--font);
       font-size: 0.84rem;
       outline: none;
     }
-    .mobile-quick-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .header-search-bar input:focus { border-color: var(--brand-brown); background: #ffffff; }
+
+    /* Mobile Drop Menu */
+    .mobile-drawer-nav {
+      display: none;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      flex-direction: column;
+      gap: 10px;
     }
-    .mobile-quick-nav::-webkit-scrollbar { display: none; }
-    .mobile-quick-nav a {
-      flex-shrink: 0;
-      padding: 5px 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-warm);
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .mobile-drawer-nav.open { display: flex; }
+    .mobile-drawer-nav a {
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--text-main);
+      padding: 4px 0;
     }
 
-    /* ---------------- Calm Photographic Hero (Eklavya & GSP Vibe) ---------------- */
-    .hero {
+    /* ---------------- 1. Full-Bleed 100vh Hero Carousel ---------------- */
+    .hero-carousel {
       position: relative;
-      min-height: clamp(460px, 68vh, 620px);
-      display: flex;
-      align-items: flex-end;
+      width: 100%;
+      height: 100svh;
+      min-height: 580px;
+      max-height: 980px;
       overflow: hidden;
       background: var(--brand-espresso);
-      border-bottom: 1px solid var(--border);
     }
-    .hero-bg {
+    .hero-slide {
       position: absolute;
       inset: 0;
+      opacity: 0;
+      transition: opacity 0.65s var(--ease);
+      pointer-events: none;
+    }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .hero-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 30%;
       display: block;
     }
-    .hero-scrim {
+    /* Subtle bottom-left vignette only so center faces & banners remain untouched */
+    .hero-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(34, 17, 9, 0.08) 0%,
-        rgba(34, 17, 9, 0.28) 48%,
-        rgba(34, 17, 9, 0.88) 100%
-      );
+      background:
+        linear-gradient(180deg, rgba(24, 12, 6, 0.14) 0%, rgba(24, 12, 6, 0.04) 48%, rgba(24, 12, 6, 0.78) 100%),
+        radial-gradient(circle at 12% 88%, rgba(24, 12, 6, 0.72) 0%, rgba(24, 12, 6, 0) 48%);
       pointer-events: none;
     }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 84px 28px 46px;
+    .hero-content {
+      position: absolute;
+      left: 36px;
+      bottom: 48px;
+      z-index: 4;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
     }
-    .hero-kicker {
-      font-size: 0.78rem;
+    .hero-eyebrow {
+      font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--brand-gold);
     }
-    .hero-title {
-      font-size: clamp(2rem, 4vw, 3.15rem);
+    .hero-headline {
+      font-size: clamp(1.85rem, 3.6vw, 2.9rem);
       font-weight: 500;
-      line-height: 1.12;
+      line-height: 1.08;
       letter-spacing: -0.025em;
       color: #ffffff;
-      max-width: 19ch;
     }
-    .hero-sub {
-      font-size: 0.98rem;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 52ch;
-      line-height: 1.58;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .hero-pill-btn {
       margin-top: 6px;
-    }
-    .btn-soft-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 42px;
-      padding: 0 22px;
+      height: 40px;
+      padding: 0 24px;
+      border-radius: 999px;
       background: #ffffff;
       color: var(--brand-espresso);
-      border-radius: var(--radius);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
-    }
-    .btn-soft-primary:hover { background: var(--brand-gold); color: var(--brand-espresso); }
-
-    .btn-soft-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      height: 42px;
-      padding: 0 20px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(6px);
-      border-radius: var(--radius);
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: border-color 0.2s, background 0.2s;
+      transition: background 0.2s, transform 0.2s;
     }
-    .btn-soft-outline:hover {
-      border-color: var(--brand-brown);
+    .hero-pill-btn:hover { background: var(--brand-gold); transform: translateY(-1px); }
+    .hero-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: width 0.25s, background 0.25s;
+    }
+    .hero-dot.active { width: 22px; background: #ffffff; }
+
+    /* ---------------- 2. Category Filter Pill Strip ---------------- */
+    .chip-strip-section {
+      padding: 20px 22px 10px;
       background: #ffffff;
     }
-
-    /* ---------------- Main Catalog & Clean Filters ---------------- */
-    main.container { padding-top: 48px; padding-bottom: 76px; }
-    .section-head {
+    .chip-scroll {
+      max-width: 1520px;
+      margin: 0 auto;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .section-kicker {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--brand-maroon);
-      margin-bottom: 4px;
-    }
-    .section-title {
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-    .result-counter {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding: 12px 0 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
-      flex-wrap: wrap;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
     }
-    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-pill {
-      height: 34px;
-      padding: 0 14px;
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip-pill {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 18px;
       border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      font-size: 0.84rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.82rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-main);
       transition: all 0.18s;
     }
-    .filter-pill:hover { color: var(--text-main); background: var(--bg-warm); }
-    .filter-pill.active {
+    .chip-pill:hover { border-color: var(--brand-brown); }
+    .chip-pill.active {
       background: var(--brand-espresso);
       color: #ffffff;
+      border-color: var(--brand-espresso);
     }
 
-    .toolbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    /* ---------------- 3. Lookbooks 4-Col Horizontal Mini Strip ---------------- */
+    .lookbook-mini-section {
+      padding: 24px 22px 12px;
+      max-width: 1564px;
+      margin: 0 auto;
+    }
+    .sec-kicker-caps {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .lookbook-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .lookbook-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .lookbook-mini-card:hover {
+      border-color: var(--brand-brown);
+      background: var(--bg-warm);
+      transform: translateY(-1px);
+    }
+    .lookbook-mini-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 7px;
+      object-fit: cover;
+      object-position: center 22%;
+      flex-shrink: 0;
+    }
+    .lookbook-mini-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+    .lookbook-mini-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ---------------- 4 & 9. Compact 5-Col "Small Tray" Product Grid ---------------- */
+    .tray-section {
+      padding: 28px 22px 44px;
+      max-width: 1564px;
+      margin: 0 auto;
+    }
+    .tray-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tray-heading {
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+    .tray-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+    .tray-tab {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid transparent;
+    }
+    .tray-tab.active {
+      color: var(--brand-maroon);
+      border-bottom-color: var(--brand-maroon);
+    }
+    .tray-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .select-styled {
-      height: 34px;
+      height: 32px;
       padding: 0 10px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 999px;
       background: #ffffff;
       font-family: var(--font);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--text-main);
       outline: none;
       cursor: pointer;
     }
-    .select-styled:focus { border-color: var(--brand-brown); }
-
     .view-toggle {
       display: inline-flex;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 999px;
       overflow: hidden;
     }
     .view-btn {
-      height: 32px;
-      padding: 0 11px;
-      font-size: 0.78rem;
+      height: 30px;
+      padding: 0 12px;
+      font-size: 0.74rem;
       font-weight: 500;
       color: var(--text-muted);
       background: #ffffff;
     }
     .view-btn + .view-btn { border-left: 1px solid var(--border); }
-    .view-btn.active {
-      background: var(--bg-warm-soft);
-      color: var(--brand-espresso);
-    }
+    .view-btn.active { background: var(--brand-espresso); color: #ffffff; }
 
-    /* ---------------- Minimal Boutique Product Grid ---------------- */
-    .product-grid {
+    .tray-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 24px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px 10px;
     }
-    .product-card {
+    .tray-card {
       display: flex;
       flex-direction: column;
-      background: #ffffff;
+      cursor: pointer;
     }
-
-    .card-media {
+    .tray-media {
       position: relative;
-      background: var(--bg-warm);
-      border-radius: var(--radius-lg);
-      aspect-ratio: 1 / 1;
-      padding: 22px;
+      background: #f6f3ed;
+      border-radius: 8px;
+      aspect-ratio: 4 / 5;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      cursor: pointer;
-      transition: background 0.25s var(--ease);
+      transition: background 0.22s var(--ease);
     }
-    .product-card:hover .card-media { background: var(--bg-warm-soft); }
-    .card-media img {
+    .tray-card:hover .tray-media { background: var(--bg-warm-soft); }
+    .tray-media img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: transform 0.45s var(--ease);
+      transition: transform 0.35s var(--ease);
     }
-    .product-card:hover .card-media img { transform: scale(1.03); }
+    .tray-card:hover .tray-media img { transform: scale(1.04); }
 
-    .card-badges-top {
+    .tray-new-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-    }
-    .style-count-badge {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 3px 9px;
+      top: 9px;
+      left: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 3px 8px;
       border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-main);
     }
-    .card-top-actions {
+    .tray-new-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .tray-mobile-add {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      display: none;
+      place-items: center;
+      color: var(--brand-espresso);
+      font-size: 0.9rem;
+    }
+    .tray-hover-actions {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .tray-card:hover .tray-hover-actions {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .tray-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--brand-espresso);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .tray-circle-btn:hover { background: var(--brand-espresso); color: #ffffff; border-color: var(--brand-espresso); }
+
+    .tray-meta {
+      padding: 9px 4px 2px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tray-cat {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--brand-maroon);
+    }
+    .tray-title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tray-price {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------------- 5. Full-Bleed Campaign Banner + 2 Mini Trays ---------------- */
+    .campaign-full {
+      position: relative;
+      width: 100%;
+      min-height: min(92vh, 840px);
+      overflow: hidden;
+      background: var(--brand-espresso);
+      display: flex;
+      align-items: flex-end;
+    }
+    .campaign-full-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+    .campaign-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24, 12, 6, 0.08) 0%, rgba(24, 12, 6, 0.25) 45%, rgba(24, 12, 6, 0.88) 100%);
+    }
+    .campaign-inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 44px 36px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .campaign-copy-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 780px;
+    }
+    .campaign-copy { color: #ffffff; max-width: 420px; }
+    .campaign-copy h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 6px 0 8px;
+    }
+    .campaign-copy p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.84); }
+    .btn-ghost-pill {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+    }
+    .btn-ghost-pill:hover { background: #ffffff; color: var(--brand-espresso); }
+    .campaign-mini-trays {
+      display: grid;
+      grid-template-columns: repeat(2, 148px);
+      gap: 12px;
+    }
+    .mini-tray-card {
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      pointer-events: auto;
+      color: #ffffff;
     }
-    .circle-action {
+    .mini-tray-thumb {
+      width: 148px;
+      height: 158px;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-tray-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .mini-tray-title { font-size: 0.74rem; font-weight: 500; line-height: 1.3; }
+    .mini-tray-price { font-size: 0.72rem; color: var(--brand-gold); font-weight: 600; }
+
+    /* ---------------- 6. Centered Collection Intro ---------------- */
+    .centered-intro {
+      padding: 84px 24px;
+      background: var(--bg-warm);
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .centered-intro-inner { max-width: 620px; margin: 0 auto; }
+    .centered-intro h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--brand-espresso);
+      margin: 8px 0 12px;
+    }
+    .centered-intro p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .centered-cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-espresso-pill {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--brand-espresso);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-espresso-pill:hover { background: var(--brand-maroon); }
+    .btn-outline-pill {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+    }
+    .btn-outline-pill:hover { border-color: var(--brand-brown); }
+
+    /* ---------------- 7. 50/50 Split "Shop the Look" Hotspot Section ---------------- */
+    .split-look {
+      padding: 36px 22px;
+      max-width: 1564px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .split-look-left {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .look-img-box {
+      width: min(320px, 80%);
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .look-img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .look-dots { display: flex; gap: 6px; }
+    .look-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .look-dot.active { background: var(--brand-espresso); width: 18px; border-radius: 99px; }
+
+    .split-look-right {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 520px;
+      background: var(--brand-espresso);
+    }
+    .split-look-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    .hotspot-pin {
+      position: absolute;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(59, 26, 8, 0.88);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
       display: grid;
       place-items: center;
-      color: var(--text-muted);
-      transition: color 0.16s, background 0.16s, transform 0.16s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, background 0.2s;
     }
-    .circle-action:hover { color: var(--brand-maroon); transform: scale(1.06); }
-    .circle-action.wish-active {
-      background: var(--brand-maroon);
-      color: #ffffff;
+    .hotspot-pin.active, .hotspot-pin:hover {
+      background: var(--brand-gold);
+      color: var(--brand-espresso);
+      transform: scale(1.12);
     }
 
+    /* ---------------- 8. 3-Col Product Spotlight + Buy Box ---------------- */
+    .spotlight-section {
+      padding: 18px 22px 48px;
+      max-width: 1564px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .spotlight-frame {
+      background: #f6f3ed;
+      border-radius: 12px;
+      aspect-ratio: 4 / 5;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .spotlight-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .buy-box-stack { display: flex; flex-direction: column; gap: 10px; }
+    .buy-mod-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    /* ---------------- 10. Verified Cohort Split Card ("Scholar Rotation") ---------------- */
+    .tribe-section {
+      padding: 64px 22px;
+      background: var(--bg-warm);
+      text-align: center;
+    }
+    .tribe-card-wrap {
+      max-width: 820px;
+      margin: 28px auto 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      text-align: left;
+    }
+    .tribe-photo-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--brand-espresso);
+    }
+    .tribe-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .tribe-mini-pill {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .tribe-mini-pill img { width: 32px; height: 32px; object-fit: contain; }
+    .tribe-review-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* ---------------- 11. Editorial Notes Cards ("From the Field") ---------------- */
+    .journal-section { padding: 68px 22px 48px; max-width: 1564px; margin: 0 auto; }
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .journal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .journal-card:hover { border-color: var(--brand-brown); transform: translateY(-2px); }
+    .journal-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+    .journal-date { font-size: 0.72rem; color: var(--text-subtle); margin-bottom: 6px; }
+    .journal-title { font-size: 0.96rem; font-weight: 500; color: var(--text-main); line-height: 1.35; margin-bottom: 10px; }
+    .journal-link { font-size: 0.78rem; font-weight: 500; color: var(--brand-maroon); }
+
+    /* ---------------- 12. Full-Viewport Statement Block ---------------- */
+    .statement-section {
+      min-height: min(88vh, 800px);
+      background: var(--bg-warm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .statement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-gold);
+      color: var(--brand-espresso);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 26px;
+    }
+    .statement-eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px; }
+    .statement-eq span {
+      width: 2.5px;
+      background: var(--brand-espresso);
+      display: block;
+      animation: eqPulse 1.1s ease-in-out infinite;
+    }
+    .statement-eq span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .statement-eq span:nth-child(2) { height: 11px; animation-delay: 0.25s; }
+    .statement-eq span:nth-child(3) { height: 8px; animation-delay: 0.45s; }
+    @keyframes eqPulse { 0%, 100% { transform: scaleY(0.55); } 50% { transform: scaleY(1); } }
+    .statement-text {
+      max-width: 29ch;
+      font-size: clamp(1.35rem, 2.75vw, 2.18rem);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--brand-espresso);
+      margin-bottom: 28px;
+    }
+    .statement-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+    .statement-links a, .statement-links button {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--brand-maroon);
+      border-bottom: 1px solid var(--brand-maroon);
+      padding-bottom: 1px;
+    }
+    .statement-links span.or-muted { color: var(--text-subtle); }
+
+    /* ---------------- 13. Trust Strip & Rounded White Footer Card ---------------- */
+    .trust-strip {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1564px;
+      margin: 0 auto;
+    }
+    .trust-item { text-align: center; padding: 4px 10px; }
+    .trust-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-espresso); }
+    .trust-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .site-footer-wrap {
+      background: var(--bg-warm);
+      padding: 24px 22px 28px;
+    }
+    .footer-card {
+      max-width: 1520px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 36px 28px;
+    }
+    .footer-upper {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 36px;
+    }
+    .footer-col h5 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 12px;
+    }
+    .footer-col a, .footer-col p {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .footer-col a:hover { color: var(--brand-maroon); }
+    .footer-wordmark-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+    .footer-big-brand {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--brand-espresso);
+    }
+
+    /* Helper buttons kept for QuickView & Spotlight */
+    .size-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .size-chip {
+      height: 28px;
+      min-width: 32px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .size-chip:hover { border-color: var(--brand-brown); color: var(--text-main); }
+    .size-chip.active { background: var(--brand-espresso); color: #ffffff; border-color: var(--brand-espresso); }
+    .btn-add-cart, .btn-buy-now {
+      height: 38px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.18s;
+    }
+    .btn-add-cart { background: #ffffff; color: var(--brand-espresso); border: 1px solid var(--border-strong); padding: 0 16px; }
+    .btn-add-cart:hover { border-color: var(--brand-brown); background: var(--bg-warm); }
+    .btn-buy-now { background: var(--brand-espresso); color: #ffffff; padding: 0 18px; }
+    .btn-buy-now:hover { background: var(--brand-maroon); }
     .front-back-toggle {
       position: absolute;
       bottom: 12px;
@@ -542,371 +1102,8 @@
       padding: 2px;
       z-index: 2;
     }
-    .fb-btn {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-    .fb-btn.active {
-      background: var(--brand-espresso);
-      color: #ffffff;
-    }
-
-    .card-body {
-      padding: 14px 2px 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .card-title {
-      font-size: 0.96rem;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--text-main);
-    }
-    .card-price-inline {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .price-main {
-      font-size: 0.95rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
-    }
-    .price-mrp {
-      font-size: 0.78rem;
-      text-decoration: line-through;
-      color: var(--text-subtle);
-      font-variant-numeric: tabular-nums;
-    }
-    .price-off {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--brand-maroon);
-      background: var(--brand-maroon-soft);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    /* Clean Color Swatch Dots */
-    .card-swatch-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .swatch-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .swatch-btn {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      padding: 2px;
-      display: grid;
-      place-items: center;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .swatch-btn-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-    .swatch-btn.active {
-      border: 1.5px solid var(--brand-espresso);
-      transform: scale(1.12);
-    }
-    .card-style-name {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .size-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .size-pills { display: flex; gap: 4px; flex-wrap: wrap; }
-    .size-chip {
-      height: 25px;
-      min-width: 28px;
-      padding: 0 7px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: #ffffff;
-      font-size: 0.73rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: all 0.15s;
-    }
-    .size-chip:hover { border-color: var(--brand-brown); color: var(--text-main); }
-    .size-chip.active {
-      background: var(--bg-warm-soft);
-      color: var(--brand-espresso);
-      border-color: var(--brand-brown);
-    }
-
-    .card-cta-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-    .btn-add-cart, .btn-buy-now {
-      height: 36px;
-      border-radius: var(--radius);
-      font-size: 0.8rem;
-      font-weight: 500;
-      transition: all 0.18s;
-    }
-    .btn-add-cart {
-      background: #ffffff;
-      color: var(--brand-espresso);
-      border: 1px solid var(--border-strong);
-    }
-    .btn-add-cart:hover { border-color: var(--brand-brown); background: var(--bg-warm); }
-    .btn-buy-now {
-      background: var(--brand-espresso);
-      color: #ffffff;
-    }
-    .btn-buy-now:hover { background: var(--brand-maroon); }
-
-    /* ---------------- Editorial Lookbook & Photographic Collections ---------------- */
-    .lookbook-section { margin-top: 68px; }
-    .lookbook-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-    .lookbook-tile {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--brand-espresso);
-      aspect-ratio: 16 / 10;
-    }
-    .lookbook-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 28%;
-      display: block;
-      transition: transform 0.45s var(--ease);
-    }
-    .lookbook-tile:hover img { transform: scale(1.03); }
-    .lookbook-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(34, 17, 9, 0) 42%, rgba(34, 17, 9, 0.82) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 24px;
-      color: #ffffff;
-    }
-    .lookbook-tag {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--brand-gold);
-      margin-bottom: 4px;
-    }
-    .lookbook-title {
-      font-size: 1.15rem;
-      font-weight: 500;
-      line-height: 1.3;
-    }
-    .lookbook-sub {
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.82);
-      margin-top: 2px;
-    }
-
-    .collections-section { margin-top: 64px; }
-    .collections-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .collection-card {
-      background: var(--bg-warm);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), background 0.2s;
-    }
-    .collection-card:hover {
-      border-color: var(--brand-brown);
-      background: #ffffff;
-      transform: translateY(-2px);
-    }
-    .collection-media {
-      aspect-ratio: 16 / 10;
-      width: 100%;
-      overflow: hidden;
-      background: var(--surface-alt);
-    }
-    .collection-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s var(--ease);
-    }
-    .collection-card:hover .collection-media img { transform: scale(1.035); }
-    .collection-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      flex: 1;
-    }
-    .collection-num {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--brand-maroon);
-    }
-    .collection-card h4 {
-      font-size: 1.06rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-    .collection-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-    .collection-link {
-      margin-top: auto;
-      padding-top: 8px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--brand-brown);
-    }
-
-    /* Simple Starter Kit Strip (No photo clutter) */
-    .bundle-banner {
-      margin-top: 56px;
-      background: var(--brand-espresso);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 34px 36px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .bundle-kicker {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--brand-gold);
-      margin-bottom: 6px;
-    }
-    .bundle-title {
-      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .bundle-sub {
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 0.9rem;
-      max-width: 54ch;
-    }
-    .bundle-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-    }
-    .bundle-price-row { display: flex; align-items: baseline; gap: 10px; }
-    .bundle-price { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .bundle-mrp { font-size: 0.92rem; text-decoration: line-through; color: rgba(255, 255, 255, 0.5); }
-    .btn-white-solid {
-      height: 40px;
-      padding: 0 20px;
-      background: #ffffff;
-      color: var(--brand-espresso);
-      border-radius: var(--radius);
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-    .btn-white-solid:hover { opacity: 0.92; }
-    .btn-white-outline {
-      height: 40px;
-      padding: 0 18px;
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: var(--radius);
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-    .btn-white-outline:hover { border-color: #ffffff; }
-
-    /* ---------------- Quiet Footer ---------------- */
-    footer {
-      background: var(--brand-espresso);
-      color: rgba(255, 255, 255, 0.82);
-      padding: 48px 28px 28px;
-    }
-    .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 28px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .footer-brand-name { font-size: 0.98rem; font-weight: 600; color: #ffffff; }
-    .footer-col h5 {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.55);
-      margin-bottom: 12px;
-    }
-    .footer-col a, .footer-col p {
-      display: block;
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 8px;
-    }
-    .footer-col a:hover { color: #ffffff; }
-    .footer-bottom {
-      max-width: 1280px;
-      margin: 20px auto 0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.58);
-    }
+    .fb-btn { padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 500; color: var(--text-muted); }
+    .fb-btn.active { background: var(--brand-espresso); color: #ffffff; }
 
     /* ---------------- Overlays, Drawer, Modals ---------------- */
     .overlay {
@@ -1094,129 +1291,188 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 1024px) {
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1120px) {
+      .tray-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .spotlight-section { grid-template-columns: 1fr 1fr; }
+      .buy-box-stack { grid-column: 1 / -1; }
+      .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-meta-pill { display: none; }
     }
     @media (max-width: 820px) {
-      .nav-links, .search-box { display: none; }
-      .mobile-subbar { display: block; }
-      .nav-inner { padding: 0 16px; height: 60px; }
-      .lookbook-grid, .collections-strip, .qv-grid { grid-template-columns: 1fr; }
-      .bundle-right { align-items: flex-start; }
+      .site-header { top: 0; left: 0; right: 0; border-radius: 0; border-left: none; border-right: none; border-top: none; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: grid; }
+      .lookbook-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-look, .tribe-card-wrap, .footer-upper, .qv-grid { grid-template-columns: 1fr; }
+      .split-look-right { min-height: 360px; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 600px) {
-      .container, .hero-inner { padding-left: 16px; padding-right: 16px; }
-      .hero { min-height: 410px; }
-      .hero-inner { padding-top: 56px; padding-bottom: 28px; }
-      .product-grid { grid-template-columns: 1fr; gap: 24px; }
-      .form-grid, .footer-inner { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .hero-content { left: 16px; right: 16px; bottom: 44px; max-width: none; }
+      .hero-pill-btn { width: 100%; }
+      .chip-strip-section, .lookbook-mini-section, .tray-section, .split-look, .spotlight-section, .journal-section { padding-left: 14px; padding-right: 14px; }
+      .tray-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 8px; }
+      .tray-mobile-add { display: grid; }
+      .tray-hover-actions { display: none; }
+      .campaign-inner { padding: 28px 16px 26px; }
+      .campaign-mini-trays { grid-template-columns: repeat(2, 1fr); width: 100%; }
+      .mini-tray-thumb { width: 100%; height: 130px; }
+      .spotlight-section { grid-template-columns: 1fr 1fr; }
+      .journal-grid { grid-template-columns: 1fr; }
+      .form-grid, .trust-strip { grid-template-columns: 1fr; }
+      .footer-card { padding: 26px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Quiet Utility Strip -->
-  <div class="top-announcement">
-    <span>Eklavya India Foundation · 100% proceeds support first-generation scholars</span>
-    <button class="promo-pill" onclick="applyQuickPromo('FIRSTGEN10')">Code: FIRSTGEN10 (10% off)</button>
-    <button class="promo-pill" onclick="applyQuickPromo('EKLAVYA20')">Scholar code: EKLAVYA20 (20% off)</button>
-  </div>
-
-  <!-- Minimal Navbar -->
-  <header class="navbar">
+  <!-- Floating / Sticky Header -->
+  <header class="site-header" id="siteHeader">
     <div class="nav-inner">
-      <a href="#top" class="brand">
-        <img src="assets/merch/eklavya_crest.png" alt="Eklavya India Foundation" class="brand-logo" />
-        <div class="brand-wordmark">
-          <span class="brand-text-top">Eklavya Store</span>
-          <span class="brand-text-sub">Global Scholars &amp; Foundation</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Store categories">
-        <a href="#catalog" class="nav-link active" onclick="filterCategory('all', this)">All</a>
-        <a href="#catalog" class="nav-link" onclick="filterCategory('apparel', this)">Apparel</a>
-        <a href="#catalog" class="nav-link" onclick="filterCategory('accessories', this)">Accessories</a>
-        <a href="#catalog" class="nav-link" onclick="filterCategory('stationery', this)">Stationery</a>
-        <a href="#collections" class="nav-link">Collections</a>
-      </nav>
+      <div class="nav-left-group">
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#top" class="brand">
+          <img src="assets/merch/eklavya_crest.png" alt="Eklavya India Foundation" class="brand-logo" />
+          <span class="brand-text-top">EKLAVYA</span>
+        </a>
+        <nav class="nav-links" aria-label="Store navigation">
+          <a href="#catalog" class="nav-link active" onclick="filterCategory('all', this)">New Drop</a>
+          <a href="#catalog" class="nav-link" onclick="filterCategory('apparel', this)">Apparel</a>
+          <a href="#lookbooksRow" class="nav-link">Collections</a>
+          <a href="#statement" class="nav-link">Our Statement</a>
+        </nav>
+      </div>
 
       <div class="nav-actions">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </span>
-          <input type="text" id="searchInput" placeholder="Search store..." oninput="syncSearch(this.value)" />
-        </div>
-        <button class="icon-btn" id="wishlistFilterBtn" onclick="toggleWishlistOnly()" title="Saved Items" aria-label="Saved items">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <button class="nav-meta-pill" onclick="applyQuickPromo('EKLAVYA20')" title="Apply 20% scholar code">Scholar: EKLAVYA20 (20% off)</button>
+        <button class="circle-icon-btn" onclick="toggleSearchBar()" aria-label="Search store" title="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="circle-icon-btn" id="wishlistFilterBtn" onclick="toggleWishlistOnly()" title="Saved Items" aria-label="Wishlist">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           <span class="badge-count" id="wishCount">0</span>
         </button>
-        <button class="icon-btn cart-cta" onclick="openCart()">
+        <button class="circle-icon-btn cart-cta" onclick="openCart()">
           <span>Bag</span>
           <span class="badge-count" id="cartCount">0</span>
         </button>
       </div>
     </div>
 
-    <div class="mobile-subbar">
-      <div class="mobile-search-wrap">
-        <span class="search-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </span>
-        <input type="text" id="mobileSearchInput" placeholder="Search hoodies, totes, caps..." oninput="syncSearch(this.value)" />
-      </div>
-      <div class="mobile-quick-nav">
-        <a href="#catalog" onclick="filterCategory('all', null)">All</a>
-        <a href="#catalog" onclick="filterCategory('apparel', null)">Apparel</a>
-        <a href="#catalog" onclick="filterCategory('accessories', null)">Accessories</a>
-        <a href="#catalog" onclick="filterCategory('stationery', null)">Stationery</a>
-        <a href="#collections">Collections</a>
-      </div>
+    <div class="header-search-bar" id="headerSearchBar">
+      <input type="text" id="searchInput" placeholder="Search hoodies, totes, Ambedkar, GSP, journals..." oninput="syncSearch(this.value)" />
+      <button class="size-chip" onclick="syncSearch(''); toggleSearchBar()">Close</button>
+    </div>
+
+    <div class="mobile-drawer-nav" id="mobileDrawerNav">
+      <a href="#catalog" onclick="filterCategory('all', null); toggleMobileNav()">New Drop · All Merch</a>
+      <a href="#catalog" onclick="filterCategory('apparel', null); toggleMobileNav()">Apparel</a>
+      <a href="#catalog" onclick="filterCategory('accessories', null); toggleMobileNav()">Accessories</a>
+      <a href="#catalog" onclick="filterCategory('stationery', null); toggleMobileNav()">Stationery</a>
+      <a href="#lookbooksRow" onclick="toggleMobileNav()">Lookbooks &amp; Collections</a>
+      <a href="#statement" onclick="toggleMobileNav()">Our Statement</a>
     </div>
   </header>
 
-  <!-- Photographic Editorial Hero -->
-  <section class="hero" id="top">
-    <img
-      src="assets/community/gsp-bootcamp-hero.jpg"
-      alt="Eklavya Global Scholars Program Residential Bootcamp cohort"
-      class="hero-bg"
-    />
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <span class="hero-kicker">Eklavya India Foundation · Global Scholars Program</span>
-      <h1 class="hero-title">Everyday essentials for first-generation scholars.</h1>
-      <p class="hero-sub">
-        From residential bootcamps in India to university campuses worldwide — hoodies, totes, and desk pieces crafted for Eklavya fellows.
-      </p>
-      <div class="hero-actions">
-        <a href="#catalog" class="btn-soft-primary">Explore Collection</a>
-        <a href="#collections" class="btn-soft-outline">Global Scholars Line</a>
+  <!-- 1. Full-Bleed 100vh Hero Carousel -->
+  <section class="hero-carousel" id="top">
+    <div class="hero-slide active">
+      <img src="assets/community/gsp-bootcamp-hero.jpg" alt="Eklavya Global Scholars Program Residential Bootcamp cohort" />
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">New Collection · 2026–27</span>
+        <h1 class="hero-headline">Global Scholars<br />Residential Drop</h1>
+        <a href="#catalog" class="hero-pill-btn">Shop now</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="assets/community/gsp-mentorship-session.jpg" alt="Eklavya GSP Mentorship Session" style="object-position: center 22%;" />
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Grassroots to Global</span>
+        <h1 class="hero-headline">Everyday Carry<br />For Fellows</h1>
+        <a href="#catalog" onclick="applyThemeCard('gsp')" class="hero-pill-btn">Explore GSP Line</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="assets/community/eklavya-cohort-group.jpg" alt="Eklavya India Foundation Scholar Cohort" style="object-position: center 32%;" />
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Archival Cotton &amp; Keepsakes</span>
+        <h1 class="hero-headline">Radical Reformers<br />Archive Edition</h1>
+        <a href="#catalog" onclick="applyThemeCard('reformers')" class="hero-pill-btn">Explore Reformers</a>
+      </div>
+    </div>
+
+    <div class="hero-dots" aria-label="Hero slide dots">
+      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Slide 1"></button>
+      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Slide 2"></button>
+      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- 2. Horizontal Category Pill Strip -->
+  <section class="chip-strip-section" aria-label="Quick category filter">
+    <div class="chip-scroll" id="categoryPills">
+      <button class="chip-pill active" data-cat="all" onclick="setCategory('all', this)">All (10)</button>
+      <button class="chip-pill" data-cat="apparel" onclick="setCategory('apparel', this)">Hoodies &amp; Tees</button>
+      <button class="chip-pill" data-cat="accessories" onclick="setCategory('accessories', this)">Totes, Caps &amp; Keychains</button>
+      <button class="chip-pill" data-cat="stationery" onclick="setCategory('stationery', this)">Journals &amp; Desk</button>
+      <button class="chip-pill" onclick="applyThemeCard('gsp', this)">Global Scholars</button>
+      <button class="chip-pill" data-cat="reformers" onclick="applyThemeCard('reformers', this)">Radical Reformers</button>
+      <button class="chip-pill" onclick="applyThemeCard('thought', this)">Crest &amp; Thought</button>
+    </div>
+  </section>
+
+  <!-- 3. Lookbooks 4-Column Horizontal Row -->
+  <section class="lookbook-mini-section" id="lookbooksRow">
+    <div class="sec-kicker-caps">Lookbooks</div>
+    <div class="lookbook-mini-grid">
+      <div class="lookbook-mini-card" onclick="applyThemeCard('gsp')">
+        <img src="assets/community/gsp-mentorship-session.jpg" alt="GSP Bootcamp" class="lookbook-mini-thumb" />
+        <div>
+          <div class="lookbook-mini-label">GSP Bootcamp</div>
+          <div class="lookbook-mini-sub">Global Scholars</div>
+        </div>
+      </div>
+      <div class="lookbook-mini-card" onclick="applyThemeCard('reformers')">
+        <img src="assets/community/ambedkar-london-gsp.jpg" alt="Radical Reformers" class="lookbook-mini-thumb" />
+        <div>
+          <div class="lookbook-mini-label">Radical Reformers</div>
+          <div class="lookbook-mini-sub">Ambedkar · Periyar · Phule</div>
+        </div>
+      </div>
+      <div class="lookbook-mini-card" onclick="setCategory('accessories', document.querySelector('[data-cat=accessories]')); document.getElementById('catalog').scrollIntoView({behavior:'smooth'});">
+        <img src="assets/community/gsp-campus-study.jpg" alt="Campus &amp; Field" class="lookbook-mini-thumb" />
+        <div>
+          <div class="lookbook-mini-label">Campus &amp; Field</div>
+          <div class="lookbook-mini-sub">Totes &amp; Caps</div>
+        </div>
+      </div>
+      <div class="lookbook-mini-card" onclick="applyThemeCard('thought')">
+        <img src="assets/community/eklavya-classroom-scholar.jpg" alt="Crest &amp; Thought" class="lookbook-mini-thumb" />
+        <div>
+          <div class="lookbook-mini-label">Crest &amp; Thought</div>
+          <div class="lookbook-mini-sub">Everyday Stationery</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Catalog -->
-  <main class="container" id="catalog">
-    <div class="section-head">
+  <!-- 4. Primary Small-Tray Product Grid ("Just Dropped") -->
+  <section class="tray-section" id="catalog">
+    <div class="tray-header">
       <div>
-        <div class="section-kicker">Storefront</div>
-        <h2 class="section-title" id="catalogHeading">All Merch</h2>
-      </div>
-      <div class="result-counter" id="resultCounter">10 lines · 46 styles</div>
-    </div>
-
-    <div class="toolbar">
-      <div class="filter-group" id="categoryPills">
-        <button class="filter-pill active" data-cat="all" onclick="setCategory('all', this)">All (10)</button>
-        <button class="filter-pill" data-cat="apparel" onclick="setCategory('apparel', this)">Apparel (3)</button>
-        <button class="filter-pill" data-cat="accessories" onclick="setCategory('accessories', this)">Accessories (3)</button>
-        <button class="filter-pill" data-cat="stationery" onclick="setCategory('stationery', this)">Stationery (4)</button>
+        <h2 class="tray-heading" id="catalogHeading">Just Dropped</h2>
+        <div class="tray-subtabs">
+          <span class="tray-tab active" id="resultCounter">10 lines · 46 styles</span>
+          <button class="tray-tab" onclick="resetCatalogFilters()">Reset</button>
+        </div>
       </div>
 
-      <div class="toolbar-right">
+      <div class="tray-controls">
         <select id="themeFilter" class="select-styled" onchange="renderCatalog()" aria-label="Filter by collection">
           <option value="all">All Collections</option>
           <option value="gsp">Global Scholars Program</option>
@@ -1231,164 +1487,292 @@
           <option value="styles-desc">Most Styles</option>
         </select>
 
-        <div class="view-toggle" title="Switch between grouped lines or all individual styles">
+        <div class="view-toggle" title="Switch between 10 product lines or all 46 individual styles">
           <button class="view-btn active" id="viewGroupedBtn" onclick="setViewMode('grouped')">By Line (10)</button>
           <button class="view-btn" id="viewExpandedBtn" onclick="setViewMode('expanded')">All 46 Styles</button>
         </div>
       </div>
     </div>
 
-    <!-- Product Grid -->
-    <div class="product-grid" id="productGrid"></div>
+    <div class="tray-grid" id="productGrid"></div>
+  </section>
 
-    <!-- Editorial Bootcamp & Community Lookbook -->
-    <section id="lookbook" class="lookbook-section">
-      <div class="section-head" style="margin-bottom: 18px;">
-        <div>
-          <div class="section-kicker">Community &amp; Bootcamps</div>
-          <h2 class="section-title">From Residential Camps to Global Campuses</h2>
+  <!-- 5. Full-Bleed Campaign Banner + 2 Bottom-Left Mini Trays -->
+  <section class="campaign-full">
+    <img src="assets/community/gsp-mentorship-session.jpg" alt="GSP Residential Mentorship" class="campaign-full-bg" />
+    <div class="campaign-scrim"></div>
+    <div class="campaign-inner">
+      <div class="campaign-copy-row">
+        <div class="campaign-copy">
+          <span class="hero-eyebrow">Campus Essential</span>
+          <h2>The Scholar<br />Rotation</h2>
+          <p>400 GSM combed cotton fleece and heavy organic totes built for residential camps and winter university halls.</p>
         </div>
+        <a href="#catalog" onclick="filterCategory('apparel', null)" class="btn-ghost-pill">Shop Collection &nearr;</a>
       </div>
-      <div class="lookbook-grid">
-        <div class="lookbook-tile">
-          <img
-            src="assets/community/gsp-mentorship-session.jpg"
-            alt="Eklavya Global Scholars Program residential mentorship session"
-            style="object-position: center 22%;"
-          />
-          <div class="lookbook-overlay">
-            <span class="lookbook-tag">GSP Residential Bootcamp</span>
-            <h3 class="lookbook-title">Mentorship in the Open</h3>
-            <p class="lookbook-sub">Scholars and mentors preparing global fellowship applications together.</p>
-          </div>
-        </div>
-        <div class="lookbook-tile">
-          <img
-            src="assets/community/eklavya-cohort-group.jpg"
-            alt="Eklavya India Foundation student cohort group portrait"
-            style="object-position: center 30%;"
-          />
-          <div class="lookbook-overlay">
-            <span class="lookbook-tag">First-Generation Cohort</span>
-            <h3 class="lookbook-title">Rooted in Community</h3>
-            <p class="lookbook-sub">First-generation learners gathering across regions and campuses.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Signature Collections -->
-    <section id="collections" class="collections-section">
-      <div class="section-head" style="margin-bottom: 18px;">
-        <div>
-          <div class="section-kicker">Three Lines</div>
-          <h2 class="section-title">Shop by Collection</h2>
+      <div class="campaign-mini-trays">
+        <div class="mini-tray-card" onclick="openQuickView('oversized-tees', 0)">
+          <div class="mini-tray-thumb"><img src="assets/merch/tee_s1_gsp.jpg" alt="Oversized Graphic Tee" /></div>
+          <div class="mini-tray-title">Oversized Graphic Tee</div>
+          <div class="mini-tray-price">₹699</div>
         </div>
-      </div>
-      <div class="collections-strip">
-        <div class="collection-card" onclick="applyThemeCard('gsp')">
-          <div class="collection-media">
-            <img
-              src="assets/community/gsp-campus-study.jpg"
-              alt="Global Scholars Program study group outdoors"
-              style="object-position: center 28%;"
-            />
-          </div>
-          <div class="collection-body">
-            <div class="collection-num">Collection 01</div>
-            <h4>Global Scholars Program</h4>
-            <p>Designed for fellows travelling from grassroots communities to universities worldwide.</p>
-            <span class="collection-link">Explore GSP &rarr;</span>
-          </div>
+        <div class="mini-tray-card" onclick="openQuickView('tote-bags', 0)">
+          <div class="mini-tray-thumb"><img src="assets/merch/tote_s1_gsp.jpg" alt="Heavy Canvas Scholar Tote Bag" /></div>
+          <div class="mini-tray-title">Heavy Canvas Scholar Tote</div>
+          <div class="mini-tray-price">₹399</div>
         </div>
-        <div class="collection-card" onclick="applyThemeCard('reformers')">
-          <div class="collection-media">
-            <img
-              src="assets/community/ambedkar-london-gsp.jpg"
-              alt="Dr. B.R. Ambedkar House London with Eklavya Global Scholars Program"
-              style="object-position: center 20%;"
-            />
-          </div>
-          <div class="collection-body">
-            <div class="collection-num">Collection 02</div>
-            <h4>Radical Reformers</h4>
-            <p>Honoring Dr. B.R. Ambedkar, Periyar, and Savitribai Phule.</p>
-            <span class="collection-link">Explore Reformers &rarr;</span>
-          </div>
-        </div>
-        <div class="collection-card" onclick="applyThemeCard('thought')">
-          <div class="collection-media">
-            <img
-              src="assets/community/eklavya-classroom-scholar.jpg"
-              alt="Eklavya scholar attentive during workshop"
-              style="object-position: center 25%;"
-            />
-          </div>
-          <div class="collection-body">
-            <div class="collection-num">Collection 03</div>
-            <h4>Crest &amp; Single Thought</h4>
-            <p>Minimalist gold-and-earth emblems for quiet everyday carry.</p>
-            <span class="collection-link">Explore Crest &rarr;</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Starter Kit Banner -->
-    <section class="bundle-banner" id="bundle">
-      <div>
-        <div class="bundle-kicker">Campus Starter Kit · Save ₹446</div>
-        <h2 class="bundle-title">First-Gen Scholar Bundle</h2>
-        <p class="bundle-sub">
-          Heavyweight Pullover Hoodie, Hardcover Journal, Brass Signature Pen, and Sticker Pack curated together.
-        </p>
-      </div>
-      <div class="bundle-right">
-        <div class="bundle-price-row">
-          <span class="bundle-price">₹2,099</span>
-          <span class="bundle-mrp">₹2,545</span>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn-white-solid" onclick="addStarterBundle(false)">Add Kit to Bag</button>
-          <button class="btn-white-outline" onclick="addStarterBundle(true)">Express Buy</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Quiet Footer -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-col">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <img src="assets/merch/eklavya_crest.png" alt="Eklavya" style="width: 32px; height: 32px; object-fit: contain;" />
-          <div class="footer-brand-name">Eklavya India Foundation</div>
-        </div>
-        <p style="max-width: 36ch;">Official merch storefront. Net proceeds support fellowships and higher-education access for first-generation scholars.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Shop</h5>
-        <a href="#catalog" onclick="setCategory('apparel', document.querySelector('[data-cat=apparel]'))">Hoodies &amp; Tees</a>
-        <a href="#catalog" onclick="setCategory('accessories', document.querySelector('[data-cat=accessories]'))">Totes, Caps &amp; Keychains</a>
-        <a href="#catalog" onclick="setCategory('stationery', document.querySelector('[data-cat=stationery]'))">Journals, Pens &amp; Bookmarks</a>
-        <a href="#bundle">Starter Kit</a>
-      </div>
-      <div class="footer-col">
-        <h5>Scholar Perks</h5>
-        <p>FIRSTGEN10 — 10% Off</p>
-        <p>EKLAVYA20 — 20% Scholar Off</p>
-        <p>Free shipping over ₹999</p>
-      </div>
-      <div class="footer-col">
-        <h5>Store Info</h5>
-        <p>10 Merch Lines · 46 Styles</p>
-        <p>Global Scholars &amp; Alumni Network</p>
-        <a href="https://eklavyaindia.org" target="_blank" rel="noopener">eklavyaindia.org &nearr;</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Eklavya India Foundation</span>
-      <span>Official Merch Storefront</span>
+  </section>
+
+  <!-- 6. Centered Editorial Intro -->
+  <section class="centered-intro">
+    <div class="centered-intro-inner">
+      <div class="sec-kicker-caps" style="color: var(--brand-maroon); margin-bottom: 6px;">Global Scholars · 2026–27</div>
+      <h2>Made for first-generation scholars</h2>
+      <p>From residential camps in Nagpur to classrooms across the world — clean silhouettes paired with archival Eklavya emblems.</p>
+      <div class="centered-cta-row">
+        <a href="#lookbooksRow" class="btn-espresso-pill">Explore Lookbooks</a>
+        <a href="#catalog" class="btn-outline-pill">Shop Now &nearr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 50/50 Split "Shop the Look" Interactive Hotspot Pairing -->
+  <section class="split-look" id="shopTheLook">
+    <div class="split-look-left">
+      <span class="sec-kicker-caps" style="margin-bottom: 0; color: var(--brand-maroon);">Curated Pairing · Click Pins 1–3</span>
+      <div class="look-img-box" onclick="openLookCurrentQuickView()">
+        <img id="lookCardImg" src="assets/merch/hoodie_charcoal_gsp_front.jpg" alt="Look pairing piece" />
+      </div>
+      <div>
+        <div id="lookCardCat" style="font-size:0.72rem; color:var(--text-muted); margin-bottom:2px;">Apparel · 400 GSM Fleece</div>
+        <h3 id="lookCardTitle" style="font-size:1.05rem; font-weight:600;">Eklavya Heavyweight Pullover Hoodie</h3>
+        <div id="lookCardPrice" style="font-size:0.9rem; font-weight:600; color:var(--brand-espresso); margin-top:4px;">₹1,499</div>
+      </div>
+      <div class="look-dots">
+        <button class="look-dot active" onclick="selectLookPin(0)" aria-label="Pin 1"></button>
+        <button class="look-dot" onclick="selectLookPin(1)" aria-label="Pin 2"></button>
+        <button class="look-dot" onclick="selectLookPin(2)" aria-label="Pin 3"></button>
+      </div>
+      <button class="btn-espresso-pill" onclick="addStarterBundle(false)">Add Starter Kit to Bag (₹2,099) +</button>
+    </div>
+
+    <div class="split-look-right">
+      <img src="assets/community/ambedkar-london-gsp.jpg" alt="Dr. B.R. Ambedkar House London · Eklavya Global Scholars Program" />
+      <button class="hotspot-pin active" style="top: 32%; left: 42%;" onclick="selectLookPin(0)" title="Pullover Hoodie">1</button>
+      <button class="hotspot-pin" style="top: 56%; left: 46%;" onclick="selectLookPin(1)" title="Hardcover Journal">2</button>
+      <button class="hotspot-pin" style="top: 72%; left: 32%;" onclick="selectLookPin(2)" title="Organic Canvas Tote">3</button>
+    </div>
+  </section>
+
+  <!-- 8. 3-Column Editorial Spotlight + Buy Box -->
+  <section class="spotlight-section">
+    <div class="spotlight-frame">
+      <img src="assets/merch/hoodie_charcoal_gsp_front.jpg" alt="Heavyweight Hoodie Front" />
+    </div>
+    <div class="spotlight-frame">
+      <img src="assets/merch/hoodie_charcoal_gsp_back.jpg" alt="Heavyweight Hoodie Back" />
+    </div>
+    <div class="buy-box-stack">
+      <div class="buy-mod-card">
+        <div class="sec-kicker-caps" style="margin-bottom:4px; color:var(--brand-maroon);">Signature Piece</div>
+        <h3 style="font-size:1.12rem; font-weight:600; color:var(--text-main);">Eklavya Heavyweight Pullover Hoodie</h3>
+        <div style="font-size:0.98rem; font-weight:600; margin-top:6px;">₹1,499 <span style="font-size:0.8rem; color:var(--text-subtle); text-decoration:line-through; font-weight:400;">₹1,899</span></div>
+      </div>
+      <div class="buy-mod-card">
+        <div style="font-size:0.78rem; font-weight:500; color:var(--text-muted); margin-bottom:10px;">Select Size (<span id="spotSizeLbl">L</span>)</div>
+        <div class="size-pills" id="spotSizePills">
+          <button class="size-chip" onclick="pickSpotSize('S', this)">S</button>
+          <button class="size-chip" onclick="pickSpotSize('M', this)">M</button>
+          <button class="size-chip active" onclick="pickSpotSize('L', this)">L</button>
+          <button class="size-chip" onclick="pickSpotSize('XL', this)">XL</button>
+          <button class="size-chip" onclick="pickSpotSize('XXL', this)">XXL</button>
+        </div>
+      </div>
+      <div class="buy-mod-card" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <div class="qty-ctrl">
+            <button onclick="stepSpotQty(-1)">-</button>
+            <span id="spotQtyVal">1</span>
+            <button onclick="stepSpotQty(1)">+</button>
+          </div>
+          <button class="btn-add-cart" style="flex:1;" onclick="addSpotToCart()">Add to Bag</button>
+        </div>
+        <button class="btn-buy-now" style="width:100%;" onclick="buySpotNow()">Buy It Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Secondary Tabbed Compact 5-Col Tray Grid ("Fellowship Rotation") -->
+  <section class="tray-section">
+    <div class="tray-header">
+      <div>
+        <h2 class="tray-heading">Campus Essentials</h2>
+        <div class="tray-subtabs" id="secondaryTabs">
+          <button class="tray-tab active" onclick="setSecondaryTab('best', this)">Best Sellers</button>
+          <button class="tray-tab" onclick="setSecondaryTab('apparel', this)">Hoodies &amp; Tees</button>
+          <button class="tray-tab" onclick="setSecondaryTab('stationery', this)">Stationery &amp; Carry</button>
+        </div>
+      </div>
+    </div>
+    <div class="tray-grid" id="secondaryTrayGrid"></div>
+  </section>
+
+  <!-- 10. Verified Cohort Split Showcase ("Cohort Rotation") -->
+  <section class="tribe-section">
+    <div class="sec-kicker-caps" style="color:var(--brand-maroon); margin-bottom:4px;">Community &amp; Fellows</div>
+    <h2 class="tray-heading">Cohort Rotation</h2>
+    <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Real moments across residential camps and partner campuses.</p>
+
+    <div class="tribe-card-wrap">
+      <div class="tribe-photo-box">
+        <img id="tribePhotoImg" src="assets/community/eklavya-cohort-group.jpg" alt="Eklavya Cohort Photo" />
+        <div class="tribe-mini-pill" id="tribeMiniLink" onclick="openQuickView('tote-bags', 0)">
+          <img id="tribeProdImg" src="assets/merch/tote_s1_gsp.jpg" alt="" />
+          <div>
+            <div id="tribeProdName" style="font-size:0.74rem; font-weight:600; color:var(--text-main);">Heavy Canvas Scholar Tote Bag</div>
+            <div id="tribeProdPrice" style="font-size:0.7rem; color:var(--brand-maroon); font-weight:600;">₹399</div>
+          </div>
+        </div>
+      </div>
+      <div class="tribe-review-box">
+        <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--brand-maroon);" id="tribeCohortTag">Residential Cohort · Nagpur</div>
+        <p id="tribeQuote" style="font-size:0.96rem; line-height:1.6; color:var(--text-main);">
+          "Carrying something that reflects where we come from — first-generation scholars preparing together from rural Maharashtra to global campuses."
+        </p>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:auto;">
+          <img src="assets/merch/eklavya_crest.png" alt="" style="width:24px; height:24px;" />
+          <div>
+            <div id="tribeAuthor" style="font-size:0.8rem; font-weight:600; color:var(--text-main);">GSP Cohort 2026–27</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Eklavya India Foundation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="look-dots" style="justify-content:center;">
+      <button class="look-dot active" onclick="setTribeSlide(0)" aria-label="Story 1"></button>
+      <button class="look-dot" onclick="setTribeSlide(1)" aria-label="Story 2"></button>
+      <button class="look-dot" onclick="setTribeSlide(2)" aria-label="Story 3"></button>
+    </div>
+  </section>
+
+  <!-- 11. Editorial Notes Cards ("From the Field") -->
+  <section class="journal-section">
+    <div style="text-align:center;">
+      <div class="sec-kicker-caps" style="color:var(--brand-maroon); margin-bottom:4px;">Editorial</div>
+      <h2 class="tray-heading">Notes from the Field</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Stories behind Eklavya’s residential camps, fellowships, and archival designs.</p>
+    </div>
+
+    <div class="journal-grid">
+      <div class="journal-card" onclick="applyThemeCard('gsp')">
+        <img src="assets/community/gsp-bootcamp-hero.jpg" alt="" class="journal-thumb" />
+        <div>
+          <div class="journal-date">GSP Bootcamp · Residency</div>
+          <div class="journal-title">Inside the Global Scholars Residential Camp</div>
+          <span class="journal-link">Shop GSP Line &nearr;</span>
+        </div>
+      </div>
+      <div class="journal-card" onclick="applyThemeCard('reformers')">
+        <img src="assets/community/ambedkar-london-gsp.jpg" alt="" class="journal-thumb" />
+        <div>
+          <div class="journal-date">Archive · Heritage</div>
+          <div class="journal-title">Dr. Ambedkar, Periyar &amp; Phule in Archival Print</div>
+          <span class="journal-link">Shop Reformers &nearr;</span>
+        </div>
+      </div>
+      <div class="journal-card" onclick="applyThemeCard('thought')">
+        <img src="assets/community/eklavya-classroom-scholar.jpg" alt="" class="journal-thumb" />
+        <div>
+          <div class="journal-date">Mentorship · Grassroots</div>
+          <div class="journal-title">First-Generation Scholars Building New Pathways</div>
+          <span class="journal-link">Shop Crest Line &nearr;</span>
+        </div>
+      </div>
+      <div class="journal-card" onclick="addStarterBundle(false)">
+        <img src="assets/community/gsp-campus-study.jpg" alt="" class="journal-thumb" />
+        <div>
+          <div class="journal-date">Campus Kit · 2026–27</div>
+          <div class="journal-title">First-Gen Starter Kit: Hoodie, Journal &amp; Brass Pen</div>
+          <span class="journal-link">View Kit (₹2,099) &nearr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Full-Viewport Closing Statement Section -->
+  <section class="statement-section" id="statement">
+    <div class="statement-badge">
+      <span class="statement-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Eklavya India Foundation · Our Statement</span>
+    </div>
+    <p class="statement-text">
+      Made for the first in their family to walk into a university hall. Grounded in residential mentorship, Ambedkarite thought, and collective belief — worn by scholars building what comes next.
+    </p>
+    <div class="statement-links">
+      <button onclick="addStarterBundle(false)">Shop Starter Kit (₹2,099) &nearr;</button>
+      <span class="or-muted">or</span>
+      <a href="#catalog">Explore All 46 Styles</a>
+    </div>
+    <div style="margin-top:24px; font-size:0.78rem; color:var(--text-muted); display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+      <button style="text-decoration:underline;" onclick="applyQuickPromo('FIRSTGEN10')">Use FIRSTGEN10 (10% off)</button>
+      <span>&middot;</span>
+      <button style="text-decoration:underline;" onclick="applyQuickPromo('EKLAVYA20')">Scholar Code EKLAVYA20 (20% off)</button>
+    </div>
+  </section>
+
+  <!-- 13. Trust Strip & Rounded White Footer Card -->
+  <div style="background:#ffffff;">
+    <div class="trust-strip">
+      <div class="trust-item">
+        <div class="trust-title">&#10022; 100% Scholar Aid</div>
+        <div class="trust-sub">Net proceeds fund Eklavya fellowships</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-title">&#10022; Archival Craft</div>
+        <div class="trust-sub">400 GSM combed cotton &amp; textured paper</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-title">&#10022; Free Delivery ₹999+</div>
+        <div class="trust-sub">Tracked Pan-India campus dispatch</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-title">&#10022; 46 Authentic Styles</div>
+        <div class="trust-sub">Across 10 curated Eklavya lines</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer-wrap">
+    <div class="footer-card">
+      <div class="footer-upper">
+        <div class="footer-col">
+          <h5>Mission Storefront</h5>
+          <p style="max-width:34ch;">Official merchandise preview for Eklavya India Foundation &amp; the Global Scholars Program.</p>
+          <a href="https://eklavyaindia.org" target="_blank" rel="noopener">eklavyaindia.org &nearr;</a>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <a href="#catalog" onclick="filterCategory('apparel', null)">Hoodies &amp; Tees</a>
+          <a href="#catalog" onclick="filterCategory('accessories', null)">Totes, Caps &amp; Keychains</a>
+          <a href="#catalog" onclick="filterCategory('stationery', null)">Journals, Pens &amp; Bookmarks</a>
+          <a href="#shopTheLook">Starter Kit (₹2,099)</a>
+        </div>
+        <div class="footer-col">
+          <h5>Collections &amp; Perks</h5>
+          <a href="#catalog" onclick="applyThemeCard('gsp')">Global Scholars Program</a>
+          <a href="#catalog" onclick="applyThemeCard('reformers')">Radical Reformers</a>
+          <a href="#catalog" onclick="applyThemeCard('thought')">Crest &amp; Single Thought</a>
+          <p style="margin-top:8px;">Promo: <strong>FIRSTGEN10</strong> / <strong>EKLAVYA20</strong></p>
+        </div>
+      </div>
+      <div class="footer-wordmark-row">
+        <div class="footer-big-brand">Eklavya India Foundation</div>
+        <div style="font-size:0.78rem; color:var(--text-muted);">&copy; 2026 Eklavya India Foundation · 10 Merch Lines · 46 Styles</div>
+      </div>
     </div>
   </footer>
 
@@ -1534,7 +1918,7 @@
         <div class="section-kicker">Order Confirmed (Demo)</div>
         <h2 style="font-size:1.35rem; font-weight:500; color:var(--success); margin-bottom:8px;">Thank you for supporting scholars</h2>
         <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;" id="orderConfirmMsg"></p>
-        <button class="btn-soft-primary" onclick="closeCheckout()">Continue Shopping</button>
+        <button class="btn-espresso-pill" onclick="closeCheckout()">Continue Shopping</button>
       </div>
     </div>
   </div>
@@ -1727,17 +2111,129 @@
       selectedViews[p.id] = 'front';
     });
 
+    // Scroll header transition
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('headerSearchBar');
+      bar.classList.toggle('open');
+      if (bar.classList.contains('open')) document.getElementById('searchInput').focus();
+    }
+    function toggleMobileNav() {
+      document.getElementById('mobileDrawerNav').classList.toggle('open');
+    }
+
+    // Hero Carousel
+    let heroIdx = 0;
+    function goHeroSlide(i) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      if (!slides.length) return;
+      heroIdx = i % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === heroIdx));
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
+    }
+    setInterval(() => goHeroSlide(heroIdx + 1), 6500);
+
+    // Shop the Look Hotspot Switcher
+    const LOOK_ITEMS = [
+      { prodId: 'pullover-hoodies', styleIdx: 3, cat: 'Apparel · 400 GSM Fleece', title: 'Eklavya Heavyweight Pullover Hoodie', price: '₹1,499', img: 'assets/merch/hoodie_charcoal_gsp_front.jpg' },
+      { prodId: 'hardcover-journals', styleIdx: 0, cat: 'Stationery · 100 GSM', title: 'Gold-Foil Hardcover Scholar Journal', price: '₹499', img: 'assets/merch/notebook_s1_gsp.jpg' },
+      { prodId: 'tote-bags', styleIdx: 0, cat: 'Organic Canvas Carry', title: 'Heavy Canvas Scholar Tote Bag', price: '₹399', img: 'assets/merch/tote_s1_gsp.jpg' }
+    ];
+    let currentLookIdx = 0;
+    function selectLookPin(idx) {
+      currentLookIdx = idx;
+      const item = LOOK_ITEMS[idx];
+      document.getElementById('lookCardImg').src = item.img;
+      document.getElementById('lookCardCat').textContent = item.cat;
+      document.getElementById('lookCardTitle').textContent = item.title;
+      document.getElementById('lookCardPrice').textContent = item.price;
+      document.querySelectorAll('.hotspot-pin').forEach((p, i) => p.classList.toggle('active', i === idx));
+      document.querySelectorAll('#shopTheLook .look-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    function openLookCurrentQuickView() {
+      const it = LOOK_ITEMS[currentLookIdx];
+      openQuickView(it.prodId, it.styleIdx);
+    }
+
+    // Section 8 Spotlight Buy Box
+    let spotSize = 'L', spotQty = 1;
+    function pickSpotSize(sz, btn) {
+      spotSize = sz;
+      document.getElementById('spotSizeLbl').textContent = sz;
+      document.querySelectorAll('#spotSizePills .size-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function stepSpotQty(d) {
+      spotQty = Math.max(1, spotQty + d);
+      document.getElementById('spotQtyVal').textContent = spotQty;
+    }
+    function addSpotToCart() {
+      addToCart('pullover-hoodies', 3, spotSize, spotQty);
+      openCart();
+    }
+    function buySpotNow() {
+      buyNowSingle('pullover-hoodies', 3, spotSize, spotQty);
+    }
+
+    // Section 10 Cohort Rotation Stories
+    const TRIBE_STORIES = [
+      {
+        photo: 'assets/community/eklavya-cohort-group.jpg',
+        prodId: 'tote-bags', styleIdx: 0,
+        prodImg: 'assets/merch/tote_s1_gsp.jpg',
+        prodName: 'Heavy Canvas Scholar Tote Bag', prodPrice: '₹399',
+        tag: 'Residential Cohort · Nagpur',
+        quote: '"Carrying something that reflects where we come from — first-generation scholars preparing together from rural Maharashtra to global campuses."',
+        author: 'GSP Cohort 2026–27'
+      },
+      {
+        photo: 'assets/community/gsp-campus-study.jpg',
+        prodId: 'hardcover-journals', styleIdx: 0,
+        prodImg: 'assets/merch/notebook_s1_gsp.jpg',
+        prodName: 'Gold-Foil Hardcover Journal', prodPrice: '₹499',
+        tag: 'Study Circle · Field Camp',
+        quote: '"From drafting SOPs under camp trees to peer essay workshops — simple tools and collective mentorship turn first-gen dreams into university offers."',
+        author: 'Undergraduate & PG Scholars'
+      },
+      {
+        photo: 'assets/community/eklavya-classroom-scholar.jpg',
+        prodId: 'tasseled-bookmarks', styleIdx: 0,
+        prodImg: 'assets/merch/bookmark_s1_gsp.jpg',
+        prodName: 'Tasseled Scholar Bookmark', prodPrice: '₹149',
+        tag: 'Global Scholars Fellowship',
+        quote: '"Every order contributes back into residential fellowships, test prep access, and first-generation student mentoring."',
+        author: 'Eklavya Alumni Network'
+      }
+    ];
+    function setTribeSlide(idx) {
+      const s = TRIBE_STORIES[idx];
+      document.getElementById('tribePhotoImg').src = s.photo;
+      document.getElementById('tribeProdImg').src = s.prodImg;
+      document.getElementById('tribeProdName').textContent = s.prodName;
+      document.getElementById('tribeProdPrice').textContent = s.prodPrice;
+      document.getElementById('tribeCohortTag').textContent = s.tag;
+      document.getElementById('tribeQuote').textContent = s.quote;
+      document.getElementById('tribeAuthor').textContent = s.author;
+      document.getElementById('tribeMiniLink').onclick = () => openQuickView(s.prodId, s.styleIdx);
+      document.querySelectorAll('.tribe-section .look-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+
     function setCategory(cat, btn) {
       activeCategory = cat;
       wishlistOnly = false;
+      document.getElementById('themeFilter').value = 'all';
       document.getElementById('wishlistFilterBtn').classList.remove('wish-filtered');
-      document.querySelectorAll('#categoryPills .filter-pill').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#categoryPills .chip-pill').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
       renderCatalog();
     }
     function filterCategory(cat, linkEl) {
-      const pill = document.querySelector(`#categoryPills .filter-pill[data-cat="${cat}"]`);
+      const pill = document.querySelector(`#categoryPills .chip-pill[data-cat="${cat}"]`);
       setCategory(cat, pill);
       if (linkEl) linkEl.classList.add('active');
     }
@@ -1750,23 +2246,33 @@
     function toggleWishlistOnly() {
       wishlistOnly = !wishlistOnly;
       document.getElementById('wishlistFilterBtn').classList.toggle('wish-filtered', wishlistOnly);
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
       renderCatalog();
     }
-    function applyThemeCard(theme) {
+    function applyThemeCard(theme, btn) {
+      activeCategory = 'all';
+      wishlistOnly = false;
       document.getElementById('themeFilter').value = theme;
+      document.querySelectorAll('#categoryPills .chip-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
       setViewMode('expanded');
       document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
     }
+    function resetCatalogFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('themeFilter').value = 'all';
+      document.getElementById('sortSelect').value = 'featured';
+      setCategory('all', document.querySelector('#categoryPills .chip-pill[data-cat="all"]'));
+      setViewMode('grouped');
+    }
     function syncSearch(val) {
       const d = document.getElementById('searchInput');
-      const m = document.getElementById('mobileSearchInput');
       if (d && d.value !== val) d.value = val;
-      if (m && m.value !== val) m.value = val;
       renderCatalog();
     }
 
     function renderCatalog() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       const theme = document.getElementById('themeFilter').value;
       const sort = document.getElementById('sortSelect').value;
 
@@ -1801,10 +2307,10 @@
 
         const totalStylesShown = list.reduce((sum, p) => sum + p.styles.length, 0);
         document.getElementById('resultCounter').textContent = `${list.length} lines · ${totalStylesShown} styles`;
-        document.getElementById('catalogHeading').textContent = wishlistOnly ? 'Saved Wishlist' : 'All Merch';
+        document.getElementById('catalogHeading').textContent = wishlistOnly ? 'Saved Wishlist' : 'Just Dropped';
 
         if (!list.length) {
-          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--bg-warm);border-radius:var(--radius-lg);"><h3>No matching merch</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Clear filters or search to view all 10 merch lines.</p></div>`;
+          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg-warm);border-radius:10px;"><h3>No matching merch</h3><p style="color:var(--text-muted);font-size:0.84rem;margin-top:6px;">Clear filters or search to view all 10 lines.</p></div>`;
           return;
         }
         document.getElementById('productGrid').innerHTML = list.map(p => renderGroupedCard(p)).join('');
@@ -1826,136 +2332,64 @@
         document.getElementById('catalogHeading').textContent = wishlistOnly ? 'Saved Styles' : 'All 46 Styles';
 
         if (!flat.length) {
-          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--bg-warm);border-radius:var(--radius-lg);"><h3>No matching styles</h3></div>`;
+          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg-warm);border-radius:10px;"><h3>No matching styles</h3></div>`;
           return;
         }
         document.getElementById('productGrid').innerHTML = flat.map(({ p, st, idx }) => renderExpandedCard(p, st, idx)).join('');
       }
     }
 
-    function heartSvg(filled) {
-      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+    function eyeSvg() {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
     }
 
-    function expandSvg() {
-      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>`;
+    function renderTrayMarkup(p, st, sIdx, badgeText) {
+      return `
+        <article class="tray-card" onclick="openQuickView('${p.id}', ${sIdx})">
+          <div class="tray-media">
+            <img src="${st.img}" alt="${p.name} - ${st.name}" loading="lazy" />
+            <span class="tray-new-badge"><span class="tray-new-dot"></span>${badgeText}</span>
+            <button class="tray-mobile-add" onclick="event.stopPropagation(); openQuickView('${p.id}', ${sIdx})" aria-label="Select options">+</button>
+            <div class="tray-hover-actions" onclick="event.stopPropagation()">
+              <button class="tray-circle-btn" onclick="openQuickView('${p.id}', ${sIdx})" title="Quick Add / Select Size" aria-label="Quick add">+</button>
+              <button class="tray-circle-btn" onclick="openQuickView('${p.id}', ${sIdx})" title="Quick View" aria-label="Quick view">${eyeSvg()}</button>
+            </div>
+          </div>
+          <div class="tray-meta">
+            <span class="tray-cat">${p.categoryLabel.split('·')[0].trim()}</span>
+            <h3 class="tray-title">${p.name}</h3>
+            <span class="tray-price">₹${p.price.toLocaleString('en-IN')}</span>
+          </div>
+        </article>
+      `;
     }
 
     function renderGroupedCard(p) {
       const sIdx = selectedStyles[p.id] || 0;
-      const st = p.styles[sIdx];
-      const view = selectedViews[p.id] || 'front';
-      const hasBack = Boolean(st.backImg);
-      const displayImg = (hasBack && view === 'back') ? st.backImg : st.img;
-      const sz = selectedSizes[p.id] || p.sizes[0];
-      const wishKey = `${p.id}::${st.id}`;
-      const isWished = wishlist.includes(wishKey);
-
-      return `
-        <article class="product-card">
-          <div class="card-media" onclick="openQuickView('${p.id}', ${sIdx})">
-            <img src="${displayImg}" alt="${p.name} - ${st.name}" loading="lazy" />
-            <div class="card-badges-top">
-              <span class="style-count-badge">${p.styles.length} styles</span>
-              <div class="card-top-actions" onclick="event.stopPropagation()">
-                <button class="circle-action ${isWished ? 'wish-active' : ''}" onclick="toggleWish('${wishKey}')" title="Save to Wishlist" aria-label="Save">${heartSvg(isWished)}</button>
-                <button class="circle-action" onclick="openQuickView('${p.id}', ${sIdx})" title="Quick View" aria-label="Quick view">${expandSvg()}</button>
-              </div>
-            </div>
-            ${hasBack ? `
-              <div class="front-back-toggle" onclick="event.stopPropagation()">
-                <button class="fb-btn ${view === 'front' ? 'active' : ''}" onclick="setCardView('${p.id}', 'front')">Front</button>
-                <button class="fb-btn ${view === 'back' ? 'active' : ''}" onclick="setCardView('${p.id}', 'back')">Back</button>
-              </div>
-            ` : ''}
-          </div>
-          <div class="card-body">
-            <div class="card-title-row">
-              <h3 class="card-title">${p.name}</h3>
-              <div class="card-price-inline">
-                <span class="price-main">₹${p.price.toLocaleString('en-IN')}</span>
-                <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
-              </div>
-            </div>
-
-            <div class="card-swatch-line">
-              <div class="swatch-dots">
-                ${p.styles.map((opt, idx) => `
-                  <button class="swatch-btn ${idx === sIdx ? 'active' : ''}" onclick="pickStyle('${p.id}', ${idx})" title="${opt.name}" aria-label="${opt.name}">
-                    <span class="swatch-btn-fill" style="background:${opt.color};"></span>
-                  </button>
-                `).join('')}
-              </div>
-              <span class="card-style-name">${st.name.split('—')[0].trim()}</span>
-            </div>
-
-            <div class="size-row">
-              <div class="size-pills">
-                ${p.sizes.map(sizeOpt => `
-                  <button class="size-chip ${sizeOpt === sz ? 'active' : ''}" onclick="pickSize('${p.id}', '${sizeOpt}')">${sizeOpt}</button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="card-cta-row">
-              <button class="btn-add-cart" onclick="addToCart('${p.id}', ${sIdx}, '${sz}', 1)">Add to Bag</button>
-              <button class="btn-buy-now" onclick="buyNowSingle('${p.id}', ${sIdx}, '${sz}', 1)">Buy Now</button>
-            </div>
-          </div>
-        </article>
-      `;
+      return renderTrayMarkup(p, p.styles[sIdx], sIdx, `${p.styles.length} styles`);
     }
 
     function renderExpandedCard(p, st, sIdx) {
-      const cardKey = `${p.id}__${st.id}`;
-      const view = selectedViews[cardKey] || 'front';
-      const hasBack = Boolean(st.backImg);
-      const displayImg = (hasBack && view === 'back') ? st.backImg : st.img;
-      const sz = selectedSizes[cardKey] || (p.sizes.includes('L') ? 'L' : p.sizes[0]);
-      const wishKey = `${p.id}::${st.id}`;
-      const isWished = wishlist.includes(wishKey);
+      return renderTrayMarkup(p, st, sIdx, st.name.split('—')[0].trim());
+    }
 
-      return `
-        <article class="product-card">
-          <div class="card-media" onclick="openQuickView('${p.id}', ${sIdx})">
-            <img src="${displayImg}" alt="${st.name}" loading="lazy" />
-            <div class="card-badges-top">
-              <span class="style-count-badge">${sIdx + 1}/${p.styles.length}</span>
-              <div class="card-top-actions" onclick="event.stopPropagation()">
-                <button class="circle-action ${isWished ? 'wish-active' : ''}" onclick="toggleWish('${wishKey}')" title="Save" aria-label="Save">${heartSvg(isWished)}</button>
-                <button class="circle-action" onclick="openQuickView('${p.id}', ${sIdx})" title="Quick View" aria-label="Quick view">${expandSvg()}</button>
-              </div>
-            </div>
-            ${hasBack ? `
-              <div class="front-back-toggle" onclick="event.stopPropagation()">
-                <button class="fb-btn ${view === 'front' ? 'active' : ''}" onclick="setCardView('${cardKey}', 'front')">Front</button>
-                <button class="fb-btn ${view === 'back' ? 'active' : ''}" onclick="setCardView('${cardKey}', 'back')">Back</button>
-              </div>
-            ` : ''}
-          </div>
-          <div class="card-body">
-            <div class="card-title-row">
-              <h3 class="card-title">${p.name}</h3>
-              <div class="card-price-inline">
-                <span class="price-main">₹${p.price.toLocaleString('en-IN')}</span>
-                <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
-              </div>
-            </div>
-            <div class="card-style-name">${st.name}</div>
-            <div class="size-row">
-              <div class="size-pills">
-                ${p.sizes.map(sizeOpt => `
-                  <button class="size-chip ${sizeOpt === sz ? 'active' : ''}" onclick="pickExpandedSize('${cardKey}', '${sizeOpt}')">${sizeOpt}</button>
-                `).join('')}
-              </div>
-            </div>
-            <div class="card-cta-row">
-              <button class="btn-add-cart" onclick="addToCart('${p.id}', ${sIdx}, '${sz}', 1)">Add to Bag</button>
-              <button class="btn-buy-now" onclick="buyNowSingle('${p.id}', ${sIdx}, '${sz}', 1)">Buy Now</button>
-            </div>
-          </div>
-        </article>
-      `;
+    let secondaryTab = 'best';
+    function setSecondaryTab(tab, btn) {
+      secondaryTab = tab;
+      document.querySelectorAll('#secondaryTabs .tray-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderSecondaryTrays();
+    }
+    function renderSecondaryTrays() {
+      let items = [];
+      if (secondaryTab === 'apparel') {
+        items = CATALOG.filter(p => p.category === 'apparel').flatMap(p => p.styles.slice(0, 2).map((st, i) => ({ p, st, idx: i }))).slice(0, 5);
+      } else if (secondaryTab === 'stationery') {
+        items = CATALOG.filter(p => p.category === 'stationery' || p.category === 'accessories').map(p => ({ p, st: p.styles[0], idx: 0 })).slice(0, 5);
+      } else {
+        items = CATALOG.slice(0, 5).map(p => ({ p, st: p.styles[0], idx: 0 }));
+      }
+      document.getElementById('secondaryTrayGrid').innerHTML = items.map(({ p, st, idx }) => renderTrayMarkup(p, st, idx, 'Popular')).join('');
     }
 
     function pickStyle(prodId, idx) {
@@ -2260,6 +2694,7 @@
     }
 
     renderCatalog();
+    renderSecondaryTrays();
     updateCartUI();
   </script>
 </body>
