@@ -88,8 +88,10 @@
     }
     .mobile-menu-btn {
       display: none;
+      flex-shrink: 0;
       width: 34px;
       height: 34px;
+      padding: 0;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -1308,6 +1310,14 @@
       .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
+      .nav-inner { padding: 0 12px; gap: 8px; }
+      .nav-left-group { gap: 10px; }
+      .nav-actions { gap: 6px; }
+      .lookbook-mini-card { gap: 8px; padding: 6px; }
+      .lookbook-mini-card > div { min-width: 0; flex: 1; }
+      .lookbook-mini-thumb { width: 48px; height: 48px; }
+      .lookbook-mini-label { font-size: 0.7rem; line-height: 1.2; overflow-wrap: anywhere; }
+      .lookbook-mini-sub { font-size: 0.66rem; }
       .hero-content { left: 16px; right: 16px; bottom: 44px; max-width: none; }
       .hero-pill-btn { width: 100%; }
       .chip-strip-section, .lookbook-mini-section, .tray-section, .split-look, .spotlight-section, .journal-section { padding-left: 14px; padding-right: 14px; }
@@ -1499,7 +1509,7 @@
 
   <!-- 5. Full-Bleed Campaign Banner + 2 Bottom-Left Mini Trays -->
   <section class="campaign-full">
-    <img src="assets/community/gsp-mentorship-session.jpg" alt="GSP Residential Mentorship" class="campaign-full-bg" />
+    <img src="assets/community/eklavya-classroom-scholar.jpg" alt="Eklavya Scholar at Residential Bootcamp" class="campaign-full-bg" style="object-position: 62% 24%;" />
     <div class="campaign-scrim"></div>
     <div class="campaign-inner">
       <div class="campaign-copy-row">
