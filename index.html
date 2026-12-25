@@ -3,44 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eklavya Store — Official Merch | Eklavya India Foundation</title>
+  <title>Eklavya Store — Global Scholars &amp; Foundation Merch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #ffffff;
-      --bg-studio: #faf7f2;
-      --bg-studio-hover: #f2ece1;
-      --bg-ink: #3b1a08;
-      --bg-ink-soft: #4e250f;
+      --bg-warm: #faf7f2;
+      --bg-warm-soft: #f4efe6;
+      --brand-espresso: #3b1a08;
       --brand-brown: #5c2e14;
       --brand-maroon: #7a1c24;
       --brand-maroon-soft: #fdf2f2;
+      --brand-gold: #f5b81d;
       --text-main: #22120a;
-      --text-muted: #635147;
-      --text-subtle: #8c7a6f;
-      --border: #e7dfd5;
-      --border-strong: #cfc2b2;
-      --accent: #7a1c24;
-      --accent-bright: #f5b81d;
-      --accent-tint: #fef3c7;
+      --text-muted: #6e5d52;
+      --text-subtle: #96867b;
+      --border: #ebe3d9;
+      --border-strong: #d6cabd;
       --success: #15803d;
       --danger: #b91c1c;
-      --radius: 2px;
-      --radius-md: 4px;
-      --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 6px;
+      --radius-lg: 10px;
+      --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: var(--font-body);
+      font-family: var(--font);
+      font-weight: 400;
       background: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.45;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -49,17 +46,15 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     img { display: block; max-width: 100%; }
 
-    .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
-    /* ---------------- Utility Promo Bar ---------------- */
+    /* ---------------- Quiet Top Strip ---------------- */
     .top-announcement {
-      background: var(--bg-ink);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 9px 16px;
+      background: var(--brand-espresso);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.78rem;
+      font-weight: 400;
+      padding: 8px 16px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -67,84 +62,64 @@
       flex-wrap: wrap;
     }
     .promo-pill {
-      color: var(--accent-bright);
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      border-bottom: 1px solid rgba(234, 179, 8, 0.45);
-      padding-bottom: 1px;
-      font-size: 0.7rem;
+      color: var(--brand-gold);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(245, 184, 29, 0.4);
+      font-size: 0.76rem;
       transition: opacity 0.2s;
     }
     .promo-pill:hover { opacity: 0.8; }
 
-    /* ---------------- Header / Navbar ---------------- */
+    /* ---------------- Minimal Header ---------------- */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1360px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 24px;
-      height: 68px;
+      padding: 0 28px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       flex-shrink: 0;
     }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-    }
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
+    .brand-logo { width: 34px; height: 34px; object-fit: contain; }
+    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-text-top {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text-main);
     }
     .brand-text-sub {
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.7rem;
+      font-weight: 400;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
-      align-items: stretch;
-      height: 68px;
-      gap: 4px;
+      align-items: center;
+      gap: 26px;
     }
     .nav-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 14px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.86rem;
+      font-weight: 500;
       color: var(--text-muted);
-      border-bottom: 2px solid transparent;
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
       transition: color 0.18s, border-color 0.18s;
     }
     .nav-link:hover { color: var(--brand-maroon); }
@@ -164,47 +139,44 @@
       align-items: center;
     }
     .search-box input {
-      width: 220px;
-      height: 38px;
-      padding: 0 12px 0 34px;
+      width: 190px;
+      height: 36px;
+      padding: 0 12px 0 32px;
       border: 1px solid var(--border);
-      background: var(--bg-studio);
+      background: var(--bg-warm);
       border-radius: var(--radius);
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-family: var(--font);
+      font-size: 0.82rem;
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.18s, background 0.18s, width 0.2s;
+      transition: border-color 0.2s, background 0.2s, width 0.22s;
     }
     .search-box input::placeholder { color: var(--text-subtle); }
     .search-box input:focus {
-      border-color: var(--text-main);
+      border-color: var(--brand-brown);
       background: #ffffff;
-      width: 250px;
+      width: 225px;
     }
     .search-icon {
       position: absolute;
-      left: 11px;
-      color: var(--text-muted);
+      left: 10px;
+      color: var(--text-subtle);
       pointer-events: none;
       display: inline-flex;
-      align-items: center;
     }
 
     .icon-btn {
-      height: 38px;
+      height: 36px;
       padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
       transition: border-color 0.18s, background 0.18s;
     }
     .icon-btn:hover { border-color: var(--brand-brown); }
@@ -214,39 +186,40 @@
       border-color: var(--brand-maroon);
     }
     .icon-btn.wish-filtered .badge-count {
-      background: #ffffff;
-      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
     }
 
     .badge-count {
-      min-width: 19px;
-      height: 19px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 5px;
-      border-radius: 2px;
-      background: var(--bg-studio);
+      border-radius: 999px;
+      background: var(--bg-warm-soft);
       color: var(--text-main);
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .cart-cta {
-      background: var(--bg-ink);
+      background: var(--brand-espresso);
       color: #ffffff;
-      border-color: var(--bg-ink);
+      border-color: var(--brand-espresso);
     }
     .cart-cta:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
     .cart-cta .badge-count {
-      background: var(--accent-bright);
-      color: var(--bg-ink);
+      background: var(--brand-gold);
+      color: var(--brand-espresso);
+      font-weight: 600;
     }
 
-    /* Mobile Sub-bar */
+    /* Mobile Sub-Bar */
     .mobile-subbar {
       display: none;
-      padding: 8px 14px 10px;
+      padding: 8px 16px 10px;
       background: #ffffff;
       border-top: 1px solid var(--border);
     }
@@ -258,441 +231,135 @@
     }
     .mobile-search-wrap input {
       width: 100%;
-      height: 38px;
-      padding: 0 12px 0 34px;
+      height: 36px;
+      padding: 0 12px 0 32px;
       border: 1px solid var(--border);
-      background: var(--bg-studio);
+      background: var(--bg-warm);
       border-radius: var(--radius);
-      font-family: var(--font-body);
+      font-family: var(--font);
       font-size: 0.84rem;
-      color: var(--text-main);
       outline: none;
     }
-    .mobile-search-wrap input:focus { border-color: var(--text-main); background: #ffffff; }
     .mobile-quick-nav {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .mobile-quick-nav::-webkit-scrollbar { display: none; }
     .mobile-quick-nav a {
       flex-shrink: 0;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border: 1px solid var(--border);
-      background: var(--bg-studio);
-      border-radius: var(--radius);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      background: var(--bg-warm);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--text-main);
     }
 
-    /* ---------------- Architectural Split Hero ---------------- */
+    /* ---------------- Calm Editorial Hero (Eklavya & GSP Vibe) ---------------- */
     .hero {
-      background: var(--bg-studio);
+      background: var(--bg-warm);
       border-bottom: 1px solid var(--border);
     }
-    .hero-grid {
-      max-width: 1360px;
+    .hero-inner {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 44px 24px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 40px;
-      align-items: center;
+      padding: 64px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
     }
     .hero-kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--brand-maroon);
     }
     .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw, 4.35rem);
-      font-weight: 900;
-      line-height: 0.96;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       color: var(--text-main);
-      margin-bottom: 16px;
+      max-width: 19ch;
     }
     .hero-sub {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      max-width: 44ch;
-      margin-bottom: 26px;
+      font-size: 1rem;
       font-weight: 400;
+      color: var(--text-muted);
+      max-width: 54ch;
+      line-height: 1.6;
     }
-    .hero-ctas {
+    .hero-actions {
       display: flex;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 34px;
+      margin-top: 8px;
     }
-    .btn-primary-solid {
+    .btn-soft-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 46px;
-      padding: 0 24px;
-      background: var(--brand-brown);
-      color: #ffffff;
-      border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background 0.18s, transform 0.18s;
-    }
-    .btn-primary-solid:hover { background: var(--brand-maroon); }
-
-    .btn-outline-solid {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 46px;
+      height: 42px;
       padding: 0 22px;
-      background: #ffffff;
-      color: var(--brand-brown);
-      border: 1px solid var(--brand-brown);
-      border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background 0.18s, color 0.18s, border-color 0.18s;
-    }
-    .btn-outline-solid:hover {
-      background: var(--brand-brown);
+      background: var(--brand-espresso);
       color: #ffffff;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background 0.2s var(--ease);
     }
+    .btn-soft-primary:hover { background: var(--brand-maroon); }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, max-content);
-      gap: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-strong);
-    }
-    .hero-stat-num {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
-      line-height: 1.05;
-    }
-    .hero-stat-lbl {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    /* ---------------- Flagship Spotlight Stage ---------------- */
-    .trending-stage {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-    }
-    .stage-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .live-pill {
+    .btn-soft-outline {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .stage-arrows { display: flex; gap: 6px; }
-    .stage-arrow {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: background 0.16s, border-color 0.16s, color 0.16s;
-    }
-    .stage-arrow:hover {
-      background: var(--bg-ink);
-      border-color: var(--bg-ink);
-      color: #ffffff;
-    }
-
-    .stage-body {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-    .stage-img-wrap {
-      position: relative;
-      background: var(--bg-studio);
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 14px;
-      overflow: hidden;
-    }
-    .stage-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: opacity 0.18s ease, transform 0.35s var(--ease);
-    }
-    .trending-stage:hover .stage-img-wrap img { transform: scale(1.03); }
-    .stage-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      background: var(--brand-maroon);
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: var(--radius);
-    }
-    .stage-info { display: flex; flex-direction: column; min-width: 0; }
-    .stage-style-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .stage-info h3 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin-bottom: 12px;
-    }
-    .stage-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stage-price {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
-    }
-    .stage-mrp {
-      font-size: 0.88rem;
-      text-decoration: line-through;
-      color: var(--text-subtle);
-      font-variant-numeric: tabular-nums;
-    }
-    .stage-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
-    }
-    .stage-btn-add, .stage-btn-buy {
-      height: 40px;
-      border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      transition: all 0.16s;
-    }
-    .stage-btn-add {
-      background: #ffffff;
+      height: 42px;
+      padding: 0 20px;
+      background: transparent;
       color: var(--brand-brown);
-      border: 1px solid var(--brand-brown);
-    }
-    .stage-btn-add:hover { background: var(--bg-studio); }
-    .stage-btn-buy {
-      background: var(--brand-brown);
-      color: #ffffff;
-      border: 1px solid var(--brand-brown);
-    }
-    .stage-btn-buy:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
-
-    .stage-dots {
-      display: flex;
-      gap: 6px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .stage-dot {
-      flex: 1;
-      height: 3px;
-      background: var(--border);
-      transition: background 0.2s;
-    }
-    .stage-dot.active { background: var(--brand-maroon); }
-
-    /* ---------------- Quick Drop Marquee Strip ---------------- */
-    .trending-feed-section {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
-      overflow: hidden;
-    }
-    .feed-header {
-      max-width: 1360px;
-      margin: 0 auto 12px;
-      padding: 0 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .feed-title {
-      font-family: var(--font-display);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-    .feed-shipping-note {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .marquee-track {
-      display: flex;
-      gap: 12px;
-      width: max-content;
-      animation: marqueeScroll 55s linear infinite;
-      padding: 2px 12px;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .feed-pill-card {
-      flex-shrink: 0;
-      width: 245px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 8px;
-      cursor: pointer;
-      transition: border-color 0.18s;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .feed-pill-card:hover { border-color: var(--text-main); }
-    .feed-pill-card img {
-      width: 58px;
-      height: 58px;
-      background: var(--bg-studio);
-      object-fit: contain;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-    .feed-pill-meta { min-width: 0; }
-    .feed-pill-name {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .feed-pill-style {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin: 2px 0;
-    }
-    .feed-pill-price {
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
+    .btn-soft-outline:hover {
+      border-color: var(--brand-brown);
+      background: #ffffff;
     }
 
-    /* ---------------- Main Catalog Header & Toolbar ---------------- */
-    main.container { padding-top: 48px; padding-bottom: 72px; }
+    /* ---------------- Main Catalog & Clean Filters ---------------- */
+    main.container { padding-top: 48px; padding-bottom: 76px; }
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: baseline;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
     .section-kicker {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 5px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--brand-maroon);
+      margin-bottom: 4px;
     }
     .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
       color: var(--text-main);
-      line-height: 1.05;
     }
     .result-counter {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -701,50 +368,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
+      gap: 14px;
+      padding: 12px 0 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       flex-wrap: wrap;
     }
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .filter-pill {
-      height: 36px;
+      height: 34px;
       padding: 0 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #ffffff;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 500;
       color: var(--text-muted);
-      transition: all 0.16s;
+      transition: all 0.18s;
     }
-    .filter-pill:hover { border-color: var(--text-main); color: var(--text-main); }
+    .filter-pill:hover { color: var(--text-main); background: var(--bg-warm); }
     .filter-pill.active {
-      background: var(--bg-ink);
+      background: var(--brand-espresso);
       color: #ffffff;
-      border-color: var(--bg-ink);
     }
 
     .toolbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .select-styled {
-      height: 36px;
-      padding: 0 12px;
+      height: 34px;
+      padding: 0 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: #ffffff;
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-family: var(--font);
+      font-size: 0.82rem;
       color: var(--text-main);
       outline: none;
       cursor: pointer;
     }
-    .select-styled:focus { border-color: var(--text-main); }
+    .select-styled:focus { border-color: var(--brand-brown); }
 
     .view-toggle {
       display: inline-flex;
@@ -753,56 +414,52 @@
       overflow: hidden;
     }
     .view-btn {
-      height: 34px;
-      padding: 0 12px;
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      height: 32px;
+      padding: 0 11px;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--text-muted);
       background: #ffffff;
     }
     .view-btn + .view-btn { border-left: 1px solid var(--border); }
     .view-btn.active {
-      background: var(--bg-ink);
-      color: #ffffff;
+      background: var(--bg-warm-soft);
+      color: var(--brand-espresso);
     }
 
-    /* ---------------- Flagship Product Grid ---------------- */
+    /* ---------------- Minimal Boutique Product Grid ---------------- */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 32px 24px;
     }
     .product-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s var(--ease);
+      background: #ffffff;
     }
-    .product-card:hover { border-color: var(--brand-brown); }
 
     .card-media {
       position: relative;
-      background: var(--bg-studio);
+      background: var(--bg-warm);
+      border-radius: var(--radius-lg);
       aspect-ratio: 1 / 1;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
+      transition: background 0.25s var(--ease);
     }
+    .product-card:hover .card-media { background: var(--bg-warm-soft); }
     .card-media img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: transform 0.35s var(--ease);
+      transition: transform 0.45s var(--ease);
     }
-    .product-card:hover .card-media img { transform: scale(1.04); }
+    .product-card:hover .card-media img { transform: scale(1.03); }
 
     .card-badges-top {
       position: absolute;
@@ -815,16 +472,12 @@
       pointer-events: none;
     }
     .style-count-badge {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-family: var(--font-display);
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
     .card-top-actions {
       display: flex;
@@ -833,20 +486,18 @@
       pointer-events: auto;
     }
     .circle-action {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--border);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       display: grid;
       place-items: center;
-      color: var(--text-main);
-      transition: border-color 0.16s, background 0.16s, color 0.16s;
+      color: var(--text-muted);
+      transition: color 0.16s, background 0.16s, transform 0.16s;
     }
-    .circle-action:hover { border-color: var(--brand-brown); color: var(--brand-maroon); }
+    .circle-action:hover { color: var(--brand-maroon); transform: scale(1.06); }
     .circle-action.wish-active {
       background: var(--brand-maroon);
-      border-color: var(--brand-maroon);
       color: #ffffff;
     }
 
@@ -856,86 +507,75 @@
       left: 50%;
       transform: translateX(-50%);
       display: inline-flex;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      overflow: hidden;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
       z-index: 2;
     }
     .fb-btn {
-      padding: 4px 10px;
-      font-family: var(--font-display);
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 500;
       color: var(--text-muted);
     }
-    .fb-btn + .fb-btn { border-left: 1px solid var(--border); }
     .fb-btn.active {
-      background: var(--bg-ink);
+      background: var(--brand-espresso);
       color: #ffffff;
     }
 
     .card-body {
-      padding: 16px;
+      padding: 14px 2px 4px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
     .card-title-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: baseline;
+      gap: 12px;
     }
     .card-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.35;
       color: var(--text-main);
     }
-    .price-off {
+    .card-price-inline {
       flex-shrink: 0;
-      font-family: var(--font-display);
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--brand-maroon);
-      background: var(--brand-maroon-soft);
-      border: 1px solid rgba(122, 28, 36, 0.18);
-      padding: 3px 6px;
-      border-radius: var(--radius);
-    }
-
-    .card-price-row {
-      display: flex;
+      display: inline-flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
     }
     .price-main {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 900;
+      font-size: 0.95rem;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--text-main);
     }
     .price-mrp {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       text-decoration: line-through;
       color: var(--text-subtle);
       font-variant-numeric: tabular-nums;
     }
+    .price-off {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--brand-maroon);
+      background: var(--brand-maroon-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
 
-    /* Color Swatch Dots (Replaces Cluttered "Style 1" Pills) */
-    .card-swatch-row {
+    /* Clean Color Swatch Dots */
+    .card-swatch-line {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .swatch-dots {
       display: flex;
@@ -944,15 +584,14 @@
       flex-wrap: wrap;
     }
     .swatch-btn {
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(0, 0, 0, 0.16);
       padding: 2px;
-      background: transparent;
       display: grid;
       place-items: center;
-      transition: transform 0.14s, border-color 0.14s;
+      transition: transform 0.15s, border-color 0.15s;
     }
     .swatch-btn-fill {
       width: 100%;
@@ -961,13 +600,12 @@
       display: block;
     }
     .swatch-btn.active {
-      border: 2px solid var(--text-main);
-      transform: scale(1.08);
+      border: 1.5px solid var(--brand-espresso);
+      transform: scale(1.12);
     }
     .card-style-name {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -979,31 +617,24 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .size-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
     .size-pills { display: flex; gap: 4px; flex-wrap: wrap; }
     .size-chip {
-      height: 26px;
-      min-width: 30px;
-      padding: 0 8px;
+      height: 25px;
+      min-width: 28px;
+      padding: 0 7px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 4px;
       background: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-main);
-      transition: all 0.14s;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.15s;
     }
-    .size-chip:hover { border-color: var(--text-main); }
+    .size-chip:hover { border-color: var(--brand-brown); color: var(--text-main); }
     .size-chip.active {
-      background: var(--bg-ink);
-      color: #ffffff;
-      border-color: var(--bg-ink);
+      background: var(--bg-warm-soft);
+      color: var(--brand-espresso);
+      border-color: var(--brand-brown);
     }
 
     .card-cta-row {
@@ -1014,261 +645,176 @@
       padding-top: 6px;
     }
     .btn-add-cart, .btn-buy-now {
-      height: 40px;
+      height: 36px;
       border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      transition: all 0.16s;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.18s;
     }
     .btn-add-cart {
       background: #ffffff;
-      color: var(--brand-brown);
-      border: 1px solid var(--brand-brown);
+      color: var(--brand-espresso);
+      border: 1px solid var(--border-strong);
     }
-    .btn-add-cart:hover { background: var(--bg-studio); }
+    .btn-add-cart:hover { border-color: var(--brand-brown); background: var(--bg-warm); }
     .btn-buy-now {
-      background: var(--brand-brown);
+      background: var(--brand-espresso);
       color: #ffffff;
-      border: 1px solid var(--brand-brown);
     }
-    .btn-buy-now:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
+    .btn-buy-now:hover { background: var(--brand-maroon); }
 
-    /* ---------------- Starter Bundle Banner ---------------- */
-    .bundle-banner {
-      margin-top: 64px;
-      background: linear-gradient(135deg, var(--bg-ink) 0%, #4e2212 60%, var(--brand-maroon) 100%);
-      border-top: 3px solid var(--accent-bright);
-      color: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .bundle-kicker {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      margin-bottom: 10px;
-    }
-    .bundle-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-    .bundle-sub {
-      color: #e7dfd5;
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      max-width: 44ch;
-    }
-    .bundle-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .bundle-price {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: #ffffff;
-    }
-    .bundle-mrp {
-      font-size: 1rem;
-      text-decoration: line-through;
-      color: #cbbba9;
-      font-variant-numeric: tabular-nums;
-    }
-    .bundle-off {
-      font-family: var(--font-display);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--accent-bright);
-      color: var(--bg-ink);
-      padding: 4px 8px;
-      border-radius: var(--radius);
-    }
-    .btn-white-solid {
-      height: 44px;
-      padding: 0 22px;
-      background: #ffffff;
-      color: var(--bg-ink);
-      border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: opacity 0.16s;
-    }
-    .btn-white-solid:hover { opacity: 0.9; }
-    .btn-white-outline {
-      height: 44px;
-      padding: 0 20px;
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: border-color 0.16s;
-    }
-    .btn-white-outline:hover { border-color: #ffffff; }
-
-    .bundle-thumbs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .bundle-thumb {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius);
-      padding: 10px;
-      text-align: center;
-    }
-    .bundle-thumb img {
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      object-fit: contain;
-      background: #ffffff;
-      padding: 6px;
-      margin-bottom: 8px;
-    }
-    .bundle-thumb span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #f5efe6;
-    }
-
-    /* ---------------- Collections Strip ---------------- */
-    .collections-section { margin-top: 64px; }
+    /* ---------------- Smooth Collections & Starter Strip ---------------- */
+    .collections-section { margin-top: 72px; }
     .collections-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
     .collection-card {
-      background: var(--bg-studio);
+      background: var(--bg-warm);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      border-radius: var(--radius-lg);
+      padding: 26px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), background 0.2s;
     }
     .collection-card:hover {
       border-color: var(--brand-brown);
       background: #ffffff;
+      transform: translateY(-2px);
     }
     .collection-num {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--brand-maroon);
     }
     .collection-card h4 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.015em;
+      font-size: 1.08rem;
+      font-weight: 600;
       color: var(--text-main);
     }
     .collection-card p {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .collection-link {
       margin-top: auto;
       padding-top: 8px;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--brand-brown);
     }
 
-    /* ---------------- Footer ---------------- */
+    /* Simple Starter Kit Strip (No photo clutter) */
+    .bundle-banner {
+      margin-top: 56px;
+      background: var(--brand-espresso);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .bundle-kicker {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--brand-gold);
+      margin-bottom: 6px;
+    }
+    .bundle-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .bundle-sub {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      max-width: 54ch;
+    }
+    .bundle-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .bundle-price-row { display: flex; align-items: baseline; gap: 10px; }
+    .bundle-price { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bundle-mrp { font-size: 0.92rem; text-decoration: line-through; color: rgba(255, 255, 255, 0.5); }
+    .btn-white-solid {
+      height: 40px;
+      padding: 0 20px;
+      background: #ffffff;
+      color: var(--brand-espresso);
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .btn-white-solid:hover { opacity: 0.92; }
+    .btn-white-outline {
+      height: 40px;
+      padding: 0 18px;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .btn-white-outline:hover { border-color: #ffffff; }
+
+    /* ---------------- Quiet Footer ---------------- */
     footer {
-      background: var(--bg-ink);
-      border-top: 3px solid var(--brand-maroon);
-      color: #e7dfd5;
-      padding: 52px 24px 28px;
+      background: var(--brand-espresso);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 48px 28px 28px;
     }
     .footer-inner {
-      max-width: 1360px;
+      max-width: 1280px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 32px;
-      padding-bottom: 36px;
+      gap: 28px;
+      padding-bottom: 32px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .footer-brand-name {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
+    .footer-brand-name { font-size: 0.98rem; font-weight: 600; color: #ffffff; }
     .footer-col h5 {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 12px;
     }
     .footer-col a, .footer-col p {
       display: block;
-      font-size: 0.82rem;
-      color: #d6c8b8;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.82);
       margin-bottom: 8px;
     }
     .footer-col a:hover { color: #ffffff; }
     .footer-bottom {
-      max-width: 1360px;
-      margin: 22px auto 0;
+      max-width: 1280px;
+      margin: 20px auto 0;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.74rem;
-      color: #b7a593;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.58);
     }
 
     /* ---------------- Overlays, Drawer, Modals ---------------- */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 15, 16, 0.55);
+      background: rgba(34, 18, 10, 0.45);
       z-index: 80;
       opacity: 0;
       pointer-events: none;
@@ -1281,7 +827,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(440px, 100vw);
+      width: min(420px, 100vw);
       background: #ffffff;
       z-index: 90;
       display: flex;
@@ -1298,13 +844,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .drawer-head h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    .drawer-head h3 { font-size: 1rem; font-weight: 600; }
     .close-x {
       width: 32px;
       height: 32px;
@@ -1312,48 +852,37 @@
       border-radius: var(--radius);
       display: grid;
       place-items: center;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.88rem;
     }
-    .close-x:hover { background: var(--bg-studio); border-color: var(--text-main); }
+    .close-x:hover { background: var(--bg-warm); }
 
     .drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
     .shipping-bar {
-      background: var(--bg-studio);
+      background: var(--bg-warm);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-main);
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
     }
-    .progress-track {
-      height: 4px;
-      background: var(--border);
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--bg-ink);
-      transition: width 0.25s;
-    }
+    .progress-track { height: 4px; background: var(--border); margin-top: 8px; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--brand-brown); transition: width 0.25s; }
 
     .cart-item {
       display: grid;
-      grid-template-columns: 74px 1fr;
+      grid-template-columns: 72px 1fr;
       gap: 12px;
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
     .cart-item img {
-      width: 74px;
-      height: 74px;
-      background: var(--bg-studio);
+      width: 72px;
+      height: 72px;
+      background: var(--bg-warm);
+      border-radius: var(--radius);
       object-fit: contain;
       padding: 6px;
-      border: 1px solid var(--border);
     }
     .qty-ctrl {
       display: inline-flex;
@@ -1361,55 +890,28 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }
-    .qty-ctrl button {
-      width: 28px;
-      height: 28px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-    }
-    .qty-ctrl button:hover { background: var(--bg-studio); }
-    .qty-ctrl span {
-      min-width: 28px;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .qty-ctrl button { width: 26px; height: 26px; display: grid; place-items: center; }
+    .qty-ctrl span { min-width: 26px; text-align: center; font-size: 0.8rem; font-weight: 500; }
 
-    .drawer-foot {
-      padding: 16px 20px 20px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-    .promo-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .drawer-foot { padding: 16px 20px 20px; border-top: 1px solid var(--border); }
+    .promo-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .promo-row input {
       flex: 1;
       height: 36px;
       padding: 0 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
+      font-size: 0.8rem;
       outline: none;
     }
-    .promo-row input:focus { border-color: var(--text-main); }
     .promo-row button {
       height: 36px;
       padding: 0 14px;
-      background: var(--bg-ink);
+      background: var(--brand-espresso);
       color: #ffffff;
       border-radius: var(--radius);
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 500;
     }
 
     /* Modals */
@@ -1429,36 +931,25 @@
       position: relative;
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      width: min(880px, 100%);
+      border-radius: var(--radius-lg);
+      width: min(860px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       padding: 28px;
     }
-    .qv-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 28px;
-      align-items: start;
-    }
+    .qv-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: start; }
     .qv-img-box {
       position: relative;
-      background: var(--bg-studio);
+      background: var(--bg-warm);
+      border-radius: var(--radius-lg);
       aspect-ratio: 1 / 1;
       padding: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .qv-img-box img {
-      max-height: 360px;
-      object-fit: contain;
-    }
-    .qv-styles-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .qv-img-box img { max-height: 340px; object-fit: contain; }
+    .qv-styles-grid { display: flex; flex-wrap: wrap; gap: 6px; }
     .qv-style-btn {
       display: inline-flex;
       align-items: center;
@@ -1466,66 +957,38 @@
       padding: 5px 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.76rem;
       background: #ffffff;
     }
-    .qv-style-btn:hover { border-color: var(--text-main); }
-    .qv-style-btn.active {
-      background: var(--bg-ink);
-      color: #ffffff;
-      border-color: var(--bg-ink);
-    }
-    .qv-swatch-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1px solid rgba(0,0,0,0.2);
-      flex-shrink: 0;
-    }
+    .qv-style-btn.active { background: var(--brand-espresso); color: #ffffff; border-color: var(--brand-espresso); }
+    .qv-swatch-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); }
 
-    .checkout-box { width: min(620px, 100%); }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
+    .checkout-box { width: min(600px, 100%); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
     .form-field.full { grid-column: 1 / -1; }
-    .form-field label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
+    .form-field label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
     .form-field input, .form-field select {
       width: 100%;
-      height: 40px;
-      padding: 0 12px;
+      height: 38px;
+      padding: 0 11px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      font-family: var(--font-body);
+      font-family: var(--font);
       font-size: 0.85rem;
       outline: none;
     }
-    .form-field input:focus, .form-field select:focus { border-color: var(--text-main); }
+    .form-field input:focus { border-color: var(--brand-brown); }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--bg-ink);
+      background: var(--brand-espresso);
       color: #ffffff;
       padding: 10px 18px;
-      border-radius: var(--radius);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      border-radius: 999px;
+      font-size: 0.82rem;
       z-index: 120;
       opacity: 0;
       pointer-events: none;
@@ -1533,60 +996,47 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ---------------- Responsive Breakpoints ---------------- */
-    @media (max-width: 1100px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px; }
+    @media (max-width: 1024px) {
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bundle-banner { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr 1fr; }
     }
-
     @media (max-width: 820px) {
       .nav-links, .search-box { display: none; }
       .mobile-subbar { display: block; }
-      .nav-inner { padding: 0 14px; height: 60px; }
-      .collections-strip { grid-template-columns: 1fr; }
-      .qv-grid { grid-template-columns: 1fr; }
-      .stage-body { grid-template-columns: 1fr; text-align: left; }
-      .stage-img-wrap { aspect-ratio: 4 / 3; }
+      .nav-inner { padding: 0 16px; height: 60px; }
+      .collections-strip, .qv-grid { grid-template-columns: 1fr; }
+      .bundle-right { align-items: flex-start; }
     }
-
-    @media (max-width: 640px) {
-      .container, .feed-header { padding: 0 14px; }
-      .hero-grid { padding: 24px 14px; }
-      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .hero-stat-num { font-size: 1.25rem; }
-      .product-grid { grid-template-columns: 1fr; gap: 16px; }
-      .bundle-banner { padding: 22px 16px; }
-      .bundle-thumbs { grid-template-columns: repeat(2, 1fr); }
-      .form-grid { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr; gap: 24px; }
-      .top-announcement { font-size: 0.65rem; gap: 8px; }
+    @media (max-width: 600px) {
+      .container, .hero-inner { padding-left: 16px; padding-right: 16px; }
+      .hero-inner { padding-top: 40px; padding-bottom: 36px; }
+      .product-grid { grid-template-columns: 1fr; gap: 24px; }
+      .form-grid, .footer-inner { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Utility Bar -->
+  <!-- Quiet Utility Strip -->
   <div class="top-announcement">
-    <span>Eklavya India Foundation — 100% Proceeds Support First-Gen Scholars</span>
-    <button class="promo-pill" onclick="applyQuickPromo('FIRSTGEN10')">Code: FIRSTGEN10 (10% Off)</button>
-    <button class="promo-pill" onclick="applyQuickPromo('EKLAVYA20')">Scholar: EKLAVYA20 (20% Off)</button>
+    <span>Eklavya India Foundation · 100% proceeds support first-generation scholars</span>
+    <button class="promo-pill" onclick="applyQuickPromo('FIRSTGEN10')">Code: FIRSTGEN10 (10% off)</button>
+    <button class="promo-pill" onclick="applyQuickPromo('EKLAVYA20')">Scholar code: EKLAVYA20 (20% off)</button>
   </div>
 
-  <!-- Navbar -->
+  <!-- Minimal Navbar -->
   <header class="navbar">
     <div class="nav-inner">
       <a href="#top" class="brand">
-        <img src="assets/merch/eklavya_crest.png" alt="Eklavya India Foundation Crest" class="brand-logo" />
+        <img src="assets/merch/eklavya_crest.png" alt="Eklavya India Foundation" class="brand-logo" />
         <div class="brand-wordmark">
           <span class="brand-text-top">Eklavya Store</span>
-          <span class="brand-text-sub">Official Scholar Merch</span>
+          <span class="brand-text-sub">Global Scholars &amp; Foundation</span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Primary categories">
-        <a href="#catalog" class="nav-link active" onclick="filterCategory('all', this)">All Merch</a>
+      <nav class="nav-links" aria-label="Store categories">
+        <a href="#catalog" class="nav-link active" onclick="filterCategory('all', this)">All</a>
         <a href="#catalog" class="nav-link" onclick="filterCategory('apparel', this)">Apparel</a>
         <a href="#catalog" class="nav-link" onclick="filterCategory('accessories', this)">Accessories</a>
         <a href="#catalog" class="nav-link" onclick="filterCategory('stationery', this)">Stationery</a>
@@ -1596,118 +1046,61 @@
       <div class="nav-actions">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </span>
-          <input type="text" id="searchInput" placeholder="Search merch..." oninput="syncSearch(this.value)" />
+          <input type="text" id="searchInput" placeholder="Search store..." oninput="syncSearch(this.value)" />
         </div>
-        <button class="icon-btn" id="wishlistFilterBtn" onclick="toggleWishlistOnly()" title="Saved Items" aria-label="Wishlist">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <button class="icon-btn" id="wishlistFilterBtn" onclick="toggleWishlistOnly()" title="Saved Items" aria-label="Saved items">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           <span class="badge-count" id="wishCount">0</span>
         </button>
         <button class="icon-btn cart-cta" onclick="openCart()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          Bag <span class="badge-count" id="cartCount">0</span>
+          <span>Bag</span>
+          <span class="badge-count" id="cartCount">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Sub-Bar -->
     <div class="mobile-subbar">
       <div class="mobile-search-wrap">
         <span class="search-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <input type="text" id="mobileSearchInput" placeholder="Search hoodies, caps, totes, journals..." oninput="syncSearch(this.value)" />
+        <input type="text" id="mobileSearchInput" placeholder="Search hoodies, totes, caps..." oninput="syncSearch(this.value)" />
       </div>
       <div class="mobile-quick-nav">
-        <a href="#catalog" onclick="filterCategory('all', null)">All (10)</a>
+        <a href="#catalog" onclick="filterCategory('all', null)">All</a>
         <a href="#catalog" onclick="filterCategory('apparel', null)">Apparel</a>
         <a href="#catalog" onclick="filterCategory('accessories', null)">Accessories</a>
         <a href="#catalog" onclick="filterCategory('stationery', null)">Stationery</a>
-        <a href="#bundle">Starter Kit</a>
         <a href="#collections">Collections</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Split -->
+  <!-- Simple Calm Hero -->
   <section class="hero" id="top">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-kicker">2026–27 Official Collection</div>
-        <h1 class="hero-title">Wear The<br />Movement.</h1>
-        <p class="hero-sub">
-          Heavyweight 400 GSM hoodies, organic totes, twill caps, and archival stationery crafted for first-generation scholars.
-        </p>
-        <div class="hero-ctas">
-          <a href="#catalog" class="btn-primary-solid">Shop Collection &rarr;</a>
-          <a href="#bundle" class="btn-outline-solid">Starter Kit</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="hero-stat-num">10</div>
-            <div class="hero-stat-lbl">Merch Lines</div>
-          </div>
-          <div>
-            <div class="hero-stat-num">46</div>
-            <div class="hero-stat-lbl">Style Editions</div>
-          </div>
-          <div>
-            <div class="hero-stat-num">100%</div>
-            <div class="hero-stat-lbl">Scholar Aid</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Flagship Spotlight Stage -->
-      <div class="trending-stage" onmouseenter="pauseTrending()" onmouseleave="resumeTrending()">
-        <div class="stage-topbar">
-          <span class="live-pill"><span class="live-dot"></span> Featured Drop</span>
-          <div class="stage-arrows">
-            <button class="stage-arrow" onclick="stepTrending(-1)" aria-label="Previous slide">&larr;</button>
-            <button class="stage-arrow" onclick="stepTrending(1)" aria-label="Next slide">&rarr;</button>
-          </div>
-        </div>
-        <div class="stage-body">
-          <div class="stage-img-wrap">
-            <span class="stage-tag" id="stageTag">Trending #1</span>
-            <img id="stageImg" src="assets/merch/hoodie_pullover_s2_reformers.jpg" alt="Eklavya Heavyweight Pullover Hoodie" />
-          </div>
-          <div class="stage-info">
-            <div class="stage-style-label" id="stageStyle">7 Styles · Radical Reformers Trio</div>
-            <h3 id="stageTitle">Eklavya Heavyweight Pullover Hoodie</h3>
-            <div class="stage-price-row">
-              <span class="stage-price" id="stagePrice">₹1,499</span>
-              <span class="stage-mrp" id="stageMrp">₹1,899</span>
-            </div>
-            <div class="stage-actions">
-              <button class="stage-btn-add" onclick="addTrendingToCart()">+ Add to Bag</button>
-              <button class="stage-btn-buy" onclick="buyTrendingNow()">Buy Now</button>
-            </div>
-          </div>
-        </div>
-        <div class="stage-dots" id="stageDots"></div>
+    <div class="hero-inner">
+      <span class="hero-kicker">Eklavya India Foundation · Global Scholars Program</span>
+      <h1 class="hero-title">Everyday essentials for first-generation scholars.</h1>
+      <p class="hero-sub">
+        From grassroots classrooms to global campuses — quiet, thoughtfully crafted hoodies, totes, and desk pieces supporting Eklavya fellows.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-soft-primary">Explore Collection</a>
+        <a href="#collections" class="btn-soft-outline">Global Scholars Line</a>
       </div>
     </div>
-  </section>
-
-  <!-- Quick-Drop Marquee Feed -->
-  <section class="trending-feed-section" aria-label="Featured styles feed">
-    <div class="feed-header">
-      <div class="feed-title">Quick Browse — Click Any Style</div>
-      <div class="feed-shipping-note">Free Pan-India Shipping Over ₹999</div>
-    </div>
-    <div class="marquee-track" id="marqueeTrack"></div>
   </section>
 
   <!-- Main Catalog -->
   <main class="container" id="catalog">
     <div class="section-head">
       <div>
-        <div class="section-kicker">Official Catalog</div>
+        <div class="section-kicker">Storefront</div>
         <h2 class="section-title" id="catalogHeading">All Merch</h2>
       </div>
-      <div class="result-counter" id="resultCounter">10 Lines · 46 Styles</div>
+      <div class="result-counter" id="resultCounter">10 lines · 46 styles</div>
     </div>
 
     <div class="toolbar">
@@ -1719,21 +1112,21 @@
       </div>
 
       <div class="toolbar-right">
-        <select id="themeFilter" class="select-styled" onchange="renderCatalog()" aria-label="Filter by collection theme">
+        <select id="themeFilter" class="select-styled" onchange="renderCatalog()" aria-label="Filter by collection">
           <option value="all">All Collections</option>
           <option value="gsp">Global Scholars Program</option>
           <option value="reformers">Radical Reformers</option>
-          <option value="thought">Eklavya Crest &amp; Thought</option>
+          <option value="thought">Crest &amp; Single Thought</option>
         </select>
 
         <select id="sortSelect" class="select-styled" onchange="renderCatalog()" aria-label="Sort products">
-          <option value="featured">Sort: Featured</option>
+          <option value="featured">Featured</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
           <option value="styles-desc">Most Styles</option>
         </select>
 
-        <div class="view-toggle" title="Switch between grouped lines or all 46 individual styles">
+        <div class="view-toggle" title="Switch between grouped lines or all individual styles">
           <button class="view-btn active" id="viewGroupedBtn" onclick="setViewMode('grouped')">By Line (10)</button>
           <button class="view-btn" id="viewExpandedBtn" onclick="setViewMode('expanded')">All 46 Styles</button>
         </div>
@@ -1743,94 +1136,77 @@
     <!-- Product Grid -->
     <div class="product-grid" id="productGrid"></div>
 
-    <!-- First-Gen Starter Bundle -->
-    <section class="bundle-banner" id="bundle">
-      <div>
-        <div class="bundle-kicker">Campus Pack · Save ₹446</div>
-        <h2 class="bundle-title">First-Gen Scholar Starter Kit</h2>
-        <p class="bundle-sub">
-          Heavyweight Pullover Hoodie, Gold-Foil Hardcover Journal, Brass Signature Pen, and Mega Sticker Pack in one curated kit.
-        </p>
-        <div class="bundle-price-row">
-          <span class="bundle-price">₹2,099</span>
-          <span class="bundle-mrp">₹2,545</span>
-          <span class="bundle-off">18% Off</span>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn-white-solid" onclick="addStarterBundle(false)">+ Add Kit to Bag</button>
-          <button class="btn-white-outline" onclick="addStarterBundle(true)">Express Buy</button>
-        </div>
-      </div>
-      <div class="bundle-thumbs">
-        <div class="bundle-thumb">
-          <img src="assets/merch/hoodie_black_aim_back.jpg" alt="Pullover Hoodie" />
-          <span>Hoodie ₹1,499</span>
-        </div>
-        <div class="bundle-thumb">
-          <img src="assets/merch/notebook_s4_crest.jpg" alt="Hardcover Journal" />
-          <span>Journal ₹499</span>
-        </div>
-        <div class="bundle-thumb">
-          <img src="assets/merch/pen_s4_crest.jpg" alt="Signature Pen" />
-          <span>Pen ₹349</span>
-        </div>
-        <div class="bundle-thumb">
-          <img src="assets/merch/stickers_s4_mega.jpg" alt="Sticker Pack" />
-          <span>Stickers ₹199</span>
-        </div>
-      </div>
-    </section>
-
     <!-- Signature Collections -->
     <section id="collections" class="collections-section">
       <div class="section-head" style="margin-bottom: 18px;">
         <div>
           <div class="section-kicker">Three Lines</div>
-          <h2 class="section-title">Shop By Collection</h2>
+          <h2 class="section-title">Shop by Collection</h2>
         </div>
       </div>
       <div class="collections-strip">
         <div class="collection-card" onclick="applyThemeCard('gsp')">
           <div class="collection-num">Collection 01</div>
           <h4>Global Scholars Program</h4>
-          <p>Built for grassroots-to-global fellows and university cohorts.</p>
-          <span class="collection-link">Shop GSP &rarr;</span>
+          <p>Designed for fellows travelling from grassroots communities to universities worldwide.</p>
+          <span class="collection-link">Explore GSP &rarr;</span>
         </div>
         <div class="collection-card" onclick="applyThemeCard('reformers')">
           <div class="collection-num">Collection 02</div>
           <h4>Radical Reformers</h4>
           <p>Honoring Dr. B.R. Ambedkar, Periyar, and Savitribai Phule.</p>
-          <span class="collection-link">Shop Reformers &rarr;</span>
+          <span class="collection-link">Explore Reformers &rarr;</span>
         </div>
         <div class="collection-card" onclick="applyThemeCard('thought')">
           <div class="collection-num">Collection 03</div>
           <h4>Crest &amp; Single Thought</h4>
-          <p>Minimalist gold-and-monochrome emblems for everyday carry.</p>
-          <span class="collection-link">Shop Crest &rarr;</span>
+          <p>Minimalist gold-and-earth emblems for quiet everyday carry.</p>
+          <span class="collection-link">Explore Crest &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Starter Kit Banner -->
+    <section class="bundle-banner" id="bundle">
+      <div>
+        <div class="bundle-kicker">Campus Starter Kit · Save ₹446</div>
+        <h2 class="bundle-title">First-Gen Scholar Bundle</h2>
+        <p class="bundle-sub">
+          Heavyweight Pullover Hoodie, Hardcover Journal, Brass Signature Pen, and Sticker Pack curated together.
+        </p>
+      </div>
+      <div class="bundle-right">
+        <div class="bundle-price-row">
+          <span class="bundle-price">₹2,099</span>
+          <span class="bundle-mrp">₹2,545</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-white-solid" onclick="addStarterBundle(false)">Add Kit to Bag</button>
+          <button class="btn-white-outline" onclick="addStarterBundle(true)">Express Buy</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Quiet Footer -->
   <footer>
     <div class="footer-inner">
       <div class="footer-col">
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <img src="assets/merch/eklavya_crest.png" alt="Eklavya" style="width: 36px; height: 36px; object-fit: contain;" />
+          <img src="assets/merch/eklavya_crest.png" alt="Eklavya" style="width: 32px; height: 32px; object-fit: contain;" />
           <div class="footer-brand-name">Eklavya India Foundation</div>
         </div>
-        <p style="max-width: 36ch;">Official merch storefront. Net proceeds fund fellowships and higher-education access for first-generation scholars.</p>
+        <p style="max-width: 36ch;">Official merch storefront. Net proceeds support fellowships and higher-education access for first-generation scholars.</p>
       </div>
       <div class="footer-col">
         <h5>Shop</h5>
         <a href="#catalog" onclick="setCategory('apparel', document.querySelector('[data-cat=apparel]'))">Hoodies &amp; Tees</a>
         <a href="#catalog" onclick="setCategory('accessories', document.querySelector('[data-cat=accessories]'))">Totes, Caps &amp; Keychains</a>
         <a href="#catalog" onclick="setCategory('stationery', document.querySelector('[data-cat=stationery]'))">Journals, Pens &amp; Bookmarks</a>
-        <a href="#bundle">First-Gen Starter Kit</a>
+        <a href="#bundle">Starter Kit</a>
       </div>
       <div class="footer-col">
-        <h5>Promo Codes</h5>
+        <h5>Scholar Perks</h5>
         <p>FIRSTGEN10 — 10% Off</p>
         <p>EKLAVYA20 — 20% Scholar Off</p>
         <p>Free shipping over ₹999</p>
@@ -1838,8 +1214,8 @@
       <div class="footer-col">
         <h5>Store Info</h5>
         <p>10 Merch Lines · 46 Styles</p>
-        <p>Preview Storefront v2.0</p>
-        <p>Pan-India &amp; Campus Dispatch</p>
+        <p>Global Scholars &amp; Alumni Network</p>
+        <a href="https://eklavyaindia.org" target="_blank" rel="noopener">eklavyaindia.org &nearr;</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1851,7 +1227,7 @@
   <!-- Backdrop -->
   <div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
 
-  <!-- Slide-out Bag Drawer -->
+  <!-- Bag Drawer -->
   <aside class="drawer" id="cartDrawer" aria-label="Shopping Bag">
     <div class="drawer-head">
       <h3>Shopping Bag (<span id="drawerCount">0</span>)</h3>
@@ -1859,26 +1235,26 @@
     </div>
     <div class="drawer-body">
       <div class="shipping-bar">
-        <div id="shippingMsg">Add ₹999 more for Free Pan-India Shipping</div>
+        <div id="shippingMsg">Add ₹999 more for free shipping</div>
         <div class="progress-track"><div class="progress-fill" id="shippingProgress" style="width: 0%;"></div></div>
       </div>
       <div id="cartItemsContainer"></div>
     </div>
     <div class="drawer-foot">
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="Promo: FIRSTGEN10 / EKLAVYA20" />
+        <input type="text" id="promoInput" placeholder="Promo code (FIRSTGEN10 / EKLAVYA20)" />
         <button onclick="applyPromoFromInput()">Apply</button>
       </div>
-      <div id="discountLine" style="display:none; justify-content:space-between; font-size:0.8rem; color:var(--success); font-weight:700; margin-bottom:6px;">
+      <div id="discountLine" style="display:none; justify-content:space-between; font-size:0.8rem; color:var(--success); font-weight:500; margin-bottom:6px;">
         <span>Discount</span><span id="discountAmount">-₹0</span>
       </div>
       <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">
         <span>Shipping</span><span id="shippingCost">₹79</span>
       </div>
-      <div style="display:flex; justify-content:space-between; font-family:var(--font-display); font-size:1.1rem; font-weight:900; color:var(--text-main); margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:600; color:var(--text-main); margin-bottom:14px;">
         <span>Total</span><span id="cartTotal">₹0</span>
       </div>
-      <button class="btn-buy-now" style="width:100%; height:44px; font-size:0.82rem;" onclick="openCheckoutFromCart()">
+      <button class="btn-buy-now" style="width:100%; height:42px; font-size:0.86rem;" onclick="openCheckoutFromCart()">
         Express Checkout &rarr;
       </button>
     </div>
@@ -1898,26 +1274,26 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="section-kicker" id="qvCategory" style="margin-bottom:0;"></div>
-          <h2 style="font-family:var(--font-display); font-size:1.5rem; font-weight:900; line-height:1.12; text-transform:uppercase;" id="qvTitle"></h2>
+          <h2 style="font-size:1.35rem; font-weight:500; line-height:1.2;" id="qvTitle"></h2>
           <div style="display:flex; align-items:baseline; gap:10px;">
-            <span style="font-family:var(--font-display); font-size:1.5rem; font-weight:900;" id="qvPrice"></span>
-            <span style="text-decoration:line-through; color:var(--text-subtle); font-size:0.9rem;" id="qvMrp"></span>
+            <span style="font-size:1.35rem; font-weight:600;" id="qvPrice"></span>
+            <span style="text-decoration:line-through; color:var(--text-subtle); font-size:0.88rem;" id="qvMrp"></span>
             <span class="price-off" id="qvDiscount"></span>
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted);" id="qvDesc"></p>
 
           <div>
-            <div class="size-label" style="margin-bottom:6px;">Style: <span id="qvStyleName" style="color:var(--text-main);"></span></div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">Style: <span id="qvStyleName" style="color:var(--text-main); font-weight:500;"></span></div>
             <div class="qv-styles-grid" id="qvStyles"></div>
           </div>
 
           <div>
-            <div class="size-label" style="margin-bottom:6px;">Size / Edition</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">Size / Edition</div>
             <div class="size-pills" id="qvSizes"></div>
           </div>
 
           <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
-            <span class="size-label">Qty</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Qty</span>
             <div class="qty-ctrl">
               <button onclick="stepQvQty(-1)">-</button>
               <span id="qvQty">1</span>
@@ -1926,8 +1302,8 @@
           </div>
 
           <div class="card-cta-row" style="margin-top:8px;">
-            <button class="btn-add-cart" style="height:44px;" onclick="qvAddToCart()">+ Add to Bag</button>
-            <button class="btn-buy-now" style="height:44px;" onclick="qvBuyNow()">Buy Now</button>
+            <button class="btn-add-cart" style="height:42px;" onclick="qvAddToCart()">Add to Bag</button>
+            <button class="btn-buy-now" style="height:42px;" onclick="qvBuyNow()">Buy Now</button>
           </div>
         </div>
       </div>
@@ -1940,8 +1316,8 @@
       <button class="close-x" style="position:absolute; top:16px; right:16px;" onclick="closeCheckout()" aria-label="Close checkout">&#10005;</button>
       <div id="checkoutFormView">
         <div class="section-kicker">Express Checkout</div>
-        <h2 style="font-family:var(--font-display); font-size:1.45rem; font-weight:900; text-transform:uppercase; margin-bottom:12px;">Complete Order</h2>
-        <div id="checkoutSummaryBox" style="background:var(--bg-studio); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; font-size:0.82rem;"></div>
+        <h2 style="font-size:1.35rem; font-weight:500; margin-bottom:12px;">Complete Order</h2>
+        <div id="checkoutSummaryBox" style="background:var(--bg-warm); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; font-size:0.82rem;"></div>
 
         <form onsubmit="submitOrder(event)">
           <div class="form-grid">
@@ -1979,18 +1355,18 @@
               </select>
             </div>
           </div>
-          <button type="submit" class="btn-buy-now" style="width:100%; margin-top:18px; height:44px; font-size:0.84rem;">
+          <button type="submit" class="btn-buy-now" style="width:100%; margin-top:18px; height:42px; font-size:0.86rem;">
             Place Order (<span id="coPayTotal">₹0</span>) &rarr;
           </button>
         </form>
       </div>
 
       <div id="checkoutSuccessView" style="display:none; text-align:center; padding:18px 8px;">
-        <img src="assets/merch/eklavya_crest.png" alt="Eklavya" style="width:58px; margin:0 auto 12px;" />
+        <img src="assets/merch/eklavya_crest.png" alt="Eklavya" style="width:52px; margin:0 auto 12px;" />
         <div class="section-kicker">Order Confirmed (Demo)</div>
-        <h2 style="font-family:var(--font-display); font-size:1.5rem; font-weight:900; text-transform:uppercase; color:var(--success); margin-bottom:8px;">Thank You for Supporting Scholars</h2>
+        <h2 style="font-size:1.35rem; font-weight:500; color:var(--success); margin-bottom:8px;">Thank you for supporting scholars</h2>
         <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;" id="orderConfirmMsg"></p>
-        <button class="btn-primary-solid" onclick="closeCheckout()">Continue Shopping</button>
+        <button class="btn-soft-primary" onclick="closeCheckout()">Continue Shopping</button>
       </div>
     </div>
   </div>
@@ -1998,9 +1374,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // FULL EKLAVYA MERCH CATALOG (10 Merch Lines, 46 Cropped Styles + Views)
-    // =========================================================================
     const CATALOG = [
       {
         id: 'pullover-hoodies',
@@ -2012,34 +1385,13 @@
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
         desc: '400 GSM combed cotton fleece pullover with high-density archival prints and double-lined hood across 7 signature styles.',
         styles: [
-          {
-            id: 'black-aim', name: 'Black — Ultimate Aim (Front & Back)', theme: 'thought', color: '#1b1b1d',
-            img: 'assets/merch/hoodie_black_aim_front.jpg', backImg: 'assets/merch/hoodie_black_aim_back.jpg'
-          },
-          {
-            id: 'sand-scholar', name: 'Sand Cream — First-Gen Scholar (Front & Back)', theme: 'thought', color: '#dcd2c0',
-            img: 'assets/merch/hoodie_sand_scholar_front.jpg', backImg: 'assets/merch/hoodie_sand_scholar_back.jpg'
-          },
-          {
-            id: 'green-educate', name: 'Forest Green — Educate. Agitate. Organize. (Front & Back)', theme: 'reformers', color: '#1f4432',
-            img: 'assets/merch/hoodie_green_educate_front.jpg', backImg: 'assets/merch/hoodie_green_educate_back.jpg'
-          },
-          {
-            id: 'charcoal-gsp', name: 'Washed Charcoal — Global Scholars (Front & Back)', theme: 'gsp', color: '#3b3d40',
-            img: 'assets/merch/hoodie_charcoal_gsp_front.jpg', backImg: 'assets/merch/hoodie_charcoal_gsp_back.jpg'
-          },
-          {
-            id: 'pullover-gsp', name: 'Jet Black — Global Scholars Program Globe', theme: 'gsp', color: '#141517',
-            img: 'assets/merch/hoodie_pullover_s1_gsp.jpg'
-          },
-          {
-            id: 'pullover-reformers', name: 'Charcoal — Radical Reformers Trio', theme: 'reformers', color: '#333438',
-            img: 'assets/merch/hoodie_pullover_s2_reformers.jpg'
-          },
-          {
-            id: 'pullover-thought', name: 'Jet Black — Eklavya Icon & Single Thought', theme: 'thought', color: '#18181b',
-            img: 'assets/merch/hoodie_pullover_s3_thought.jpg'
-          }
+          { id: 'black-aim', name: 'Black — Ultimate Aim (Front & Back)', theme: 'thought', color: '#1b1b1d', img: 'assets/merch/hoodie_black_aim_front.jpg', backImg: 'assets/merch/hoodie_black_aim_back.jpg' },
+          { id: 'sand-scholar', name: 'Sand Cream — First-Gen Scholar (Front & Back)', theme: 'thought', color: '#dcd2c0', img: 'assets/merch/hoodie_sand_scholar_front.jpg', backImg: 'assets/merch/hoodie_sand_scholar_back.jpg' },
+          { id: 'green-educate', name: 'Forest Green — Educate. Agitate. Organize. (Front & Back)', theme: 'reformers', color: '#1f4432', img: 'assets/merch/hoodie_green_educate_front.jpg', backImg: 'assets/merch/hoodie_green_educate_back.jpg' },
+          { id: 'charcoal-gsp', name: 'Washed Charcoal — Global Scholars (Front & Back)', theme: 'gsp', color: '#3b3d40', img: 'assets/merch/hoodie_charcoal_gsp_front.jpg', backImg: 'assets/merch/hoodie_charcoal_gsp_back.jpg' },
+          { id: 'pullover-gsp', name: 'Jet Black — Global Scholars Program Globe', theme: 'gsp', color: '#141517', img: 'assets/merch/hoodie_pullover_s1_gsp.jpg' },
+          { id: 'pullover-reformers', name: 'Charcoal — Radical Reformers Trio', theme: 'reformers', color: '#333438', img: 'assets/merch/hoodie_pullover_s2_reformers.jpg' },
+          { id: 'pullover-thought', name: 'Jet Black — Eklavya Icon & Single Thought', theme: 'thought', color: '#18181b', img: 'assets/merch/hoodie_pullover_s3_thought.jpg' }
         ]
       },
       {
@@ -2191,27 +1543,6 @@
       }
     ];
 
-    const TRENDING_SLIDES = [
-      { prodId: 'pullover-hoodies', styleIdx: 5, tag: 'Trending #1' },
-      { prodId: 'pullover-hoodies', styleIdx: 1, tag: 'First-Gen Drop' },
-      { prodId: 'oversized-tees',   styleIdx: 1, tag: 'Campus Favorite' },
-      { prodId: 'zip-hoodies',      styleIdx: 0, tag: 'GSP Cohort Pick' },
-      { prodId: 'tote-bags',        styleIdx: 3, tag: 'Eco Bestseller' },
-      { prodId: 'hardcover-journals', styleIdx: 1, tag: 'Collector Edition' },
-      { prodId: 'embroidered-caps', styleIdx: 3, tag: 'New Arrival' },
-      { prodId: 'keychains',        styleIdx: 2, tag: 'Scholar Keepsake' }
-    ];
-
-    // Preload trending slide images so slide switches never show stale photos
-    TRENDING_SLIDES.forEach(s => {
-      const prod = CATALOG.find(p => p.id === s.prodId);
-      if (prod && prod.styles[s.styleIdx]) {
-        const preload = new Image();
-        preload.src = prod.styles[s.styleIdx].img;
-      }
-    });
-
-    // App State
     let selectedStyles = {};
     let selectedSizes = {};
     let selectedViews = {};
@@ -2227,68 +1558,6 @@
       selectedSizes[p.id] = p.sizes.includes('L') ? 'L' : p.sizes[0];
       selectedViews[p.id] = 'front';
     });
-
-    let trendingIdx = 0;
-    let trendingTimer = null;
-
-    function renderTrendingStage() {
-      const item = TRENDING_SLIDES[trendingIdx];
-      const prod = CATALOG.find(p => p.id === item.prodId);
-      const st = prod.styles[item.styleIdx];
-      const imgEl = document.getElementById('stageImg');
-
-      // Synchronously update image src with text so title & photo never desync
-      imgEl.onload = () => { imgEl.style.opacity = '1'; };
-      imgEl.src = st.img;
-      imgEl.alt = `${prod.name} - ${st.name}`;
-      imgEl.style.opacity = imgEl.complete ? '1' : '0';
-
-      document.getElementById('stageTag').textContent = item.tag;
-      document.getElementById('stageStyle').textContent = `${prod.styles.length} Styles · ${st.name}`;
-      document.getElementById('stageTitle').textContent = prod.name;
-      document.getElementById('stagePrice').textContent = `₹${prod.price.toLocaleString('en-IN')}`;
-      document.getElementById('stageMrp').textContent = `₹${prod.mrp.toLocaleString('en-IN')}`;
-
-      document.getElementById('stageDots').innerHTML = TRENDING_SLIDES.map((_, i) =>
-        `<button class="stage-dot ${i === trendingIdx ? 'active' : ''}" onclick="goTrending(${i})" aria-label="Slide ${i + 1}"></button>`
-      ).join('');
-    }
-    function stepTrending(delta) {
-      trendingIdx = (trendingIdx + delta + TRENDING_SLIDES.length) % TRENDING_SLIDES.length;
-      renderTrendingStage();
-    }
-    function goTrending(idx) { trendingIdx = idx; renderTrendingStage(); }
-    function pauseTrending() { clearInterval(trendingTimer); }
-    function resumeTrending() {
-      clearInterval(trendingTimer);
-      trendingTimer = setInterval(() => stepTrending(1), 4000);
-    }
-    function addTrendingToCart() {
-      const item = TRENDING_SLIDES[trendingIdx];
-      addToCart(item.prodId, item.styleIdx, selectedSizes[item.prodId], 1);
-    }
-    function buyTrendingNow() {
-      const item = TRENDING_SLIDES[trendingIdx];
-      buyNowSingle(item.prodId, item.styleIdx, selectedSizes[item.prodId], 1);
-    }
-
-    function buildMarqueeFeed() {
-      const items = [];
-      CATALOG.forEach(p => {
-        p.styles.forEach((st, sIdx) => items.push({ prod: p, st, sIdx }));
-      });
-      const cardsHtml = items.map(({ prod, st, sIdx }) => `
-        <div class="feed-pill-card" onclick="openQuickView('${prod.id}', ${sIdx})">
-          <img src="${st.img}" alt="${st.name}" loading="lazy" />
-          <div class="feed-pill-meta">
-            <div class="feed-pill-name">${prod.name}</div>
-            <div class="feed-pill-style">${st.name.split('—')[0].trim()}</div>
-            <div class="feed-pill-price">₹${prod.price.toLocaleString('en-IN')}</div>
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('marqueeTrack').innerHTML = cardsHtml + cardsHtml;
-    }
 
     function setCategory(cat, btn) {
       activeCategory = cat;
@@ -2363,11 +1632,11 @@
         else if (sort === 'styles-desc') list.sort((a, b) => b.styles.length - a.styles.length);
 
         const totalStylesShown = list.reduce((sum, p) => sum + p.styles.length, 0);
-        document.getElementById('resultCounter').textContent = `${list.length} Lines · ${totalStylesShown} Styles`;
+        document.getElementById('resultCounter').textContent = `${list.length} lines · ${totalStylesShown} styles`;
         document.getElementById('catalogHeading').textContent = wishlistOnly ? 'Saved Wishlist' : 'All Merch';
 
         if (!list.length) {
-          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;border:1px solid var(--border);"><h3 style="font-family:var(--font-display);text-transform:uppercase;">No Matching Merch</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Clear filters or search to view all 10 merch lines.</p></div>`;
+          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--bg-warm);border-radius:var(--radius-lg);"><h3>No matching merch</h3><p style="color:var(--text-muted);font-size:0.86rem;margin-top:6px;">Clear filters or search to view all 10 merch lines.</p></div>`;
           return;
         }
         document.getElementById('productGrid').innerHTML = list.map(p => renderGroupedCard(p)).join('');
@@ -2385,11 +1654,11 @@
         if (sort === 'price-asc') flat.sort((a, b) => a.p.price - b.p.price);
         else if (sort === 'price-desc') flat.sort((a, b) => b.p.price - a.p.price);
 
-        document.getElementById('resultCounter').textContent = `${flat.length} Styles`;
+        document.getElementById('resultCounter').textContent = `${flat.length} styles`;
         document.getElementById('catalogHeading').textContent = wishlistOnly ? 'Saved Styles' : 'All 46 Styles';
 
         if (!flat.length) {
-          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;border:1px solid var(--border);"><h3 style="font-family:var(--font-display);text-transform:uppercase;">No Matching Styles</h3></div>`;
+          document.getElementById('productGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--bg-warm);border-radius:var(--radius-lg);"><h3>No matching styles</h3></div>`;
           return;
         }
         document.getElementById('productGrid').innerHTML = flat.map(({ p, st, idx }) => renderExpandedCard(p, st, idx)).join('');
@@ -2397,11 +1666,11 @@
     }
 
     function heartSvg(filled) {
-      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
     }
 
     function expandSvg() {
-      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>`;
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>`;
     }
 
     function renderGroupedCard(p) {
@@ -2413,14 +1682,13 @@
       const sz = selectedSizes[p.id] || p.sizes[0];
       const wishKey = `${p.id}::${st.id}`;
       const isWished = wishlist.includes(wishKey);
-      const offPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
 
       return `
         <article class="product-card">
           <div class="card-media" onclick="openQuickView('${p.id}', ${sIdx})">
             <img src="${displayImg}" alt="${p.name} - ${st.name}" loading="lazy" />
             <div class="card-badges-top">
-              <span class="style-count-badge">${p.styles.length} Styles${hasBack ? ' · F/B' : ''}</span>
+              <span class="style-count-badge">${p.styles.length} styles</span>
               <div class="card-top-actions" onclick="event.stopPropagation()">
                 <button class="circle-action ${isWished ? 'wish-active' : ''}" onclick="toggleWish('${wishKey}')" title="Save to Wishlist" aria-label="Save">${heartSvg(isWished)}</button>
                 <button class="circle-action" onclick="openQuickView('${p.id}', ${sIdx})" title="Quick View" aria-label="Quick view">${expandSvg()}</button>
@@ -2436,15 +1704,13 @@
           <div class="card-body">
             <div class="card-title-row">
               <h3 class="card-title">${p.name}</h3>
-              <span class="price-off">-${offPct}%</span>
+              <div class="card-price-inline">
+                <span class="price-main">₹${p.price.toLocaleString('en-IN')}</span>
+                <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+              </div>
             </div>
 
-            <div class="card-price-row">
-              <span class="price-main">₹${p.price.toLocaleString('en-IN')}</span>
-              <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
-            </div>
-
-            <div class="card-swatch-row">
+            <div class="card-swatch-line">
               <div class="swatch-dots">
                 ${p.styles.map((opt, idx) => `
                   <button class="swatch-btn ${idx === sIdx ? 'active' : ''}" onclick="pickStyle('${p.id}', ${idx})" title="${opt.name}" aria-label="${opt.name}">
@@ -2452,11 +1718,10 @@
                   </button>
                 `).join('')}
               </div>
+              <span class="card-style-name">${st.name.split('—')[0].trim()}</span>
             </div>
-            <div class="card-style-name">${st.name}</div>
 
             <div class="size-row">
-              <span class="size-label">Size</span>
               <div class="size-pills">
                 ${p.sizes.map(sizeOpt => `
                   <button class="size-chip ${sizeOpt === sz ? 'active' : ''}" onclick="pickSize('${p.id}', '${sizeOpt}')">${sizeOpt}</button>
@@ -2465,7 +1730,7 @@
             </div>
 
             <div class="card-cta-row">
-              <button class="btn-add-cart" onclick="addToCart('${p.id}', ${sIdx}, '${sz}', 1)">+ Add to Bag</button>
+              <button class="btn-add-cart" onclick="addToCart('${p.id}', ${sIdx}, '${sz}', 1)">Add to Bag</button>
               <button class="btn-buy-now" onclick="buyNowSingle('${p.id}', ${sIdx}, '${sz}', 1)">Buy Now</button>
             </div>
           </div>
@@ -2481,14 +1746,13 @@
       const sz = selectedSizes[cardKey] || (p.sizes.includes('L') ? 'L' : p.sizes[0]);
       const wishKey = `${p.id}::${st.id}`;
       const isWished = wishlist.includes(wishKey);
-      const offPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
 
       return `
         <article class="product-card">
           <div class="card-media" onclick="openQuickView('${p.id}', ${sIdx})">
             <img src="${displayImg}" alt="${st.name}" loading="lazy" />
             <div class="card-badges-top">
-              <span class="style-count-badge">${sIdx + 1}/${p.styles.length}${hasBack ? ' · F/B' : ''}</span>
+              <span class="style-count-badge">${sIdx + 1}/${p.styles.length}</span>
               <div class="card-top-actions" onclick="event.stopPropagation()">
                 <button class="circle-action ${isWished ? 'wish-active' : ''}" onclick="toggleWish('${wishKey}')" title="Save" aria-label="Save">${heartSvg(isWished)}</button>
                 <button class="circle-action" onclick="openQuickView('${p.id}', ${sIdx})" title="Quick View" aria-label="Quick view">${expandSvg()}</button>
@@ -2504,15 +1768,13 @@
           <div class="card-body">
             <div class="card-title-row">
               <h3 class="card-title">${p.name}</h3>
-              <span class="price-off">-${offPct}%</span>
-            </div>
-            <div class="card-price-row">
-              <span class="price-main">₹${p.price.toLocaleString('en-IN')}</span>
-              <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+              <div class="card-price-inline">
+                <span class="price-main">₹${p.price.toLocaleString('en-IN')}</span>
+                <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+              </div>
             </div>
             <div class="card-style-name">${st.name}</div>
             <div class="size-row">
-              <span class="size-label">Size</span>
               <div class="size-pills">
                 ${p.sizes.map(sizeOpt => `
                   <button class="size-chip ${sizeOpt === sz ? 'active' : ''}" onclick="pickExpandedSize('${cardKey}', '${sizeOpt}')">${sizeOpt}</button>
@@ -2520,7 +1782,7 @@
               </div>
             </div>
             <div class="card-cta-row">
-              <button class="btn-add-cart" onclick="addToCart('${p.id}', ${sIdx}, '${sz}', 1)">+ Add to Bag</button>
+              <button class="btn-add-cart" onclick="addToCart('${p.id}', ${sIdx}, '${sz}', 1)">Add to Bag</button>
               <button class="btn-buy-now" onclick="buyNowSingle('${p.id}', ${sIdx}, '${sz}', 1)">Buy Now</button>
             </div>
           </div>
@@ -2573,7 +1835,7 @@
         img: st.img, price: prod.price, size, qty
       });
       saveCart();
-      showToast(`Added "${st.name}" to bag`);
+      showToast(`Added to bag: ${st.name.split('—')[0].trim()}`);
     }
     function addStarterBundle(expressBuy) {
       const bundleItems = [
@@ -2641,8 +1903,8 @@
       const pct = Math.min(100, Math.round((afterDisc / 999) * 100));
       document.getElementById('shippingProgress').style.width = `${pct}%`;
       document.getElementById('shippingMsg').textContent = afterDisc >= 999
-        ? 'Unlocked FREE Pan-India Shipping'
-        : `Add ₹${(999 - afterDisc).toLocaleString('en-IN')} more for Free Shipping`;
+        ? 'Unlocked free shipping'
+        : `Add ₹${(999 - afterDisc).toLocaleString('en-IN')} more for free shipping`;
 
       const discLine = document.getElementById('discountLine');
       if (discount > 0) {
@@ -2651,21 +1913,21 @@
       } else {
         discLine.style.display = 'none';
       }
-      document.getElementById('shippingCost').textContent = shipping === 0 ? (subtotal === 0 ? '₹0' : 'FREE') : `₹${shipping}`;
+      document.getElementById('shippingCost').textContent = shipping === 0 ? (subtotal === 0 ? '₹0' : 'Free') : `₹${shipping}`;
       document.getElementById('cartTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
 
       const cont = document.getElementById('cartItemsContainer');
       if (!cart.length) {
-        cont.innerHTML = `<div style="text-align:center;padding:48px 12px;color:var(--text-muted);"><strong style="font-family:var(--font-display);text-transform:uppercase;color:var(--text-main);">Your Bag Is Empty</strong><p style="font-size:0.82rem;margin-top:6px;">Add hoodies, caps, totes, or journals to continue.</p></div>`;
+        cont.innerHTML = `<div style="text-align:center;padding:48px 12px;color:var(--text-muted);"><strong style="font-weight:500;color:var(--text-main);">Your bag is empty</strong><p style="font-size:0.82rem;margin-top:6px;">Add hoodies, caps, totes, or journals to continue.</p></div>`;
         return;
       }
       cont.innerHTML = cart.map((item, idx) => `
         <div class="cart-item">
           <img src="${item.img}" alt="${item.name}" />
           <div>
-            <div style="font-family:var(--font-display);font-weight:800;font-size:0.85rem;">${item.name}</div>
-            <div style="font-size:0.74rem;color:var(--text-muted);margin:2px 0;">${item.styleName}</div>
-            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-main);margin-bottom:8px;">Size: ${item.size}</div>
+            <div style="font-weight:500;font-size:0.86rem;">${item.name}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin:2px 0;">${item.styleName}</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:8px;">Size: ${item.size}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div class="qty-ctrl">
                 <button onclick="stepCartQty(${idx}, -1)">-</button>
@@ -2673,8 +1935,8 @@
                 <button onclick="stepCartQty(${idx}, 1)">+</button>
               </div>
               <div style="display:flex;align-items:center;gap:12px;">
-                <strong style="font-family:var(--font-display);font-size:0.92rem;">₹${(item.price * item.qty).toLocaleString('en-IN')}</strong>
-                <button onclick="removeCartItem(${idx})" style="color:var(--danger);font-size:0.74rem;font-weight:700;text-transform:uppercase;">Remove</button>
+                <span style="font-weight:600;font-size:0.9rem;">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+                <button onclick="removeCartItem(${idx})" style="color:var(--danger);font-size:0.76rem;">Remove</button>
               </div>
             </div>
           </div>
@@ -2721,7 +1983,7 @@
       document.getElementById('qvPrice').textContent = `₹${prod.price.toLocaleString('en-IN')}`;
       document.getElementById('qvMrp').textContent = `₹${prod.mrp.toLocaleString('en-IN')}`;
       const off = Math.round(((prod.mrp - prod.price) / prod.mrp) * 100);
-      document.getElementById('qvDiscount').textContent = `-${off}%`;
+      document.getElementById('qvDiscount').textContent = `${off}% off`;
       document.getElementById('qvDesc').textContent = prod.desc;
       document.getElementById('qvStyleName').textContent = st.name;
       document.getElementById('qvQty').textContent = qvState.qty;
@@ -2785,9 +2047,9 @@
       document.getElementById('checkoutSuccessView').style.display = 'none';
       document.getElementById('checkoutSummaryBox').innerHTML = `
         ${items.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${i.qty} &times; ${i.name} (${i.styleName}, ${i.size})</span><strong>₹${(i.price * i.qty).toLocaleString('en-IN')}</strong></div>`).join('')}
-        ${discount > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--success);font-weight:700;"><span>Promo (${activePromo})</span><span>-₹${discount.toLocaleString('en-IN')}</span></div>` : ''}
-        <div style="display:flex;justify-content:space-between;color:var(--text-muted);margin-top:4px;"><span>Shipping</span><span>${shipping === 0 ? 'FREE' : '₹' + shipping}</span></div>
-        <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;margin-top:8px;font-family:var(--font-display);font-weight:900;font-size:0.96rem;">
+        ${discount > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--success);"><span>Promo (${activePromo})</span><span>-₹${discount.toLocaleString('en-IN')}</span></div>` : ''}
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);margin-top:4px;"><span>Shipping</span><span>${shipping === 0 ? 'Free' : '₹' + shipping}</span></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;margin-top:8px;font-weight:600;font-size:0.95rem;">
           <span>Order Payable</span><span>₹${total.toLocaleString('en-IN')}</span>
         </div>
       `;
@@ -2829,9 +2091,6 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    renderTrendingStage();
-    resumeTrending();
-    buildMarqueeFeed();
     renderCatalog();
     updateCartUI();
   </script>
