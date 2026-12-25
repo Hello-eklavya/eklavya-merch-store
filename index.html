@@ -258,47 +258,75 @@
       color: var(--text-main);
     }
 
-    /* ---------------- Calm Editorial Hero (Eklavya & GSP Vibe) ---------------- */
+    /* ---------------- Calm Photographic Hero (Eklavya & GSP Vibe) ---------------- */
     .hero {
-      background: var(--bg-warm);
+      position: relative;
+      min-height: clamp(460px, 68vh, 620px);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--brand-espresso);
       border-bottom: 1px solid var(--border);
     }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(34, 17, 9, 0.08) 0%,
+        rgba(34, 17, 9, 0.28) 48%,
+        rgba(34, 17, 9, 0.88) 100%
+      );
+      pointer-events: none;
+    }
     .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 64px 28px 56px;
+      padding: 84px 28px 46px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 12px;
     }
     .hero-kicker {
       font-size: 0.78rem;
       font-weight: 500;
       letter-spacing: 0.04em;
-      color: var(--brand-maroon);
+      color: var(--brand-gold);
     }
     .hero-title {
-      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-size: clamp(2rem, 4vw, 3.15rem);
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.025em;
-      color: var(--text-main);
+      color: #ffffff;
       max-width: 19ch;
     }
     .hero-sub {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 400;
-      color: var(--text-muted);
-      max-width: 54ch;
-      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 52ch;
+      line-height: 1.58;
     }
     .hero-actions {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .btn-soft-primary {
       display: inline-flex;
@@ -307,14 +335,14 @@
       gap: 8px;
       height: 42px;
       padding: 0 22px;
-      background: var(--brand-espresso);
-      color: #ffffff;
+      background: #ffffff;
+      color: var(--brand-espresso);
       border-radius: var(--radius);
       font-size: 0.86rem;
       font-weight: 500;
-      transition: background 0.2s var(--ease);
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
-    .btn-soft-primary:hover { background: var(--brand-maroon); }
+    .btn-soft-primary:hover { background: var(--brand-gold); color: var(--brand-espresso); }
 
     .btn-soft-outline {
       display: inline-flex;
@@ -323,9 +351,10 @@
       gap: 8px;
       height: 42px;
       padding: 0 20px;
-      background: transparent;
-      color: var(--brand-brown);
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(6px);
       border-radius: var(--radius);
       font-size: 0.86rem;
       font-weight: 500;
@@ -663,8 +692,57 @@
     }
     .btn-buy-now:hover { background: var(--brand-maroon); }
 
-    /* ---------------- Smooth Collections & Starter Strip ---------------- */
-    .collections-section { margin-top: 72px; }
+    /* ---------------- Editorial Lookbook & Photographic Collections ---------------- */
+    .lookbook-section { margin-top: 68px; }
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .lookbook-tile {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--brand-espresso);
+      aspect-ratio: 16 / 10;
+    }
+    .lookbook-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .lookbook-tile:hover img { transform: scale(1.03); }
+    .lookbook-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(34, 17, 9, 0) 42%, rgba(34, 17, 9, 0.82) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      color: #ffffff;
+    }
+    .lookbook-tag {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--brand-gold);
+      margin-bottom: 4px;
+    }
+    .lookbook-title {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .lookbook-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 2px;
+    }
+
+    .collections-section { margin-top: 64px; }
     .collections-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -674,11 +752,10 @@
       background: var(--bg-warm);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
       transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), background 0.2s;
     }
     .collection-card:hover {
@@ -686,18 +763,39 @@
       background: #ffffff;
       transform: translateY(-2px);
     }
+    .collection-media {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .collection-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .collection-card:hover .collection-media img { transform: scale(1.035); }
+    .collection-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
     .collection-num {
       font-size: 0.74rem;
       font-weight: 500;
       color: var(--brand-maroon);
     }
     .collection-card h4 {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 600;
       color: var(--text-main);
     }
     .collection-card p {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       line-height: 1.5;
     }
@@ -1004,12 +1102,13 @@
       .nav-links, .search-box { display: none; }
       .mobile-subbar { display: block; }
       .nav-inner { padding: 0 16px; height: 60px; }
-      .collections-strip, .qv-grid { grid-template-columns: 1fr; }
+      .lookbook-grid, .collections-strip, .qv-grid { grid-template-columns: 1fr; }
       .bundle-right { align-items: flex-start; }
     }
     @media (max-width: 600px) {
       .container, .hero-inner { padding-left: 16px; padding-right: 16px; }
-      .hero-inner { padding-top: 40px; padding-bottom: 36px; }
+      .hero { min-height: 410px; }
+      .hero-inner { padding-top: 56px; padding-bottom: 28px; }
       .product-grid { grid-template-columns: 1fr; gap: 24px; }
       .form-grid, .footer-inner { grid-template-columns: 1fr; }
     }
@@ -1078,13 +1177,19 @@
     </div>
   </header>
 
-  <!-- Simple Calm Hero -->
+  <!-- Photographic Editorial Hero -->
   <section class="hero" id="top">
+    <img
+      src="assets/community/gsp-bootcamp-hero.jpg"
+      alt="Eklavya Global Scholars Program Residential Bootcamp cohort"
+      class="hero-bg"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
       <span class="hero-kicker">Eklavya India Foundation · Global Scholars Program</span>
       <h1 class="hero-title">Everyday essentials for first-generation scholars.</h1>
       <p class="hero-sub">
-        From grassroots classrooms to global campuses — quiet, thoughtfully crafted hoodies, totes, and desk pieces supporting Eklavya fellows.
+        From residential bootcamps in India to university campuses worldwide — hoodies, totes, and desk pieces crafted for Eklavya fellows.
       </p>
       <div class="hero-actions">
         <a href="#catalog" class="btn-soft-primary">Explore Collection</a>
@@ -1136,6 +1241,42 @@
     <!-- Product Grid -->
     <div class="product-grid" id="productGrid"></div>
 
+    <!-- Editorial Bootcamp & Community Lookbook -->
+    <section id="lookbook" class="lookbook-section">
+      <div class="section-head" style="margin-bottom: 18px;">
+        <div>
+          <div class="section-kicker">Community &amp; Bootcamps</div>
+          <h2 class="section-title">From Residential Camps to Global Campuses</h2>
+        </div>
+      </div>
+      <div class="lookbook-grid">
+        <div class="lookbook-tile">
+          <img
+            src="assets/community/gsp-mentorship-session.jpg"
+            alt="Eklavya Global Scholars Program residential mentorship session"
+            style="object-position: center 22%;"
+          />
+          <div class="lookbook-overlay">
+            <span class="lookbook-tag">GSP Residential Bootcamp</span>
+            <h3 class="lookbook-title">Mentorship in the Open</h3>
+            <p class="lookbook-sub">Scholars and mentors preparing global fellowship applications together.</p>
+          </div>
+        </div>
+        <div class="lookbook-tile">
+          <img
+            src="assets/community/eklavya-cohort-group.jpg"
+            alt="Eklavya India Foundation student cohort group portrait"
+            style="object-position: center 30%;"
+          />
+          <div class="lookbook-overlay">
+            <span class="lookbook-tag">First-Generation Cohort</span>
+            <h3 class="lookbook-title">Rooted in Community</h3>
+            <p class="lookbook-sub">First-generation learners gathering across regions and campuses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Signature Collections -->
     <section id="collections" class="collections-section">
       <div class="section-head" style="margin-bottom: 18px;">
@@ -1146,22 +1287,49 @@
       </div>
       <div class="collections-strip">
         <div class="collection-card" onclick="applyThemeCard('gsp')">
-          <div class="collection-num">Collection 01</div>
-          <h4>Global Scholars Program</h4>
-          <p>Designed for fellows travelling from grassroots communities to universities worldwide.</p>
-          <span class="collection-link">Explore GSP &rarr;</span>
+          <div class="collection-media">
+            <img
+              src="assets/community/gsp-campus-study.jpg"
+              alt="Global Scholars Program study group outdoors"
+              style="object-position: center 28%;"
+            />
+          </div>
+          <div class="collection-body">
+            <div class="collection-num">Collection 01</div>
+            <h4>Global Scholars Program</h4>
+            <p>Designed for fellows travelling from grassroots communities to universities worldwide.</p>
+            <span class="collection-link">Explore GSP &rarr;</span>
+          </div>
         </div>
         <div class="collection-card" onclick="applyThemeCard('reformers')">
-          <div class="collection-num">Collection 02</div>
-          <h4>Radical Reformers</h4>
-          <p>Honoring Dr. B.R. Ambedkar, Periyar, and Savitribai Phule.</p>
-          <span class="collection-link">Explore Reformers &rarr;</span>
+          <div class="collection-media">
+            <img
+              src="assets/community/ambedkar-london-gsp.jpg"
+              alt="Dr. B.R. Ambedkar House London with Eklavya Global Scholars Program"
+              style="object-position: center 20%;"
+            />
+          </div>
+          <div class="collection-body">
+            <div class="collection-num">Collection 02</div>
+            <h4>Radical Reformers</h4>
+            <p>Honoring Dr. B.R. Ambedkar, Periyar, and Savitribai Phule.</p>
+            <span class="collection-link">Explore Reformers &rarr;</span>
+          </div>
         </div>
         <div class="collection-card" onclick="applyThemeCard('thought')">
-          <div class="collection-num">Collection 03</div>
-          <h4>Crest &amp; Single Thought</h4>
-          <p>Minimalist gold-and-earth emblems for quiet everyday carry.</p>
-          <span class="collection-link">Explore Crest &rarr;</span>
+          <div class="collection-media">
+            <img
+              src="assets/community/eklavya-classroom-scholar.jpg"
+              alt="Eklavya scholar attentive during workshop"
+              style="object-position: center 25%;"
+            />
+          </div>
+          <div class="collection-body">
+            <div class="collection-num">Collection 03</div>
+            <h4>Crest &amp; Single Thought</h4>
+            <p>Minimalist gold-and-earth emblems for quiet everyday carry.</p>
+            <span class="collection-link">Explore Crest &rarr;</span>
+          </div>
         </div>
       </div>
     </section>
