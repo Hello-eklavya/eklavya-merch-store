@@ -444,11 +444,25 @@
     .cust-tile img, .cust-tile video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
     .cust-tile:hover img, .cust-tile:hover video { transform: scale(1.04); }
 
-    /* ---------- 6. Quiet Manifesto + Footer ---------- */
+    /* ---------- 6. Quiet Manifesto + Hidden Screen-Tilt GSP Watermark ---------- */
     .manifesto {
-      background: var(--soft); padding: 92px 24px; text-align: center;
+      position: relative; overflow: hidden;
+      background: var(--soft); padding: 108px 24px; text-align: center;
       margin-top: 24px;
     }
+    .manifesto-wm {
+      position: absolute; top: 50%; left: 50%;
+      width: clamp(280px, 38vw, 440px); height: auto;
+      transform: translate(-50%, -50%);
+      opacity: 0.042;
+      filter: grayscale(1) contrast(1.3);
+      mix-blend-mode: multiply;
+      pointer-events: none; user-select: none;
+      transition: opacity 1.2s var(--ease);
+      z-index: 0;
+    }
+    .manifesto:hover .manifesto-wm { opacity: 0.068; }
+    .manifesto p, .manifesto-links { position: relative; z-index: 2; }
     .manifesto p {
       font-family: var(--serif); font-style: italic;
       font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.2;
@@ -875,8 +889,9 @@
     </div>
   </section>
 
-  <!-- 7. Closing Manifesto -->
+  <!-- 7. Closing Manifesto (with hidden screen-tilt GSP watermark) -->
   <section class="manifesto reveal">
+    <img src="assets/merch/gsp_logo_mark.png" alt="" aria-hidden="true" class="manifesto-wm" />
     <p id="manifestoText">“The mind is a sovereign republic — quietly, dangerously well-read.”</p>
     <div class="manifesto-links">
       <button onclick="applyPromo('FIRSTGEN10')">FIRSTGEN10</button>
