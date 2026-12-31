@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Eklavya Store Admin — Orders &amp; Shipping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-soft: #f4efe6;
+      --brand-espresso: #3b1a08;
+      --brand-brown: #5c2e14;
+      --brand-maroon: #7a1c24;
+      --brand-gold: #f5b81d;
+      --text-main: #22120a;
+      --text-muted: #6e5d52;
+      --text-subtle: #96867b;
+      --border: #ebe3d9;
+      --border-strong: #d6cabd;
+      --ok-bg: #ecfdf3;
+      --ok-fg: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-fg: #b45309;
+      --info-bg: #eff6ff;
+      --info-fg: #1d4ed8;
+      --purple-bg: #f5f3ff;
+      --purple-fg: #6d28d9;
+      --err-bg: #fef2f2;
+      --err-fg: #b91c1c;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- Top Bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { width: 30px; height: 30px; object-fit: contain; }
+    .brand-title { font-size: 0.96rem; font-weight: 700; color: var(--brand-espresso); letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--brand-brown); background: var(--bg-soft); }
+    .btn-primary {
+      background: var(--brand-espresso);
+      color: #fff;
+      border-color: var(--brand-espresso);
+    }
+    .btn-primary:hover { background: var(--brand-maroon); border-color: var(--brand-maroon); }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 0.75rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ---------- Auth Card ---------- */
+    .auth-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .auth-card {
+      width: min(440px, 100%);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(59, 26, 8, 0.06);
+    }
+    .auth-card img { width: 44px; height: 44px; object-fit: contain; margin-bottom: 12px; }
+    .auth-card h1 { font-size: 1.35rem; font-weight: 600; color: var(--brand-espresso); }
+    .auth-card p.lead { font-size: 0.85rem; color: var(--text-muted); margin: 4px 0 20px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .field label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand-brown); }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .alert {
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-err { background: var(--err-bg); border-color: #fecaca; color: var(--err-fg); }
+    .alert-warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-fg); }
+    .alert-ok { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok-fg); }
+
+    /* ---------- Main Layout ---------- */
+    .container { max-width: 1460px; margin: 0 auto; padding: 22px 24px 56px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; color: var(--brand-espresso); margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-subtle); margin-top: 2px; }
+    .kpi-card.highlight { border-color: var(--brand-gold); background: linear-gradient(180deg, #fffdf6 0%, #ffffff 100%); }
+
+    /* ---------- Toolbar ---------- */
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      height: 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      font-size: 0.84rem;
+      background: var(--bg-page);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--brand-brown); background: #fff; }
+    .filter-select {
+      height: 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0 10px;
+      font-size: 0.82rem;
+      background: #fff;
+    }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--brand-brown); color: var(--brand-espresso); }
+    .pill.active { background: var(--brand-espresso); border-color: var(--brand-espresso); color: #fff; }
+
+    /* ---------- Table ---------- */
+    .table-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 1040px; }
+    th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.82rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fdfbf8; }
+
+    .order-num { font-weight: 700; color: var(--brand-espresso); font-size: 0.86rem; }
+    .muted { color: var(--text-muted); font-size: 0.76rem; }
+    .subtle { color: var(--text-subtle); font-size: 0.72rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; }
+
+    .item-stack { display: flex; flex-direction: column; gap: 8px; }
+    .item-row { display: flex; gap: 10px; align-items: flex-start; }
+    .item-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg-soft);
+    }
+    .item-name { font-weight: 600; font-size: 0.8rem; color: var(--text-main); line-height: 1.25; }
+    .item-meta { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+    .b-new { background: var(--warn-bg); color: var(--warn-fg); }
+    .b-confirmed { background: var(--info-bg); color: var(--info-fg); }
+    .b-packed { background: var(--purple-bg); color: var(--purple-fg); }
+    .b-shipped { background: #e0f2fe; color: #0369a1; }
+    .b-delivered { background: var(--ok-bg); color: var(--ok-fg); }
+    .b-cancelled { background: var(--err-bg); color: var(--err-fg); }
+    .b-paid { background: var(--ok-bg); color: var(--ok-fg); }
+    .b-pending { background: var(--warn-bg); color: var(--warn-fg); }
+    .b-cod { background: #f3f4f6; color: #374151; }
+    .b-refunded { background: var(--err-bg); color: var(--err-fg); }
+
+    .price-total { font-weight: 700; font-size: 0.9rem; color: var(--brand-espresso); }
+    .price-disc { color: var(--ok-fg); font-size: 0.74rem; font-weight: 600; }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state h3 { color: var(--brand-espresso); font-weight: 600; margin-bottom: 6px; }
+
+    .demo-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- Slide-Over Drawer ---------- */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 18, 10, 0.42);
+      z-index: 80;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100%);
+      background: #fff;
+      z-index: 90;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -10px 0 36px rgba(34, 18, 10, 0.14);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .section-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-maroon);
+      margin-bottom: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--brand-espresso);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .container { padding: 14px; }
+      .topbar { padding: 0 14px; height: auto; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <img src="assets/merch/eklavya_crest.png" alt="Eklavya Crest" />
+      <h1>Eklavya Store Admin</h1>
+      <p class="lead">Sign in to view merch orders, product photos, discounts &amp; shipping details.</p>
+
+      <div id="authError" class="alert alert-err" style="display:none;"></div>
+      <div id="setupNotice" class="alert alert-warn" style="display:none;"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="loginEmail">Admin Email</label>
+          <input type="email" id="loginEmail" required placeholder="hello@eklavyaindia.org" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required placeholder="Enter admin password" autocomplete="current-password" />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%;height:40px;font-size:0.86rem;">
+          Sign In &rarr;
+        </button>
+      </form>
+
+      <div id="localPreviewBox" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);text-align:center;">
+        <p class="muted" style="margin-bottom:8px;">Running locally without Supabase keys:</p>
+        <button type="button" class="btn" style="width:100%;" onclick="enterLocalPreview()">
+          Preview Admin UI with Sample Orders
+        </button>
+      </div>
+
+      <div style="margin-top:16px;text-align:center;">
+        <a href="/" class="muted" style="text-decoration:underline;">&larr; Back to Eklavya Store</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="appScreen" style="display:none;">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/merch/eklavya_crest.png" alt="Eklavya" />
+        <div>
+          <div class="brand-title">Eklavya Store Admin</div>
+          <div class="brand-sub" id="adminEmailLabel">Orders &amp; Self-Shipping</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" class="btn btn-sm">View Store &#8599;</a>
+        <button class="btn btn-sm" onclick="exportCsv()">Export CSV</button>
+        <button class="btn btn-sm" onclick="loadOrders()">Refresh</button>
+        <button class="btn btn-sm" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="demoBanner" class="demo-banner" style="display:none;">
+        <span><strong>Local Preview Mode:</strong> Showing sample orders in memory only. Connect Supabase to save and view real customer orders.</span>
+        <button class="btn btn-sm" onclick="handleLogout()">Exit Preview</button>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Orders</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiCancelled">0 cancelled</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Pending to Pack</div>
+          <div class="kpi-val" id="kpiPending">0</div>
+          <div class="kpi-sub" id="kpiPacked">0 packed ready to ship</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Shipped &amp; Delivered</div>
+          <div class="kpi-val" id="kpiShipped">0</div>
+          <div class="kpi-sub" id="kpiDelivered">0 delivered</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Order Value (Active)</div>
+          <div class="kpi-val" id="kpiRevenue">₹0</div>
+          <div class="kpi-sub" id="kpiDiscounts">₹0 discounts · ₹0 marked paid</div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-row">
+          <input id="searchBox" class="search-input" type="search" placeholder="Search order #, buyer name, phone, email, product name/ID, PIN code, tracking #..." oninput="renderOrders()" />
+          <select id="paymentFilter" class="filter-select" onchange="renderOrders()">
+            <option value="all">Payment: All</option>
+            <option value="pending">Payment: Pending</option>
+            <option value="paid">Payment: Paid</option>
+            <option value="cod">Payment: COD</option>
+            <option value="refunded">Payment: Refunded</option>
+          </select>
+        </div>
+        <div class="pills" id="statusPills">
+          <button class="pill active" data-status="all" onclick="setStatusFilter('all')">All</button>
+          <button class="pill" data-status="new" onclick="setStatusFilter('new')">New</button>
+          <button class="pill" data-status="confirmed" onclick="setStatusFilter('confirmed')">Confirmed</button>
+          <button class="pill" data-status="packed" onclick="setStatusFilter('packed')">Packed</button>
+          <button class="pill" data-status="shipped" onclick="setStatusFilter('shipped')">Shipped</button>
+          <button class="pill" data-status="delivered" onclick="setStatusFilter('delivered')">Delivered</button>
+          <button class="pill" data-status="cancelled" onclick="setStatusFilter('cancelled')">Cancelled</button>
+        </div>
+      </section>
+
+      <div id="ordersError" class="alert alert-err" style="display:none;"></div>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Products &amp; Photos</th>
+              <th>Price &amp; Discount</th>
+              <th>Shipping Address</th>
+              <th>Status &amp; Courier</th>
+              <th style="text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Order Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="orderDrawer" class="drawer" aria-label="Order Details">
+    <div class="drawer-head">
+      <div>
+        <div class="order-num" id="drOrderNo">—</div>
+        <div class="muted" id="drDate">—</div>
+      </div>
+      <button class="btn btn-sm" onclick="closeDrawer()">&#10005; Close</button>
+    </div>
+    <div class="drawer-body" id="drBody"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="printLabel()">Print Shipping Label</button>
+        <a id="drWaBtn" class="btn btn-sm" target="_blank" rel="noopener">WhatsApp Buyer</a>
+      </div>
+      <button id="drSaveBtn" class="btn btn-primary btn-sm" onclick="saveOrderChanges()">Save Changes</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let cfg = { configured: false, supabaseUrl: '', supabaseAnonKey: '' };
+    let accessToken = sessionStorage.getItem('eklavya_admin_token') || '';
+    let adminEmail = sessionStorage.getItem('eklavya_admin_email') || '';
+    let isPreviewMode = false;
+    let allOrders = [];
+    let currentStatus = 'all';
+    let selectedOrderId = null;
+
+    const SAMPLE_ORDERS = [
+      {
+        id: '00000000-0000-0000-0000-000000000001',
+        order_number: 'EIF-2026-0002',
+        customer_name: 'Snehal Bhalavi',
+        customer_phone: '9823456789',
+        customer_email: 'snehal.bhalavi@example.com',
+        cohort: 'Global Scholars Program (GSP)',
+        address_line1: 'Room 204, Savitribai Phule Girls Hostel, Ambazari Road',
+        landmark: 'Opposite University Library',
+        city: 'Nagpur',
+        state: 'Maharashtra',
+        pin_code: '440010',
+        payment_method: 'UPI (GPay / PhonePe / Paytm)',
+        upi_ref: '636312349876',
+        payment_status: 'pending',
+        order_status: 'new',
+        courier_name: '',
+        tracking_number: '',
+        shipped_at: null,
+        internal_notes: '',
+        promo_code: 'EKLAVYA20',
+        subtotal_inr: 1898,
+        discount_inr: 380,
+        shipping_inr: 0,
+        total_inr: 1518,
+        created_at: new Date(Date.now() - 1000 * 60 * 40).toISOString(),
+        order_items: [
+          {
+            product_id: 'pullover-hoodies',
+            style_id: 'charcoal-gsp',
+            product_name: 'Eklavya Heavyweight Pullover Hoodie',
+            style_name: 'Washed Charcoal — Global Scholars (Front & Back)',
+            image_url: 'assets/merch/hoodie_charcoal_gsp_front.jpg',
+            size: 'L',
+            qty: 1,
+            mrp_inr: 1899,
+            unit_price_inr: 1499,
+            line_total_inr: 1499
+          },
+          {
+            product_id: 'tote-bags',
+            style_id: 'tote-gsp',
+            product_name: 'Heavy Canvas Scholar Tote Bag',
+            style_name: 'Natural — Global Scholars Program',
+            image_url: 'assets/merch/tote_s1_gsp.jpg',
+            size: 'Standard (15" x 16")',
+            qty: 1,
+            mrp_inr: 549,
+            unit_price_inr: 399,
+            line_total_inr: 399
+          }
+        ]
+      },
+      {
+        id: '00000000-0000-0000-0000-000000000002',
+        order_number: 'EIF-2026-0001',
+        customer_name: 'Prashant Kamble',
+        customer_phone: '9765432109',
+        customer_email: 'prashant.k@example.com',
+        cohort: 'Eklavya Alumni / Mentor',
+        address_line1: '14, Shantinagar Colony, Pimpalgaon Road',
+        landmark: 'Near Balaji Mangalam',
+        city: 'Yavatmal',
+        state: 'Maharashtra',
+        pin_code: '445001',
+        payment_method: 'Cash on Delivery (COD)',
+        upi_ref: '',
+        payment_status: 'cod',
+        order_status: 'shipped',
+        courier_name: 'India Post',
+        tracking_number: 'EM482910384IN',
+        shipped_at: new Date(Date.now() - 1000 * 60 * 60 * 18).toISOString(),
+        internal_notes: 'Packed in brown kraft mailer.',
+        promo_code: 'FIRSTGEN10',
+        subtotal_inr: 848,
+        discount_inr: 85,
+        shipping_inr: 79,
+        total_inr: 842,
+        created_at: new Date(Date.now() - 1000 * 60 * 60 * 28).toISOString(),
+        order_items: [
+          {
+            product_id: 'hardcover-journals',
+            style_id: 'nb-reformers',
+            product_name: 'Gold-Foil Hardcover Scholar Journal',
+            style_name: 'Espresso Brown — Radical Reformers',
+            image_url: 'assets/merch/notebook_s2_reformers.jpg',
+            size: 'A5 Hardcover (100 GSM)',
+            qty: 1,
+            mrp_inr: 649,
+            unit_price_inr: 499,
+            line_total_inr: 499
+          },
+          {
+            product_id: 'signature-pens',
+            style_id: 'pen-reformers',
+            product_name: 'Signature Brass-Trim Metal Pen',
+            style_name: 'Matte Black & Brass — Radical Reformers',
+            image_url: 'assets/merch/pen_s2_reformers.jpg',
+            size: '0.7mm Smooth Ink + Box',
+            qty: 1,
+            mrp_inr: 449,
+            unit_price_inr: 349,
+            line_total_inr: 349
+          }
+        ]
+      }
+    ];
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+    function inr(n) {
+      return '₹' + Number(n || 0).toLocaleString('en-IN');
+    }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleString('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', hour12: true
+        });
+      } catch {
+        return iso;
+      }
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function isLocalhost() {
+      return ['localhost', '127.0.0.1'].includes(location.hostname);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('/api/config');
+        if (res.ok) cfg = await res.json();
+      } catch {
+        cfg = { configured: false };
+      }
+
+      if (!cfg.configured) {
+        const notice = document.getElementById('setupNotice');
+        notice.style.display = 'block';
+        notice.innerHTML = '<strong>Setup pending:</strong> Add <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, and <code>SUPABASE_SERVICE_ROLE_KEY</code> in Vercel Environment Variables to activate live orders. See <code>ADMIN_SETUP.md</code>.';
+        if (isLocalhost()) {
+          document.getElementById('localPreviewBox').style.display = 'block';
+        }
+      }
+
+      if (accessToken && cfg.configured) {
+        showApp();
+        await loadOrders();
+      }
+    }
+
+    function enterLocalPreview() {
+      isPreviewMode = true;
+      allOrders = JSON.parse(JSON.stringify(SAMPLE_ORDERS));
+      adminEmail = 'preview@localhost';
+      document.getElementById('demoBanner').style.display = 'flex';
+      showApp();
+      updateStats(computeLocalStats(allOrders));
+      renderOrders();
+    }
+
+    function showApp() {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'block';
+      document.getElementById('adminEmailLabel').textContent = isPreviewMode
+        ? 'Local Preview Mode'
+        : `Signed in as ${adminEmail}`;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('authError');
+      errBox.style.display = 'none';
+      if (!cfg.configured) {
+        errBox.textContent = 'Supabase is not configured yet. Add the 3 Supabase env vars in Vercel first.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPass').value;
+        const res = await fetch(`${cfg.supabaseUrl}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            apikey: cfg.supabaseAnonKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.access_token) {
+          throw new Error(data.error_description || data.msg || 'Invalid email or password.');
+        }
+
+        accessToken = data.access_token;
+        adminEmail = (data.user && data.user.email) || email;
+        sessionStorage.setItem('eklavya_admin_token', accessToken);
+        sessionStorage.setItem('eklavya_admin_email', adminEmail);
+        isPreviewMode = false;
+        showApp();
+        await loadOrders();
+      } catch (err) {
+        errBox.textContent = err.message || 'Sign-in failed.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In →';
+      }
+    }
+
+    function handleLogout() {
+      accessToken = '';
+      adminEmail = '';
+      isPreviewMode = false;
+      allOrders = [];
+      sessionStorage.removeItem('eklavya_admin_token');
+      sessionStorage.removeItem('eklavya_admin_email');
+      document.getElementById('demoBanner').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'grid';
+      closeDrawer();
+    }
+
+    function computeLocalStats(orders) {
+      const active = orders.filter((o) => o.order_status !== 'cancelled');
+      return {
+        totalOrders: orders.length,
+        pendingToPack: orders.filter((o) => o.order_status === 'new' || o.order_status === 'confirmed').length,
+        packed: orders.filter((o) => o.order_status === 'packed').length,
+        shipped: orders.filter((o) => o.order_status === 'shipped').length,
+        delivered: orders.filter((o) => o.order_status === 'delivered').length,
+        cancelled: orders.filter((o) => o.order_status === 'cancelled').length,
+        revenue: active.reduce((s, o) => s + Number(o.total_inr || 0), 0),
+        paidRevenue: active.filter((o) => o.payment_status === 'paid').reduce((s, o) => s + Number(o.total_inr || 0), 0),
+        discounts: active.reduce((s, o) => s + Number(o.discount_inr || 0), 0),
+      };
+    }
+
+    function updateStats(stats) {
+      document.getElementById('kpiTotal').textContent = stats.totalOrders;
+      document.getElementById('kpiCancelled').textContent = `${stats.cancelled} cancelled`;
+      document.getElementById('kpiPending').textContent = stats.pendingToPack;
+      document.getElementById('kpiPacked').textContent = `${stats.packed} packed ready to ship`;
+      document.getElementById('kpiShipped').textContent = stats.shipped + stats.delivered;
+      document.getElementById('kpiDelivered').textContent = `${stats.delivered} delivered`;
+      document.getElementById('kpiRevenue').textContent = inr(stats.revenue);
+      document.getElementById('kpiDiscounts').textContent = `${inr(stats.discounts)} discounts · ${inr(stats.paidRevenue)} marked paid`;
+    }
+
+    async function loadOrders() {
+      const errBox = document.getElementById('ordersError');
+      errBox.style.display = 'none';
+      if (isPreviewMode) {
+        updateStats(computeLocalStats(allOrders));
+        renderOrders();
+        toast('Refreshed preview orders');
+        return;
+      }
+      try {
+        const res = await fetch('/api/admin/orders', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          handleLogout();
+          document.getElementById('authError').textContent = data.error || 'Session expired. Please sign in again.';
+          document.getElementById('authError').style.display = 'block';
+          return;
+        }
+        if (!res.ok) throw new Error(data.error || 'Failed to load orders.');
+
+        allOrders = data.orders || [];
+        updateStats(data.stats || computeLocalStats(allOrders));
+        renderOrders();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      }
+    }
+
+    function setStatusFilter(st) {
+      currentStatus = st;
+      document.querySelectorAll('#statusPills .pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.status === st);
+      });
+      renderOrders();
+    }
+
+    function getFilteredOrders() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const pay = document.getElementById('paymentFilter').value;
+      return allOrders.filter((o) => {
+        if (currentStatus !== 'all' && o.order_status !== currentStatus) return false;
+        if (pay !== 'all' && o.payment_status !== pay) return false;
+        if (!q) return true;
+        const hay = [
+          o.order_number, o.customer_name, o.customer_phone, o.customer_email,
+          o.city, o.state, o.pin_code, o.courier_name, o.tracking_number, o.upi_ref, o.promo_code,
+          ...(o.order_items || []).flatMap((it) => [it.product_id, it.style_id, it.product_name, it.style_name])
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderOrders() {
+      const body = document.getElementById('ordersBody');
+      const rows = getFilteredOrders();
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="7"><div class="empty-state"><h3>No matching orders</h3><p>New orders placed on the store will appear here with product photos and shipping details.</p></div></td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map((o) => {
+        const itemsHtml = (o.order_items || []).map((it) => `
+          <div class="item-row">
+            <img class="item-thumb" src="${esc(it.image_url || 'assets/merch/eklavya_crest.png')}" alt="${esc(it.product_name)}" />
+            <div>
+              <div class="item-name">${esc(it.qty)} &times; ${esc(it.product_name)}</div>
+              <div class="item-meta">${esc(it.style_name)} · Size: <strong>${esc(it.size)}</strong></div>
+              <div class="subtle mono">${esc(it.product_id)} / ${esc(it.style_id)} · ${inr(it.unit_price_inr)} ea</div>
+            </div>
+          </div>
+        `).join('');
+
+        const trackingHtml = o.courier_name || o.tracking_number
+          ? `<div class="muted" style="margin-top:5px;"><strong>${esc(o.courier_name || 'Courier')}</strong>${o.tracking_number ? `<br><span class="mono">${esc(o.tracking_number)}</span>` : ''}</div>`
+          : '';
+
+        return `
+          <tr>
+            <td>
+              <div class="order-num">${esc(o.order_number)}</div>
+              <div class="subtle">${esc(fmtDate(o.created_at))}</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">${esc(o.customer_name)}</div>
+              <div><a href="tel:+91${esc(o.customer_phone)}" style="color:var(--brand-maroon);font-weight:500;">${esc(o.customer_phone)}</a></div>
+              <div class="muted">${esc(o.customer_email)}</div>
+              ${o.cohort ? `<div class="subtle" style="margin-top:2px;">${esc(o.cohort)}</div>` : ''}
+            </td>
+            <td><div class="item-stack">${itemsHtml}</div></td>
+            <td style="white-space:nowrap;">
+              <div class="muted">Subtotal: ${inr(o.subtotal_inr)}</div>
+              ${o.discount_inr > 0 ? `<div class="price-disc">-${inr(o.discount_inr)} (${esc(o.promo_code)})</div>` : ''}
+              <div class="muted">Ship: ${o.shipping_inr === 0 ? 'Free' : inr(o.shipping_inr)}</div>
+              <div class="price-total" style="margin-top:3px;">${inr(o.total_inr)}</div>
+            </td>
+            <td style="max-width:220px;">
+              <div>${esc(o.address_line1)}</div>
+              ${o.landmark ? `<div class="muted">${esc(o.landmark)}</div>` : ''}
+              <div style="margin-top:2px;">${esc(o.city)}, ${esc(o.state)}</div>
+              <div style="font-weight:700;color:var(--brand-espresso);">PIN: ${esc(o.pin_code)}</div>
+            </td>
+            <td>
+              <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">
+                <span class="badge b-${esc(o.order_status)}">${esc(o.order_status)}</span>
+                <span class="badge b-${esc(o.payment_status)}">Pay: ${esc(o.payment_status)}</span>
+                ${o.upi_ref ? `<span class="subtle mono">UTR: ${esc(o.upi_ref)}</span>` : ''}
+              </div>
+              ${trackingHtml}
+            </td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button class="btn btn-sm" onclick="openDrawer('${esc(o.id)}')">Manage / Ship</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDrawer(id) {
+      const o = allOrders.find((x) => x.id === id);
+      if (!o) return;
+      selectedOrderId = id;
+      document.getElementById('drOrderNo').textContent = o.order_number;
+      document.getElementById('drDate').textContent = `Placed ${fmtDate(o.created_at)}`;
+
+      const waMsg = o.tracking_number
+        ? `Hello ${o.customer_name}, your Eklavya Store order ${o.order_number} has been shipped via ${o.courier_name || 'courier'}. Tracking ID: ${o.tracking_number}. Thank you for supporting Eklavya India Foundation!`
+        : `Hello ${o.customer_name}, thank you for your Eklavya Store order ${o.order_number} (${inr(o.total_inr)}). Our team is preparing it for dispatch!`;
+      document.getElementById('drWaBtn').href = `https://wa.me/91${o.customer_phone}?text=${encodeURIComponent(waMsg)}`;
+
+      const fullAddress = [
+        o.customer_name,
+        o.address_line1,
+        o.landmark ? `Landmark: ${o.landmark}` : '',
+        `${o.city}, ${o.state} - ${o.pin_code}`,
+        `Phone: ${o.customer_phone}`
+      ].filter(Boolean).join('\n');
+
+      const itemsHtml = (o.order_items || []).map((it) => `
+        <div class="item-row" style="padding:8px 0;border-bottom:1px solid var(--border);">
+          <img class="item-thumb" style="width:64px;height:64px;" src="${esc(it.image_url || 'assets/merch/eklavya_crest.png')}" alt="${esc(it.product_name)}" />
+          <div style="flex:1;">
+            <div class="item-name">${esc(it.product_name)}</div>
+            <div class="item-meta">${esc(it.style_name)}</div>
+            <div class="item-meta">Size: <strong>${esc(it.size)}</strong> · Qty: <strong>${esc(it.qty)}</strong></div>
+            <div class="subtle mono">ID: ${esc(it.product_id)} / ${esc(it.style_id)} · MRP ${inr(it.mrp_inr)} → ${inr(it.unit_price_inr)}</div>
+          </div>
+          <div style="font-weight:700;white-space:nowrap;">${inr(it.line_total_inr)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('drBody').innerHTML = `
+        <div class="section-box">
+          <div class="section-title">Items Purchased (${(o.order_items || []).reduce((s, i) => s + Number(i.qty || 0), 0)})</div>
+          ${itemsHtml}
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:3px;font-size:0.82rem;">
+            <div style="display:flex;justify-content:space-between;"><span class="muted">Subtotal</span><span>${inr(o.subtotal_inr)}</span></div>
+            ${o.discount_inr > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--ok-fg);"><span>Discount (${esc(o.promo_code)})</span><span>-${inr(o.discount_inr)}</span></div>` : ''}
+            <div style="display:flex;justify-content:space-between;"><span class="muted">Shipping</span><span>${o.shipping_inr === 0 ? 'Free' : inr(o.shipping_inr)}</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.95rem;border-top:1px solid var(--border);padding-top:6px;margin-top:4px;"><span>Total Payable</span><span>${inr(o.total_inr)}</span></div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="section-title" style="margin:0;">Buyer &amp; Shipping Address</div>
+            <button type="button" class="btn btn-sm" onclick="copyText(${JSON.stringify(fullAddress)})">Copy Address</button>
+          </div>
+          <div style="font-weight:600;">${esc(o.customer_name)}</div>
+          <div class="muted">${esc(o.customer_phone)} · ${esc(o.customer_email)}</div>
+          ${o.cohort ? `<div class="subtle" style="margin-bottom:6px;">${esc(o.cohort)}</div>` : ''}
+          <div style="margin-top:6px;font-size:0.84rem;line-height:1.5;">
+            ${esc(o.address_line1)}<br>
+            ${o.landmark ? `${esc(o.landmark)}<br>` : ''}
+            ${esc(o.city)}, ${esc(o.state)} — <strong>${esc(o.pin_code)}</strong>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:0.78rem;">
+            <strong>Payment Method:</strong> ${esc(o.payment_method)}
+            ${o.upi_ref ? `<br><strong>UPI Ref / UTR:</strong> <span class="mono">${esc(o.upi_ref)}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">Update Fulfillment &amp; Shipping</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="drStatus">Order Status</label>
+              <select id="drStatus">
+                ${['new', 'confirmed', 'packed', 'shipped', 'delivered', 'cancelled'].map((s) =>
+                  `<option value="${s}" ${o.order_status === s ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="drPayStatus">Payment Status</label>
+              <select id="drPayStatus">
+                ${['pending', 'paid', 'cod', 'refunded'].map((s) =>
+                  `<option value="${s}" ${o.payment_status === s ? 'selected' : ''}>${s.toUpperCase()}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="drCourier">Courier Service</label>
+              <select id="drCourier">
+                ${['', 'India Post', 'DTDC', 'Delhivery', 'BlueDart', 'Ecom Express', 'Campus Hand Delivery', 'Other'].map((c) =>
+                  `<option value="${c}" ${o.courier_name === c ? 'selected' : ''}>${c || '— Select courier —'}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="drTrack">Tracking / AWB Number</label>
+              <input id="drTrack" type="text" value="${esc(o.tracking_number || '')}" placeholder="e.g., EM482910384IN" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="drNotes">Internal Team Notes</label>
+            <textarea id="drNotes" placeholder="Payment verified, packed size L, etc.">${esc(o.internal_notes || '')}</textarea>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('orderDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      selectedOrderId = null;
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('orderDrawer').classList.remove('open');
+    }
+
+    async function saveOrderChanges() {
+      if (!selectedOrderId) return;
+      const payload = {
+        id: selectedOrderId,
+        order_status: document.getElementById('drStatus').value,
+        payment_status: document.getElementById('drPayStatus').value,
+        courier_name: document.getElementById('drCourier').value,
+        tracking_number: document.getElementById('drTrack').value.trim(),
+        internal_notes: document.getElementById('drNotes').value.trim()
+      };
+
+      const btn = document.getElementById('drSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      try {
+        if (isPreviewMode) {
+          const idx = allOrders.findIndex((x) => x.id === selectedOrderId);
+          if (idx >= 0) {
+            allOrders[idx] = { ...allOrders[idx], ...payload };
+            if (payload.order_status === 'shipped' && !allOrders[idx].shipped_at) {
+              allOrders[idx].shipped_at = new Date().toISOString();
+            }
+          }
+          updateStats(computeLocalStats(allOrders));
+          renderOrders();
+          openDrawer(selectedOrderId);
+          toast('Preview order updated');
+          return;
+        }
+
+        const res = await fetch('/api/admin/orders', {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not update order.');
+
+        const idx = allOrders.findIndex((x) => x.id === selectedOrderId);
+        if (idx >= 0) allOrders[idx] = data.order;
+        updateStats(computeLocalStats(allOrders));
+        renderOrders();
+        openDrawer(selectedOrderId);
+        toast('Order updated');
+      } catch (err) {
+        toast(err.message || 'Save failed');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => toast('Address copied')).catch(() => toast('Could not copy'));
+    }
+
+    function printLabel() {
+      const o = allOrders.find((x) => x.id === selectedOrderId);
+      if (!o) return;
+      const win = window.open('', '_blank', 'width=720,height=840');
+      if (!win) { toast('Please allow popups to print label'); return; }
+      const payBadge = o.payment_status === 'cod'
+        ? `COD — COLLECT ${inr(o.total_inr)}`
+        : (o.payment_status === 'paid' ? 'PREPAID (PAID)' : `PAYMENT PENDING (${inr(o.total_inr)})`);
+      const items = (o.order_items || []).map((it) => `
+        <tr>
+          <td>${esc(it.product_name)}<br><small>${esc(it.style_name)} (${esc(it.product_id)}/${esc(it.style_id)})</small></td>
+          <td>${esc(it.size)}</td>
+          <td style="text-align:center;">${esc(it.qty)}</td>
+        </tr>
+      `).join('');
+      win.document.write(`<!doctype html><html><head><title>Label ${esc(o.order_number)}</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:24px;color:#111;}
+          .label{border:2px solid #111;padding:18px;max-width:560px;margin:0 auto;}
+          .row{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #111;padding-bottom:10px;margin-bottom:12px;}
+          .tag{border:2px solid #111;padding:5px 10px;font-weight:700;font-size:13px;}
+          .to{font-size:15px;line-height:1.5;margin-bottom:14px;}
+          table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+          th,td{border:1px solid #999;padding:6px;text-align:left;}
+          .from{font-size:11px;color:#444;border-top:1px dashed #666;padding-top:10px;margin-top:14px;}
+          @media print{.noprint{display:none;}}
+        </style></head><body>
+        <div class="label">
+          <div class="row">
+            <div><strong style="font-size:16px;">EKLAVYA STORE</strong><br><small>Order: <strong>${esc(o.order_number)}</strong></small>${o.courier_name ? `<br><small>Courier: ${esc(o.courier_name)}</small>` : ''}${o.tracking_number ? `<br><small>AWB: ${esc(o.tracking_number)}</small>` : ''}</div>
+            <div class="tag">${esc(payBadge)}</div>
+          </div>
+          <div class="to">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;">DELIVER TO:</div>
+            <strong style="font-size:18px;">${esc(o.customer_name)}</strong><br>
+            ${esc(o.address_line1)}<br>
+            ${o.landmark ? `${esc(o.landmark)}<br>` : ''}
+            ${esc(o.city)}, ${esc(o.state)}<br>
+            <strong style="font-size:18px;">PIN: ${esc(o.pin_code)}</strong><br>
+            <strong>Phone: ${esc(o.customer_phone)}</strong>
+          </div>
+          <table><thead><tr><th>Item</th><th>Size</th><th>Qty</th></tr></thead><tbody>${items}</tbody></table>
+          <div class="from">
+            <strong>FROM:</strong> Eklavya India Foundation (Eklavya Grassroots &amp; Education Development Foundation)<br>
+            C/o Siddharth Gautam Shikshan &amp; Sanskriti Samiti, Khasara No 76, Pitesur Gorewada, Nagpur, Maharashtra 440013<br>
+            Email: hello@eklavyaindia.org · www.eklavyaindia.org
+          </div>
+        </div>
+        <div class="noprint" style="text-align:center;margin-top:16px;"><button onclick="window.print()" style="padding:8px 18px;font-size:14px;cursor:pointer;">Print Label</button></div>
+      </body></html>`);
+      win.document.close();
+    }
+
+    function exportCsv() {
+      const rows = getFilteredOrders();
+      if (!rows.length) { toast('No orders to export'); return; }
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const headers = [
+        'Order Number', 'Date', 'Order Status', 'Payment Status', 'Payment Method', 'UPI Ref',
+        'Customer Name', 'Phone', 'Email', 'Cohort',
+        'Address Line 1', 'Landmark', 'City', 'State', 'PIN Code',
+        'Items (SKU / Style / Size / Qty)',
+        'Subtotal INR', 'Promo Code', 'Discount INR', 'Shipping INR', 'Total INR',
+        'Courier', 'Tracking Number', 'Notes'
+      ];
+      const lines = [headers.map(q).join(',')];
+      rows.forEach((o) => {
+        const itemsTxt = (o.order_items || [])
+          .map((i) => `${i.product_name} [${i.product_id}/${i.style_id}] (${i.size}) x${i.qty} @ ${i.unit_price_inr}`)
+          .join(' | ');
+        lines.push([
+          o.order_number, fmtDate(o.created_at), o.order_status, o.payment_status, o.payment_method, o.upi_ref,
+          o.customer_name, o.customer_phone, o.customer_email, o.cohort,
+          o.address_line1, o.landmark, o.city, o.state, o.pin_code,
+          itemsTxt,
+          o.subtotal_inr, o.promo_code, o.discount_inr, o.shipping_inr, o.total_inr,
+          o.courier_name, o.tracking_number, o.internal_notes
+        ].map(q).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `eklavya-merch-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast(`Exported ${rows.length} orders`);
+    }
+
+    init();
+  </script>
+</body>
+</html>
