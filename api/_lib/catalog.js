@@ -22,12 +22,7 @@ const CATALOG = [
         styles: [
           { id: 'hoodie-bp-jaatimukt', name: 'Oatmeal — Jaati-Mukt Bharat (Bakery Prasad)', theme: 'reformers', color: '#e6b818', img: 'assets/merch/hoodie_bp_1_jaatimukt.jpg' },
           { id: 'hoodie-bp-eao', name: 'Obsidian — Educate. Agitate. Organise.', theme: 'reformers', color: '#dc2626', img: 'assets/merch/hoodie_bp_2_eao.jpg' },
-          { id: 'hoodie-bp-baldwin', name: 'Charcoal — Disturb The Peace (Bakery Prasad)', theme: 'thought', color: '#1f8a96', img: 'assets/merch/hoodie_bp_3_baldwin.jpg' },
-          { id: 'hoodie-bp-1848', name: 'Cobalt — 1848 First Rebellion (Savitribai)', theme: 'reformers', color: '#1d4ed8', img: 'assets/merch/hoodie_bp_4_1848.jpg' },
-          { id: 'hoodie-oat', name: 'Oatmeal — First-Gen Scholar (Front & Back)', theme: 'gsp', color: '#dcd2c0', img: 'assets/merch/hoodie_gsp_oat_front.jpg', backImg: 'assets/merch/hoodie_gsp_oat_back.jpg' },
-          { id: 'hoodie-charcoal', name: 'Acid Charcoal — Global Scholars', theme: 'gsp', color: '#3b3d40', img: 'assets/merch/hoodie_gsp_charcoal_globe.jpg' },
-          { id: 'hoodie-savitribai', name: 'Slate — Savitribai Phule (1848)', theme: 'reformers', color: '#6b727a', img: 'assets/merch/hoodie_gsp_slate_savitribai.jpg' },
-          { id: 'hoodie-obsidian', name: 'Obsidian — Sovereign Republic', theme: 'thought', color: '#1b1b1d', img: 'assets/merch/hoodie_gsp_obsidian_mind.jpg' }
+          { id: 'hoodie-bp-1848', name: 'Cobalt — 1848 First Rebellion (Savitribai)', theme: 'reformers', color: '#1d4ed8', img: 'assets/merch/hoodie_bp_4_1848.jpg' }
         ]
       },
       {
@@ -40,16 +35,9 @@ const CATALOG = [
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
         desc: '240 GSM drop-shoulder boxy tee featuring Bakery Prasad × GSP & scholarly minimalist prints with subtle @gsp.eklavya mark.',
         styles: [
-          { id: 'tee-bp-jaatimukt', name: 'Bone — Jaati-Mukt Bharat (Bakery Prasad)', theme: 'reformers', color: '#e6b818', img: 'assets/merch/tee_bp_1_jaatimukt.jpg' },
           { id: 'tee-bp-phule', name: 'Charcoal — Phule Liberation (Bakery Prasad)', theme: 'reformers', color: '#b91c1c', img: 'assets/merch/tee_bp_2_phule.jpg' },
-          { id: 'tee-bp-baldwin', name: 'Bone — Disturb The Peace (Bakery Prasad)', theme: 'thought', color: '#1f8a96', img: 'assets/merch/tee_bp_3_baldwin.jpg' },
-          { id: 'tee-bp-fist', name: 'Charcoal — Solidarity Fist (Bakery Prasad)', theme: 'thought', color: '#1d4ed8', img: 'assets/merch/tee_bp_4_fist.jpg' },
           { id: 'tee-bp-casteless', name: 'Charcoal — Casteless By Design', theme: 'reformers', color: '#dc2626', img: 'assets/merch/tee_bp_5_casteless.jpg' },
-          { id: 'tee-mind', name: 'Charcoal — Cultivate The Mind', theme: 'gsp', color: '#3c3e40', img: 'assets/merch/tee_gsp_charcoal_mind.jpg' },
-          { id: 'tee-savitribai', name: 'Bone — First Rebellion (1848)', theme: 'reformers', color: '#ece5d8', img: 'assets/merch/tee_gsp_bone_savitribai.jpg' },
-          { id: 'tee-global', name: 'Forest Pine — Global Scholars', theme: 'gsp', color: '#264435', img: 'assets/merch/tee_gsp_pine_global.jpg' },
-          { id: 'tee-preamble', name: 'Stone Slate — Preamble Archive', theme: 'reformers', color: '#8f9294', img: 'assets/merch/tee_gsp_slate_preamble.jpg' },
-          { id: 'tee-library', name: 'Taupe — Borrow Books. Return Ideas.', theme: 'thought', color: '#6e6055', img: 'assets/merch/tee_gsp_taupe_library.jpg' }
+          { id: 'tee-preamble', name: 'Stone Slate — Preamble Archive', theme: 'reformers', color: '#8f9294', img: 'assets/merch/tee_gsp_slate_preamble.jpg' }
         ]
       },
       {

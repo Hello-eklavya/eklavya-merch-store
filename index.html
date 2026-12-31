@@ -677,8 +677,8 @@
         <span class="brand" id="brandWordmark">GSP ARCHIVE</span>
       </a>
       <nav class="nav" aria-label="Navigation">
-        <a href="#seenOn">Seen On</a>
         <button class="active" onclick="jumpFilter('all')">Shop</button>
+        <a href="#seenOn">Seen On</a>
         <a href="#artists">Artists</a>
         <a href="#openCall">Open Call</a>
       </nav>
@@ -719,43 +719,7 @@
     <div class="hero-dots" id="heroDots"></div>
   </section>
 
-  <!-- Kinetic Infinite Marquee -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Archive 01 · First-Gen Drop</span><span class="marquee-dot"></span>
-      <span>Bakery Prasad &times; GSP</span><span class="marquee-dot"></span>
-      <span>Seen On Creators</span><span class="marquee-dot"></span>
-      <span>Open Call For Artists</span><span class="marquee-dot"></span>
-      <span>400 GSM Heavyweight Fleece</span><span class="marquee-dot"></span>
-      <span>@gsp.eklavya</span><span class="marquee-dot"></span>
-      <span>Archive 01 · First-Gen Drop</span><span class="marquee-dot"></span>
-      <span>Bakery Prasad &times; GSP</span><span class="marquee-dot"></span>
-      <span>Seen On Creators</span><span class="marquee-dot"></span>
-      <span>Open Call For Artists</span><span class="marquee-dot"></span>
-      <span>400 GSM Heavyweight Fleece</span><span class="marquee-dot"></span>
-      <span>@gsp.eklavya</span><span class="marquee-dot"></span>
-    </div>
-  </div>
-
-  <!-- 2. HOOK FIRST: Seen On Creators (live from Admin -> Featured Media) -->
-  <section class="social-sec reveal" id="seenOn" style="padding-top:52px;padding-bottom:36px;">
-    <div class="social-head">
-      <h2 class="social-title">Seen On Creators</h2>
-      <span class="social-sub">Reels &amp; Lookbooks</span>
-    </div>
-    <div class="influencer-grid" id="influencerGrid"></div>
-  </section>
-
-  <!-- 3. Community Hook: Worn By Scholars (live from Admin -> Featured Media) -->
-  <section class="social-sec reveal" id="community" style="padding-top:16px;padding-bottom:44px;">
-    <div class="social-head">
-      <h2 class="social-title">Worn By Scholars</h2>
-      <span class="social-sub" id="communityHandle">@gsp.eklavya</span>
-    </div>
-    <div class="customer-grid" id="customerGrid"></div>
-  </section>
-
-  <!-- 4. Quiet Filter Tabs -->
+  <!-- 2. Quiet Filter Tabs -->
   <div class="filters reveal" id="catalog">
     <div class="f-tabs" id="catTabs">
       <button class="f-tab active" data-cat="all" onclick="setCat('all', this)">All</button>
@@ -772,10 +736,28 @@
     </div>
   </div>
 
-  <!-- 5. Floating Frameless 5-Col Gallery Grid (each card animates bi-directionally!) -->
+  <!-- 3. Floating Frameless 5-Col Gallery Grid (each card animates bi-directionally!) -->
   <main class="grid-wrap">
     <div class="gallery-grid" id="galleryGrid"></div>
   </main>
+
+  <!-- 4. Seen On Creators (moved below Shop) -->
+  <section class="social-sec reveal" id="seenOn" style="padding-top:24px;padding-bottom:36px;">
+    <div class="social-head">
+      <h2 class="social-title">Seen On Creators</h2>
+      <span class="social-sub">Reels &amp; Lookbooks</span>
+    </div>
+    <div class="influencer-grid" id="influencerGrid"></div>
+  </section>
+
+  <!-- 5. Worn By Scholars -->
+  <section class="social-sec reveal" id="community" style="padding-top:16px;padding-bottom:44px;">
+    <div class="social-head">
+      <h2 class="social-title">Worn By Scholars</h2>
+      <span class="social-sub" id="communityHandle">@gsp.eklavya</span>
+    </div>
+    <div class="customer-grid" id="customerGrid"></div>
+  </section>
 
   <!-- 6. Featured Artists (live from Admin -> Featured Media section='artist') -->
   <section class="social-sec reveal" id="artists">
@@ -916,7 +898,7 @@
           </div>
         </div>
 
-        <div class="qv-swatches" id="qvSwatches"></div>
+        <div class="qv-swatches" id="qvSwatches" style="display:none;"></div>
         <div class="qv-sizes" id="qvSizes"></div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
@@ -1037,24 +1019,12 @@
       { id:'gsp-hoodies', name:'GSP Heavyweight Hoodie', category:'apparel', categoryLabel:'400 GSM Fleece', price:1499, mrp:1899, sizes:['S','M','L','XL','XXL'], desc:'400 GSM drop-shoulder combed fleece featuring Bakery Prasad × GSP & archival editions with subtle @gsp.eklavya hem mark.', styles:[
         { id:'hoodie-bp-jaatimukt', name:'Jaati-Mukt Bharat', theme:'reformers', img:'assets/merch/hoodie_bp_1_jaatimukt.jpg' },
         { id:'hoodie-bp-eao', name:'Educate. Agitate. Organise.', theme:'reformers', img:'assets/merch/hoodie_bp_2_eao.jpg' },
-        { id:'hoodie-bp-baldwin', name:'Disturb The Peace', theme:'thought', img:'assets/merch/hoodie_bp_3_baldwin.jpg' },
-        { id:'hoodie-bp-1848', name:'1848 First Rebellion', theme:'reformers', img:'assets/merch/hoodie_bp_4_1848.jpg' },
-        { id:'hoodie-oat', name:'Oatmeal — First-Gen Scholar', theme:'gsp', img:'assets/merch/hoodie_gsp_oat_front.jpg', backImg:'assets/merch/hoodie_gsp_oat_back.jpg' },
-        { id:'hoodie-charcoal', name:'Acid Charcoal — Global Scholars', theme:'gsp', img:'assets/merch/hoodie_gsp_charcoal_globe.jpg' },
-        { id:'hoodie-savitribai', name:'Slate — Savitribai Phule (1848)', theme:'reformers', img:'assets/merch/hoodie_gsp_slate_savitribai.jpg' },
-        { id:'hoodie-obsidian', name:'Obsidian — Sovereign Republic', theme:'thought', img:'assets/merch/hoodie_gsp_obsidian_mind.jpg' }
+        { id:'hoodie-bp-1848', name:'1848 First Rebellion', theme:'reformers', img:'assets/merch/hoodie_bp_4_1848.jpg' }
       ]},
       { id:'oversized-tees', name:'GSP Oversized Tee', category:'apparel', categoryLabel:'240 GSM Cotton', price:699, mrp:899, sizes:['S','M','L','XL','XXL'], desc:'Boxy drop-shoulder 240 GSM tee featuring Bakery Prasad × GSP & scholarly minimalist prints with subtle @gsp.eklavya hem mark.', styles:[
-        { id:'tee-bp-jaatimukt', name:'Jaati-Mukt Bharat', theme:'reformers', img:'assets/merch/tee_bp_1_jaatimukt.jpg' },
         { id:'tee-bp-phule', name:'Phule Liberation', theme:'reformers', img:'assets/merch/tee_bp_2_phule.jpg' },
-        { id:'tee-bp-baldwin', name:'Disturb The Peace', theme:'thought', img:'assets/merch/tee_bp_3_baldwin.jpg' },
-        { id:'tee-bp-fist', name:'Solidarity Fist', theme:'thought', img:'assets/merch/tee_bp_4_fist.jpg' },
         { id:'tee-bp-casteless', name:'Casteless By Design', theme:'reformers', img:'assets/merch/tee_bp_5_casteless.jpg' },
-        { id:'tee-mind', name:'Cultivate The Mind', theme:'gsp', img:'assets/merch/tee_gsp_charcoal_mind.jpg' },
-        { id:'tee-savitribai', name:'First Rebellion (1848)', theme:'reformers', img:'assets/merch/tee_gsp_bone_savitribai.jpg' },
-        { id:'tee-global', name:'Global Scholars Pine', theme:'gsp', img:'assets/merch/tee_gsp_pine_global.jpg' },
-        { id:'tee-preamble', name:'Preamble Archive', theme:'reformers', img:'assets/merch/tee_gsp_slate_preamble.jpg' },
-        { id:'tee-library', name:'Borrow Books. Return Ideas.', theme:'thought', img:'assets/merch/tee_gsp_taupe_library.jpg' }
+        { id:'tee-preamble', name:'Preamble Archive', theme:'reformers', img:'assets/merch/tee_gsp_slate_preamble.jpg' }
       ]},
       { id:'tote-bags', name:'Bakery Prasad × GSP Tote', category:'accessories', categoryLabel:'12 oz Organic Canvas', price:399, mrp:549, sizes:['15" × 16"'], desc:'Unbleached cotton canvas tote featuring official Bakery Prasad (Siddhesh Gautam) artwork.', styles:[
         { id:'tote-bp-jaatimukt', name:'Jaati-Mukt Bharat', theme:'reformers', img:'assets/merch/tote_bp_1_jaatimukt.jpg' },
