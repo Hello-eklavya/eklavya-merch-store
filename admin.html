@@ -664,9 +664,19 @@
             <div><label>Free Shipping Above (₹)</label><input id="stShipFree" type="number" min="0" /></div>
             <div><label>Flat Shipping Fee (₹)</label><input id="stShipFee" type="number" min="0" /></div>
             <div class="full" style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px;">
-              <strong style="font-size:0.86rem;color:var(--brand-espresso);">Payments — Razorpay Link, UPI &amp; COD</strong>
+              <strong style="font-size:0.86rem;color:var(--brand-espresso);">Payments — Amount-Matched Razorpay Buttons &amp; Links</strong>
+              <p class="muted" style="margin-top:3px;">Paste Razorpay Payment Button embed code (<code>&lt;form&gt;&lt;script data-payment_button_id="pl_..."&gt;</code>), just the <code>pl_...</code> ID, or an <code>https://rzp.io/...</code> link for each exact total. Checkout automatically renders the button matching the buyer's final amount!</p>
             </div>
-            <div class="full"><label>Razorpay Payment Link URL (e.g. https://rzp.io/l/... or https://pages.razorpay.com/...)</label><input id="stRzp" type="url" placeholder="https://rzp.io/l/..." /></div>
+            <div class="full">
+              <div id="rzpButtonsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
+              <div style="display:grid;grid-template-columns:110px 160px 1fr auto;gap:8px;align-items:end;">
+                <div><label>Amount (₹)</label><input id="rbAmt" type="number" min="1" placeholder="1499" /></div>
+                <div><label>Label</label><input id="rbLabel" placeholder="Hoodie" /></div>
+                <div><label>Razorpay Button Code / pl_ID / Link</label><input id="rbVal" placeholder='pl_XXXX or <form><script ... or https://rzp.io/...' /></div>
+                <button type="button" class="btn btn-sm" style="height:38px;" onclick="addRzpButton()">+ Add</button>
+              </div>
+            </div>
+            <div class="full"><label>Fallback Razorpay Payment Link (used when multi-item total has no exact button match)</label><input id="stRzp" type="url" placeholder="https://rzp.io/l/..." /></div>
             <div><label>UPI ID (optional, shows Copy button)</label><input id="stUpi" placeholder="e.g. eklavya@okaxis" /></div>
             <div style="display:flex;align-items:center;gap:8px;padding-top:18px;">
               <input id="stCod" type="checkbox" style="width:auto;" checked />
@@ -1625,6 +1635,42 @@
     }
 
     // --- SITE SETTINGS ---
+    let adminRzpButtons = [];
+    function renderRzpButtons() {
+      const box = document.getElementById('rzpButtonsList');
+      if (!box) return;
+      if (!adminRzpButtons.length) {
+        box.innerHTML = '<div class="muted" style="font-size:0.78rem;padding:8px 12px;background:var(--bg-soft);border-radius:8px;">No amount-specific Razorpay buttons added yet. Add one below (remember to click Save Site Changes Live!).</div>';
+        return;
+      }
+      box.innerHTML = adminRzpButtons.map((b, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:0.8rem;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="color:var(--brand-espresso);">₹${Number(b.amount).toLocaleString('en-IN')}</strong>
+            <span>${esc(b.label || 'Button')}</span>
+            <span class="badge ${b.type === 'button' ? 'b-confirmed' : 'b-packed'}">${b.type === 'button' ? 'Button Widget' : 'Link'}</span>
+            <span class="mono subtle">${esc(b.value)}</span>
+          </div>
+          <button type="button" class="btn btn-sm" style="color:#b91c1c;" onclick="removeRzpButton(${i})">Remove</button>
+        </div>`).join('');
+    }
+    function addRzpButton() {
+      const amount = Math.round(Number(document.getElementById('rbAmt').value) || 0);
+      const label = document.getElementById('rbLabel').value.trim();
+      const raw = document.getElementById('rbVal').value.trim();
+      if (amount <= 0 || !raw) return toast('Enter both amount (₹) and Razorpay button code / link');
+      const m = raw.match(/data-payment_button_id=["'](pl_[A-Za-z0-9]+)["']/i) || raw.match(/^(pl_[A-Za-z0-9]+)$/i);
+      if (m) adminRzpButtons.push({ amount, label, type: 'button', value: m[1] });
+      else if (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(raw)) adminRzpButtons.push({ amount, label, type: 'link', value: raw });
+      else return toast('Paste a Razorpay embed code, pl_... ID, or https:// link');
+      document.getElementById('rbAmt').value = '';
+      document.getElementById('rbLabel').value = '';
+      document.getElementById('rbVal').value = '';
+      renderRzpButtons();
+      toast('Added! Click "Save Site Changes Live" to publish.');
+    }
+    function removeRzpButton(i) { adminRzpButtons.splice(i, 1); renderRzpButtons(); }
+
     async function loadSettings() {
       const res = await fetch('/api/admin/settings', { headers: authHeaders() });
       const data = await res.json().catch(() => ({}));
@@ -1635,6 +1681,8 @@
       document.getElementById('stShipFree').value = s.free_shipping_threshold ?? 999;
       document.getElementById('stShipFee').value = s.flat_shipping_fee ?? 79;
       document.getElementById('stRzp').value = s.razorpay_link || '';
+      adminRzpButtons = Array.isArray(s.razorpay_buttons) ? s.razorpay_buttons.slice() : [];
+      renderRzpButtons();
       document.getElementById('stUpi').value = s.upi_id || '';
       document.getElementById('stCod').checked = s.cod_enabled !== false;
       document.getElementById('stPayNote').value = s.payment_note || '';
@@ -1654,6 +1702,7 @@
           free_shipping_threshold: Number(document.getElementById('stShipFree').value),
           flat_shipping_fee: Number(document.getElementById('stShipFee').value),
           razorpay_link: document.getElementById('stRzp').value.trim(),
+          razorpay_buttons: adminRzpButtons,
           upi_id: document.getElementById('stUpi').value.trim(),
           cod_enabled: document.getElementById('stCod').checked,
           payment_note: document.getElementById('stPayNote').value.trim(),

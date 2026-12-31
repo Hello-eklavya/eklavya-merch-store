@@ -29,10 +29,28 @@ module.exports = async function handler(req, res) {
       if (b.flat_shipping_fee !== undefined) patch.flat_shipping_fee = Math.max(0, Math.round(Number(b.flat_shipping_fee) || 0));
       if (b.razorpay_link !== undefined) {
         const rzp = cleanStr(b.razorpay_link, 500);
-        if (rzp && !/^https:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.me|pay\.razorpay\.com|[a-z0-9.-]+\.[a-z]{2,})/i.test(rzp)) {
+        if (rzp && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(rzp)) {
           return res.status(400).json({ error: 'Razorpay payment link must start with https://' });
         }
         patch.razorpay_link = rzp;
+      }
+      if (Array.isArray(b.razorpay_buttons)) {
+        const sanitized = [];
+        for (const row of b.razorpay_buttons.slice(0, 60)) {
+          const amount = Math.round(Number(row && row.amount) || 0);
+          const label = cleanStr(row && row.label, 80);
+          const raw = cleanStr(row && row.value, 1000);
+          if (amount <= 0 || !raw) continue;
+          const idMatch = raw.match(/data-payment_button_id=["'](pl_[A-Za-z0-9]+)["']/i) || raw.match(/^(pl_[A-Za-z0-9]+)$/i);
+          if (idMatch) {
+            sanitized.push({ amount, label, type: 'button', value: idMatch[1] });
+          } else if (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(raw)) {
+            sanitized.push({ amount, label, type: 'link', value: raw });
+          } else {
+            return res.status(400).json({ error: `Invalid Razorpay button/link for ₹${amount}. Paste a Razorpay Payment Button embed, pl_... ID, or https:// link.` });
+          }
+        }
+        patch.razorpay_buttons = sanitized;
       }
       if (b.upi_id !== undefined) patch.upi_id = cleanStr(b.upi_id, 120);
       if (b.cod_enabled !== undefined) patch.cod_enabled = Boolean(b.cod_enabled);

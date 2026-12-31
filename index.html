@@ -964,6 +964,7 @@
             </select>
           </div>
           <div class="co-field co-full" id="payBox" style="background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div id="rzpWidgetMount" style="display:none;justify-content:center;"></div>
             <a id="rzpPayBtn" href="#" target="_blank" rel="noopener" style="display:none;height:42px;border-radius:999px;background:#072654;color:#fff;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;align-items:center;justify-content:center;gap:8px;">Pay via Razorpay &rarr;</a>
             <div id="upiRow" style="display:none;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;font-size:0.78rem;">
               <span>UPI: <strong id="upiIdTxt" style="font-family:var(--mono);"></strong></span>
@@ -985,6 +986,7 @@
         <div class="qv-cat">Confirmed</div>
         <h2 class="qv-name" style="margin:6px 0 10px;color:var(--success);">Order Saved</h2>
         <p id="coDoneMsg" style="font-size:0.84rem;color:var(--ink-2);margin-bottom:16px;"></p>
+        <div id="coDoneRzpMount" style="display:none;justify-content:center;margin:0 auto 12px;"></div>
         <a id="coDoneRzp" href="#" target="_blank" rel="noopener" style="display:none;max-width:260px;margin:0 auto 12px;height:42px;border-radius:999px;background:#072654;color:#fff;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;align-items:center;justify-content:center;">Complete Payment on Razorpay &rarr;</a>
         <button class="qv-cta-primary" style="max-width:220px;" onclick="closeCO()">Continue</button>
       </div>
@@ -1500,26 +1502,57 @@
       if (!id) return;
       navigator.clipboard.writeText(id).then(() => toast('UPI ID copied')).catch(() => toast(id));
     }
+    function findRazorpayMatch(totalAmount) {
+      const list = Array.isArray(SETTINGS.razorpay_buttons) ? SETTINGS.razorpay_buttons : [];
+      const exact = list.find(b => Math.round(Number(b.amount)) === Math.round(Number(totalAmount)));
+      if (exact && exact.value) return exact;
+      const fallback = safeUrl(SETTINGS.razorpay_link || '');
+      return /^https:\/\//i.test(fallback) ? { type: 'link', value: fallback, amount: totalAmount } : null;
+    }
+    function mountRzpPaymentButton(containerEl, btnId) {
+      containerEl.innerHTML = '';
+      if (!/^pl_[A-Za-z0-9]+$/.test(btnId)) { containerEl.style.display = 'none'; return; }
+      const form = document.createElement('form');
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/payment-button.js';
+      s.setAttribute('data-payment_button_id', btnId);
+      s.async = true;
+      form.appendChild(s);
+      containerEl.appendChild(form);
+      containerEl.style.display = 'flex';
+    }
     function toggleUpi() {
       const isCod = /cod/i.test(document.getElementById('coPay').value);
-      const rzpUrl = safeUrl(SETTINGS.razorpay_link || '');
+      const match = findRazorpayMatch(coTot);
       const upiId = String(SETTINGS.upi_id || '').trim();
       const note = String(SETTINGS.payment_note || '').trim();
+      const mount = document.getElementById('rzpWidgetMount');
       const rzpBtn = document.getElementById('rzpPayBtn');
       const upiRow = document.getElementById('upiRow');
       const payBox = document.getElementById('payBox');
-      if (isCod) { payBox.style.display = 'none'; return; }
-      rzpBtn.style.display = /^https:\/\//i.test(rzpUrl) ? 'inline-flex' : 'none';
-      if (/^https:\/\//i.test(rzpUrl)) { rzpBtn.href = rzpUrl; rzpBtn.textContent = `Pay Rs. ${coTot.toLocaleString('en-IN')} via Razorpay →`; }
+      if (isCod) { payBox.style.display = 'none'; mount.innerHTML = ''; return; }
+      if (match && match.type === 'button') {
+        rzpBtn.style.display = 'none';
+        mountRzpPaymentButton(mount, match.value);
+      } else if (match && match.type === 'link') {
+        mount.style.display = 'none'; mount.innerHTML = '';
+        rzpBtn.href = match.value;
+        rzpBtn.textContent = `Pay Rs. ${coTot.toLocaleString('en-IN')} via Razorpay →`;
+        rzpBtn.style.display = 'inline-flex';
+      } else {
+        mount.style.display = 'none'; mount.innerHTML = '';
+        rzpBtn.style.display = 'none';
+      }
       upiRow.style.display = upiId ? 'flex' : 'none';
       document.getElementById('upiIdTxt').textContent = upiId;
       document.getElementById('payNoteTxt').textContent = note;
-      payBox.style.display = (rzpUrl || upiId || note) ? 'flex' : 'none';
+      payBox.style.display = (match || upiId || note) ? 'flex' : 'none';
     }
     function syncPayOptions() {
       const sel = document.getElementById('coPay');
       const codOn = SETTINGS.cod_enabled !== false;
-      sel.innerHTML = `<option value="Razorpay / UPI">${SETTINGS.razorpay_link ? 'Razorpay / UPI' : 'UPI (Manual Verification)'}</option>` +
+      const hasRzp = Boolean(SETTINGS.razorpay_link || (Array.isArray(SETTINGS.razorpay_buttons) && SETTINGS.razorpay_buttons.length));
+      sel.innerHTML = `<option value="Razorpay / UPI">${hasRzp ? 'Razorpay / UPI' : 'UPI (Manual Verification)'}</option>` +
         (codOn ? `<option value="COD">Cash on Delivery</option>` : '');
     }
     function openCheckoutFromCart() { if (!cart.length) return toast('Bag is empty'); coCartMode = true; closeCart(); openCO(cart); }
@@ -1573,10 +1606,19 @@
         document.getElementById('coDone').style.display = 'block';
         document.getElementById('coDoneMsg').textContent = `Order ${data.orderNumber} received (Rs. ${Number(data.total).toLocaleString('en-IN')}).`;
         const doneRzp = document.getElementById('coDoneRzp');
-        const rzpUrl = safeUrl(SETTINGS.razorpay_link || '');
+        const doneMount = document.getElementById('coDoneRzpMount');
         const paidCod = /cod/i.test(document.getElementById('coPay').value);
-        if (!paidCod && /^https:\/\//i.test(rzpUrl)) { doneRzp.href = rzpUrl; doneRzp.style.display = 'inline-flex'; }
-        else { doneRzp.style.display = 'none'; }
+        const match = !paidCod ? findRazorpayMatch(data.total || coTot) : null;
+        if (match && match.type === 'button') {
+          doneRzp.style.display = 'none';
+          mountRzpPaymentButton(doneMount, match.value);
+        } else if (match && match.type === 'link') {
+          doneMount.style.display = 'none'; doneMount.innerHTML = '';
+          doneRzp.href = match.value; doneRzp.style.display = 'inline-flex';
+        } else {
+          doneMount.style.display = 'none'; doneMount.innerHTML = '';
+          doneRzp.style.display = 'none';
+        }
         if (coCartMode) { cart = []; saveCart(); }
       } catch (ex) {
         err.textContent = ex.message; err.style.display = 'block';
