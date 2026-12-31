@@ -7,15 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/merch/gsp_logo_mark.png" />
   <style>
     :root {
-      --bg: #ffffff;
-      --soft: #f6f5f2;
-      --ink: #111110;
-      --ink-2: #595550;
-      --ink-3: #8c867e;
-      --accent: #6e1c22;
-      --line: #eae7e1;
+      /* Authentic EIF Global Scholars Program palette sampled from official logo */
+      --bg: #f2f7fc;          /* Ultra-light atmospheric sky blue canvas */
+      --soft: #e6f0f9;        /* Soft sky mist card surface */
+      --surface: #ffffff;     /* Clean elevated card/modal surface */
+      --ink: #083050;         /* GSP Deep Globe Navy */
+      --ink-2: #36526d;       /* Refined slate-navy body ink */
+      --ink-3: #64809b;       /* Muted sky-slate captions */
+      --accent: #1860a0;      /* GSP Scholar Azure Blue */
+      --flight: #b91c22;      /* Subtle crimson flight-arc micro-accent */
+      --line: #d2e2f0;        /* Crisp sky-tinted hairline */
       --success: #166534;
       --danger: #991b1b;
       --font: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,7 +33,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
-      background: var(--bg);
+      background: linear-gradient(180deg, #eff6fd 0%, #f5f9fe 48%, #ebf3fb 100%);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -41,21 +45,21 @@
     /* Scroll progress hairline */
     #scrollProgress {
       position: fixed; top: 0; left: 0; height: 2px; width: 0%;
-      background: linear-gradient(90deg, #111110, #6e1c22, #111110);
+      background: linear-gradient(90deg, var(--ink), var(--accent), var(--flight));
       z-index: 100; pointer-events: none; transition: width 0.08s linear;
     }
 
-    /* Kinetic reveal */
+    /* Bi-directional scroll reveal (replays on scroll DOWN and UP!) */
     .reveal {
-      opacity: 0; transform: translateY(28px) scale(0.985); filter: blur(4px);
-      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease), filter 0.75s var(--ease);
+      opacity: 0; transform: translateY(var(--rev-y, 28px)) scale(0.985); filter: blur(4px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease), filter 0.62s var(--ease);
     }
     .reveal.in { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 
-    /* Infinite luxury marquee ribbon */
+    /* Infinite luxury marquee ribbon (GSP Deep Globe Navy) */
     .marquee-strip {
-      width: 100%; overflow: hidden; border-bottom: 1px solid var(--line);
-      background: #111110; color: #f6f5f2; padding: 13px 0;
+      width: 100%; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--ink); color: #eef5fc; padding: 13px 0;
     }
     .marquee-track {
       display: flex; width: max-content; gap: 38px; align-items: center;
@@ -63,25 +67,52 @@
       font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
     }
     .marquee-strip:hover .marquee-track { animation-play-state: paused; }
-    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: #e6b818; display: inline-block; }
+    .marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 2px rgba(200,216,248,0.28); }
     @keyframes mqScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* Product card silent ambient float + scroll velocity physics */
+    /* Product card bi-directional reveal + silent ambient float + scroll velocity physics */
     @keyframes gFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-5px); }
     }
     .g-card {
-      will-change: transform;
-      transform: translate3d(0, var(--sv-y, 0px), 0) rotate(var(--sv-r, 0deg));
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s var(--ease);
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: translate3d(0, var(--rev-y, 24px), 0) scale(0.97);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s var(--ease);
+    }
+    .g-card.in-view {
+      opacity: 1;
+      transform: translate3d(0, var(--sv-y, 0px), 0) rotate(var(--sv-r, 0deg)) scale(1);
     }
     .g-card.in-view .g-float-wrap {
       animation: gFloat var(--float-dur, 6.2s) ease-in-out infinite;
       animation-delay: var(--float-delay, 0s);
     }
     .g-card:hover .g-float-wrap { animation-play-state: paused; }
-    .g-card:hover { transform: translate3d(0, -6px, 0) rotate(0deg); z-index: 3; }
+    .g-card:hover { transform: translate3d(0, -6px, 0) rotate(0deg) scale(1); z-index: 3; }
+
+    /* Understated opposing brand marks (GSP left header / Eklavya right footer) */
+    .gsp-mark {
+      height: 28px; width: auto; object-fit: contain;
+      padding: 3px 4px; border-radius: 8px;
+      background: rgba(255,255,255,0.88);
+      transition: all 0.3s var(--ease);
+      opacity: 0.92;
+    }
+    .header.scrolled .gsp-mark {
+      background: transparent; padding: 0; opacity: 0.88;
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 9px; }
+    .eklavya-foot-mark {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.72); border: 1px solid var(--line);
+      opacity: 0.72; transition: opacity 0.25s, transform 0.25s;
+    }
+    .eklavya-foot-mark:hover { opacity: 1; transform: translateY(-1px); }
+    .eklavya-foot-mark img { height: 22px; width: auto; object-fit: contain; }
+    .eklavya-foot-mark span { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 
     /* Featured Artists Showcase */
     .artist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -114,12 +145,12 @@
       max-width: 1520px; margin: 0 auto; padding: 36px 28px 80px;
     }
     .oc-shell {
-      background: #111110; color: #f6f5f2; border-radius: 30px;
+      background: linear-gradient(135deg, #083050 0%, #0d416d 100%); color: #f2f7fc; border-radius: 30px;
       padding: 56px 52px;
       display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 48px; align-items: start;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.14);
+      box-shadow: 0 32px 80px rgba(8,48,80,0.2);
     }
-    .oc-eyebrow { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #e6b818; margin-bottom: 12px; }
+    .oc-eyebrow { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9fc8f2; margin-bottom: 12px; }
     .oc-title { font-family: var(--display); font-size: clamp(2.6rem, 4.6vw, 4.1rem); font-weight: 900; line-height: 0.88; text-transform: uppercase; }
     .oc-desc { font-size: 0.92rem; line-height: 1.6; color: rgba(246,245,242,0.78); margin-top: 16px; max-width: 40ch; }
     .oc-email-link {
@@ -129,7 +160,7 @@
       font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em;
       transition: all 0.2s;
     }
-    .oc-email-link:hover { background: #fff; color: #111110; }
+    .oc-email-link:hover { background: #fff; color: #083050; }
     .oc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .oc-full { grid-column: 1 / -1; }
     .oc-form label { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(246,245,242,0.62); margin-bottom: 5px; }
@@ -139,22 +170,22 @@
       padding: 12px 14px; font-family: var(--font); font-size: 0.86rem; outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
-    .oc-form select option { background: #1a1918; color: #fff; }
-    .oc-form input:focus, .oc-form select:focus, .oc-form textarea:focus { border-color: #e6b818; background: rgba(255,255,255,0.1); }
+    .oc-form select option { background: #083050; color: #fff; }
+    .oc-form input:focus, .oc-form select:focus, .oc-form textarea:focus { border-color: #9fc8f2; background: rgba(255,255,255,0.1); }
     .oc-form textarea { min-height: 92px; resize: vertical; }
     .oc-submit {
       height: 46px; padding: 0 28px; border-radius: 999px;
-      background: #fff; color: #111110;
+      background: #fff; color: #083050;
       font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
       transition: all 0.22s; justify-self: start;
     }
-    .oc-submit:hover { background: #e6b818; transform: translateY(-2px); }
+    .oc-submit:hover { background: #9fc8f2; color: #083050; transform: translateY(-2px); }
     .oc-done {
       display: none; padding: 28px; border-radius: 20px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(230,184,24,0.4);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(159,200,242,0.45);
       grid-column: 1 / -1;
     }
-    .oc-done h4 { font-family: var(--display); font-size: 1.8rem; text-transform: uppercase; color: #e6b818; }
+    .oc-done h4 { font-family: var(--display); font-size: 1.8rem; text-transform: uppercase; color: #9fc8f2; }
     .oc-done p { font-size: 0.86rem; color: rgba(246,245,242,0.84); margin-top: 6px; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -173,12 +204,12 @@
       border-bottom: 1px solid transparent;
     }
     .header.scrolled {
-      background: rgba(255,255,255,0.96);
+      background: rgba(242,247,252,0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       color: var(--ink);
       border-bottom-color: var(--line);
-      height: 52px;
+      height: 54px;
     }
     .h-left { display: flex; align-items: center; gap: 28px; }
     .brand {
@@ -339,7 +370,7 @@
     .g-card:hover .g-actions { opacity: 1; transform: translateX(-50%) translateY(0); }
     .g-circle {
       width: 34px; height: 34px; border-radius: 50%;
-      background: #111110; color: #fff;
+      background: var(--ink); color: #fff;
       display: grid; place-items: center;
       box-shadow: 0 6px 18px rgba(0,0,0,0.16);
       transition: transform 0.18s, background 0.18s;
@@ -642,7 +673,10 @@
       <button class="mobile-btn" onclick="toggleMobile()" aria-label="Menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
-      <a href="#top" class="brand" id="brandWordmark">GSP ARCHIVE</a>
+      <a href="#top" class="brand-lockup" aria-label="GSP Archive Home">
+        <img src="assets/merch/gsp_logo_mark.png" alt="GSP" class="gsp-mark" />
+        <span class="brand" id="brandWordmark">GSP ARCHIVE</span>
+      </a>
       <nav class="nav" aria-label="Navigation">
         <a href="#seenOn">Seen On</a>
         <button class="active" onclick="jumpFilter('all')">Shop</button>
@@ -739,8 +773,8 @@
     </div>
   </div>
 
-  <!-- 5. Floating Frameless 5-Col Gallery Grid -->
-  <main class="grid-wrap reveal">
+  <!-- 5. Floating Frameless 5-Col Gallery Grid (each card animates bi-directionally!) -->
+  <main class="grid-wrap">
     <div class="gallery-grid" id="galleryGrid"></div>
   </main>
 
@@ -841,16 +875,20 @@
     </div>
   </section>
 
-  <!-- 8. Quiet Footer -->
+  <!-- 8. Quiet Footer (Eklavya crest softly placed on OPPOSITE right side from GSP header logo) -->
   <footer class="footer">
     <div class="foot-logo" id="footLogo">GSP ARCHIVE</div>
-    <div class="foot-nav">
+    <div class="foot-nav" style="align-items:center;">
       <button onclick="jumpFilter('apparel')">Apparel</button>
       <button onclick="jumpFilter('accessories')">Carry</button>
       <button onclick="jumpFilter('stationery')">Print</button>
       <a id="footIg" href="https://www.instagram.com/gsp.eklavya/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         <span id="footIgText">gsp.eklavya</span>
+      </a>
+      <a href="https://eklavyaindia.org" target="_blank" rel="noopener" class="eklavya-foot-mark" title="An initiative by Eklavya">
+        <img src="assets/merch/eklavya_crest.png" alt="Eklavya" />
+        <span>Eklavya</span>
       </a>
     </div>
   </footer>
@@ -1100,7 +1138,24 @@
     let cart = JSON.parse(localStorage.getItem('gsp_cart') || '[]');
     let promo = localStorage.getItem('gsp_promo') || '';
 
-    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.06 });
+    // Track scroll direction so reveal & card animations replay smoothly BOTH scrolling down AND scrolling up!
+    let _prevScrollY = window.scrollY;
+    let _scrollDir = 'down';
+    window.addEventListener('scroll', () => {
+      const cy = window.scrollY;
+      _scrollDir = cy >= _prevScrollY ? 'down' : 'up';
+      _prevScrollY = cy;
+    }, { passive: true });
+
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+      } else {
+        // Set direction so next re-entry glides from the natural side
+        e.target.style.setProperty('--rev-y', _scrollDir === 'down' ? '-24px' : '28px');
+        e.target.classList.remove('in');
+      }
+    }), { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
     window.addEventListener('scroll', () => {
@@ -1193,10 +1248,14 @@
 
     const cardIO = new IntersectionObserver((es) => {
       es.forEach(e => {
-        if (e.isIntersecting) e.target.classList.add('in-view');
-        else e.target.classList.remove('in-view');
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+        } else {
+          e.target.style.setProperty('--rev-y', _scrollDir === 'down' ? '-20px' : '24px');
+          e.target.classList.remove('in-view');
+        }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.04, rootMargin: '0px 0px -12px 0px' });
     function observeCards() {
       document.querySelectorAll('#galleryGrid .g-card').forEach(el => cardIO.observe(el));
     }
