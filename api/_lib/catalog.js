@@ -82,6 +82,7 @@ const CATALOG = [
         mrp: 349,
         sizes: ['Collector Edition'],
         desc: 'Glossy printed rounded-edge acrylic tag with polished silver eyelet, curb chain, and split ring. Artwork designed by Ajay Gaikwad.',
+        contain: true,
         styles: [
           { id: 'kc-emancipator', name: 'Emancipator — Educate, Agitate, Organise', theme: 'reformers', color: '#dc2626', img: 'assets/merch/keychain_gsp_1_emancipator.jpg' },
           { id: 'kc-ambedkar', name: 'Ambedkar — Stacked Red Edition', theme: 'reformers', color: '#e11d48', img: 'assets/merch/keychain_gsp_2_ambedkar.jpg' },
@@ -149,6 +150,7 @@ const CATALOG = [
         mrp: 449,
         sizes: ['0.7mm Smooth Ink + Box'],
         desc: 'Weighted brass-accented metal rollerball laser-engraved with Eklavya emblems.',
+        contain: true,
         styles: [
           { id: 'pen-gsp', name: 'Royal Navy & Gold — Global Scholars', theme: 'gsp', color: '#1e3054', img: 'assets/merch/pen_s1_gsp.jpg' },
           { id: 'pen-reformers', name: 'Matte Black & Brass — Radical Reformers', theme: 'reformers', color: '#453b31', img: 'assets/merch/pen_s2_reformers.jpg' },
