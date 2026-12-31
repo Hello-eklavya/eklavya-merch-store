@@ -18,8 +18,12 @@ const CATALOG = [
         price: 1499,
         mrp: 1899,
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        desc: '400 GSM drop-shoulder combed fleece. Minimal scholarly editions with subtle @gsp.eklavya hem mark.',
+        desc: '400 GSM drop-shoulder combed fleece featuring Bakery Prasad × GSP & archival editions with subtle @gsp.eklavya mark.',
         styles: [
+          { id: 'hoodie-bp-jaatimukt', name: 'Obsidian — Jaati-Mukt Bharat (Bakery Prasad)', theme: 'reformers', color: '#e6b818', img: 'assets/merch/hoodie_bp_1_jaatimukt.jpg' },
+          { id: 'hoodie-bp-rebels', name: 'Obsidian — Dare To Argue (Ambedkar)', theme: 'reformers', color: '#dc2626', img: 'assets/merch/hoodie_bp_2_rebels.jpg' },
+          { id: 'hoodie-bp-baldwin', name: 'Obsidian — Disturb The Peace (Bakery Prasad)', theme: 'thought', color: '#1f8a96', img: 'assets/merch/hoodie_bp_3_baldwin.jpg' },
+          { id: 'hoodie-bp-emancipator', name: 'Obsidian — Emancipator (Ambedkar)', theme: 'reformers', color: '#b91c1c', img: 'assets/merch/hoodie_bp_4_emancipator.jpg' },
           { id: 'hoodie-oat', name: 'Oatmeal — First-Gen Scholar (Front & Back)', theme: 'gsp', color: '#dcd2c0', img: 'assets/merch/hoodie_gsp_oat_front.jpg', backImg: 'assets/merch/hoodie_gsp_oat_back.jpg' },
           { id: 'hoodie-charcoal', name: 'Acid Charcoal — Global Scholars', theme: 'gsp', color: '#3b3d40', img: 'assets/merch/hoodie_gsp_charcoal_globe.jpg' },
           { id: 'hoodie-savitribai', name: 'Slate — Savitribai Phule (1848)', theme: 'reformers', color: '#6b727a', img: 'assets/merch/hoodie_gsp_slate_savitribai.jpg' },
@@ -34,8 +38,12 @@ const CATALOG = [
         price: 699,
         mrp: 899,
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        desc: '240 GSM drop-shoulder boxy tee with matte editorial prints and subtle @gsp.eklavya hem mark.',
+        desc: '240 GSM drop-shoulder boxy tee featuring Bakery Prasad × GSP & scholarly minimalist prints with subtle @gsp.eklavya mark.',
         styles: [
+          { id: 'tee-bp-jaatimukt', name: 'Bone — Jaati-Mukt Bharat (Bakery Prasad)', theme: 'reformers', color: '#e6b818', img: 'assets/merch/tee_bp_1_jaatimukt.jpg' },
+          { id: 'tee-bp-phule', name: 'Charcoal — Phule Liberation (Bakery Prasad)', theme: 'reformers', color: '#b91c1c', img: 'assets/merch/tee_bp_2_phule.jpg' },
+          { id: 'tee-bp-baldwin', name: 'Bone — Disturb The Peace (Bakery Prasad)', theme: 'thought', color: '#1f8a96', img: 'assets/merch/tee_bp_3_baldwin.jpg' },
+          { id: 'tee-bp-fist', name: 'Charcoal — Solidarity Fist (Bakery Prasad)', theme: 'thought', color: '#1d4ed8', img: 'assets/merch/tee_bp_4_fist.jpg' },
           { id: 'tee-mind', name: 'Charcoal — Cultivate The Mind', theme: 'gsp', color: '#3c3e40', img: 'assets/merch/tee_gsp_charcoal_mind.jpg' },
           { id: 'tee-savitribai', name: 'Bone — First Rebellion (1848)', theme: 'reformers', color: '#ece5d8', img: 'assets/merch/tee_gsp_bone_savitribai.jpg' },
           { id: 'tee-global', name: 'Forest Pine — Global Scholars', theme: 'gsp', color: '#264435', img: 'assets/merch/tee_gsp_pine_global.jpg' },
@@ -92,18 +100,18 @@ const CATALOG = [
       },
       {
         id: 'hardcover-journals',
-        name: 'Gold-Foil Hardcover Scholar Journal',
+        name: 'Bakery Prasad × GSP Hardcover Diary',
         category: 'stationery',
         categoryLabel: 'Stationery · 192 Ruled Ivory Pages',
         price: 499,
         mrp: 649,
         sizes: ['A5 Hardcover (100 GSM)'],
-        desc: 'Linen-textured A5 hardcover notebook with metallic gold foil embossing and 100 GSM ivory pages.',
+        desc: 'Linen-wrapped A5 hardcover diary with woven ribbon bookmark and 192 ruled ivory pages featuring official Bakery Prasad artworks.',
         styles: [
-          { id: 'nb-gsp', name: 'Royal Navy — Global Scholars Program', theme: 'gsp', color: '#1f3052', img: 'assets/merch/notebook_s1_gsp.jpg' },
-          { id: 'nb-reformers', name: 'Espresso Brown — Radical Reformers', theme: 'reformers', color: '#4b2f21', img: 'assets/merch/notebook_s2_reformers.jpg' },
-          { id: 'nb-thought', name: 'Matte Black — Eklavya Icon & Thought', theme: 'thought', color: '#1b1b1d', img: 'assets/merch/notebook_s3_thought.jpg' },
-          { id: 'nb-crest', name: 'Textured Black — Foundation Foil Crest', theme: 'thought', color: '#262629', img: 'assets/merch/notebook_s4_crest.jpg' }
+          { id: 'nb-bp-jaatimukt', name: 'Marigold & Cream — Jaati-Mukt Bharat', theme: 'reformers', color: '#e6b818', img: 'assets/merch/diary_bp_1_jaatimukt.jpg' },
+          { id: 'nb-bp-phule', name: 'Cobalt Spine — Phule Knowledge & Liberation', theme: 'reformers', color: '#1d4ed8', img: 'assets/merch/diary_bp_2_phule.jpg' },
+          { id: 'nb-bp-ambedkar', name: 'Indigo Spine — Mooknayak Archive', theme: 'gsp', color: '#1f3052', img: 'assets/merch/diary_bp_3_ambedkar.jpg' },
+          { id: 'nb-bp-fist', name: 'Crimson Spine — Solidarity Fist', theme: 'thought', color: '#b91c1c', img: 'assets/merch/diary_bp_4_fist.jpg' }
         ]
       },
       {
@@ -127,35 +135,34 @@ const CATALOG = [
       },
       {
         id: 'sticker-packs',
-        name: 'Waterproof Die-Cut Sticker Pack',
+        name: 'Bakery Prasad × GSP Sticker Pack',
         category: 'stationery',
-        categoryLabel: 'Stationery · Matte Vinyl (UV Safe)',
+        categoryLabel: 'Stationery · Matte Die-Cut Vinyl',
         price: 199,
         mrp: 279,
-        sizes: ['Pack of 4–6 Stickers'],
-        desc: 'Weatherproof matte vinyl decals for laptops, bottles, and study desks.',
+        sizes: ['Pack of 4–7 Stickers'],
+        desc: 'Weatherproof UV-safe matte die-cut vinyl sticker sheets featuring Bakery Prasad & GSP archival artworks.',
         styles: [
-          { id: 'st-gsp', name: 'Pack 1 — Global Scholars (4 Stickers)', theme: 'gsp', color: '#1e3a5f', img: 'assets/merch/stickers_s1_gsp.jpg' },
-          { id: 'st-reformers', name: 'Pack 2 — Radical Reformers (4 Stickers)', theme: 'reformers', color: '#a8422b', img: 'assets/merch/stickers_s2_reformers.jpg' },
-          { id: 'st-thought', name: 'Pack 3 — Eklavya Icon & Quotes (4 Stickers)', theme: 'thought', color: '#5c3818', img: 'assets/merch/stickers_s3_thought.jpg' },
-          { id: 'st-mega', name: 'Pack 4 — Grassroots Movement (6 Stickers)', theme: 'gsp', color: '#c48234', img: 'assets/merch/stickers_s4_mega.jpg' }
+          { id: 'st-bp-bakery', name: 'Bakery Prasad Core (4 Stickers)', theme: 'reformers', color: '#e6b818', img: 'assets/merch/stickers_bp_1_bakery.jpg' },
+          { id: 'st-bp-reformers', name: 'Ambedkar Archive (4 Stickers)', theme: 'reformers', color: '#dc2626', img: 'assets/merch/stickers_bp_2_reformers.jpg' },
+          { id: 'st-bp-rebels', name: 'Rebels & Scholars (4 Stickers)', theme: 'thought', color: '#1f8a96', img: 'assets/merch/stickers_bp_3_rebels.jpg' },
+          { id: 'st-bp-complete', name: 'Complete Rebel Sheet (7 Stickers)', theme: 'gsp', color: '#1d4ed8', img: 'assets/merch/stickers_bp_4_complete.jpg' }
         ]
       },
       {
         id: 'signature-pens',
-        name: 'Signature Brass-Trim Metal Pen',
+        name: 'GSP Archival Metal Pen & Sleeve',
         category: 'stationery',
-        categoryLabel: 'Stationery · Weighted Rollerball',
+        categoryLabel: 'Stationery · 0.7mm Anodized Rollerball',
         price: 349,
         mrp: 449,
-        sizes: ['0.7mm Smooth Ink + Box'],
-        desc: 'Weighted brass-accented metal rollerball laser-engraved with Eklavya emblems.',
-        contain: true,
+        sizes: ['0.7mm + Collector Sleeve'],
+        desc: 'Weighted anodized aluminum 0.7mm rollerball pen paired with a matching Bakery Prasad / GSP collector slipcase sleeve.',
         styles: [
-          { id: 'pen-gsp', name: 'Royal Navy & Gold — Global Scholars', theme: 'gsp', color: '#1e3054', img: 'assets/merch/pen_s1_gsp.jpg' },
-          { id: 'pen-reformers', name: 'Matte Black & Brass — Radical Reformers', theme: 'reformers', color: '#453b31', img: 'assets/merch/pen_s2_reformers.jpg' },
-          { id: 'pen-thought', name: 'Jet Black & Gold — Ultimate Aim Quote', theme: 'thought', color: '#18181a', img: 'assets/merch/pen_s3_thought.jpg' },
-          { id: 'pen-crest', name: 'Matte Black & Gold — Global Scholars Clip', theme: 'gsp', color: '#232326', img: 'assets/merch/pen_s4_crest.jpg' }
+          { id: 'pen-bp-jaatimukt', name: 'Marigold & Black — Jaati-Mukt Bharat', theme: 'reformers', color: '#e6b818', img: 'assets/merch/pen_bp_1_jaatimukt.jpg' },
+          { id: 'pen-bp-cobalt', name: 'Cobalt & Silver — Educate, Agitate, Organise', theme: 'gsp', color: '#1d4ed8', img: 'assets/merch/pen_bp_2_cobalt.jpg' },
+          { id: 'pen-bp-crimson', name: 'Crimson & Brass — Phule Liberation (1848)', theme: 'reformers', color: '#b91c1c', img: 'assets/merch/pen_bp_3_crimson.jpg' },
+          { id: 'pen-bp-teal', name: 'Teal & Gold — Disturb The Peace', theme: 'thought', color: '#1f8a96', img: 'assets/merch/pen_bp_4_teal.jpg' }
         ]
       }
     ];
