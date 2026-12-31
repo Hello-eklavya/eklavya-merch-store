@@ -399,6 +399,23 @@
       .container { padding: 14px; }
       .topbar { padding: 0 14px; height: auto; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
     }
+    /* ---------- CMS Tabs & Studio Panels ---------- */
+    .cms-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 18px; padding-bottom: 10px; }
+    .cms-tab { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.78rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .cms-tab.active { background: #141210; color: #fff; border-color: #141210; }
+    .cms-panel { display: none; }
+    .cms-panel.active { display: block; }
+    .cms-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .cms-card h3 { font-size: 0.96rem; margin-bottom: 12px; color: var(--text); }
+    .cms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .cms-grid .full { grid-column: 1 / -1; }
+    .cms-card input, .cms-card select, .cms-card textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.82rem; font-family: inherit; }
+    .cms-card label { display: block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .media-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .media-card img, .media-card video { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #f4f2ee; }
+    .media-card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; }
+    .prod-row-img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; background: #f4f2ee; }
   </style>
 </head>
 <body>
@@ -464,6 +481,15 @@
         <button class="btn btn-sm" onclick="handleLogout()">Exit Preview</button>
       </div>
 
+      <nav class="cms-tabs" id="cmsTabs">
+        <button class="cms-tab active" data-tab="orders" onclick="switchTab('orders')">Orders</button>
+        <button class="cms-tab" data-tab="products" onclick="switchTab('products')">Products &amp; Pricing</button>
+        <button class="cms-tab" data-tab="discounts" onclick="switchTab('discounts')">Discounts</button>
+        <button class="cms-tab" data-tab="featured" onclick="switchTab('featured')">Influencers &amp; Customers</button>
+        <button class="cms-tab" data-tab="settings" onclick="switchTab('settings')">Site Content</button>
+      </nav>
+
+      <div id="tab-orders" class="cms-panel active">
       <section class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Total Orders</div>
@@ -527,6 +553,105 @@
           <tbody id="ordersBody"></tbody>
         </table>
       </section>
+      </div>
+
+      <!-- TAB 2: PRODUCTS & PRICING -->
+      <div id="tab-products" class="cms-panel">
+        <div class="cms-card">
+          <h3>Drop New Merch Line</h3>
+          <form onsubmit="createProduct(event)" class="cms-grid">
+            <div><label>Name *</label><input id="npName" required placeholder="e.g. GSP Canvas Cap" /></div>
+            <div><label>Category</label><select id="npCat"><option value="apparel">Apparel</option><option value="accessories">Carry / Accessories</option><option value="stationery">Print / Stationery</option></select></div>
+            <div><label>Subtitle</label><input id="npCatLbl" placeholder="400 GSM Fleece" /></div>
+            <div><label>Price (₹) *</label><input id="npPrice" type="number" min="0" required /></div>
+            <div><label>MRP (₹)</label><input id="npMrp" type="number" min="0" /></div>
+            <div><label>Sizes (comma-sep)</label><input id="npSizes" value="S, M, L, XL, XXL" /></div>
+            <div class="full"><label>Description</label><input id="npDesc" placeholder="Short editorial product detail" /></div>
+            <div><label>First Edition Name *</label><input id="npStyleName" required placeholder="Obsidian — Archive" /></div>
+            <div><label>Upload Photo</label><input id="npFile" type="file" accept="image/*" /></div>
+            <div><label>Or Photo URL</label><input id="npImgUrl" placeholder="https://... or assets/merch/..." /></div>
+            <div class="full" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary btn-sm" type="submit">+ Add Product Live</button></div>
+          </form>
+        </div>
+        <div class="cms-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">Live Catalog (<span id="prodCount">0</span>)</h3>
+            <button class="btn btn-sm" onclick="loadProducts()">Refresh</button>
+          </div>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead><tr><th>Preview</th><th>Product</th><th>Price (₹)</th><th>MRP (₹)</th><th>Add Edition</th><th>Visible</th><th>Action</th></tr></thead>
+              <tbody id="productsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DISCOUNTS -->
+      <div id="tab-discounts" class="cms-panel">
+        <div class="cms-card">
+          <h3>Create Promo Code</h3>
+          <form onsubmit="createCoupon(event)" class="cms-grid">
+            <div><label>Code *</label><input id="ncCode" required placeholder="SCHOLAR15" style="text-transform:uppercase;" /></div>
+            <div><label>Discount % *</label><input id="ncPct" type="number" min="1" max="90" required placeholder="15" /></div>
+            <div><label>Note</label><input id="ncNote" placeholder="Launch drop discount" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary btn-sm" type="submit">+ Create Code</button></div>
+          </form>
+        </div>
+        <div class="cms-card">
+          <h3>Active &amp; Paused Codes</h3>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead><tr><th>Code</th><th>Discount %</th><th>Note</th><th>Active</th><th>Delete</th></tr></thead>
+              <tbody id="couponsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: INFLUENCERS & CUSTOMERS (UPLOAD PHOTOS + VIDEOS) -->
+      <div id="tab-featured" class="cms-panel">
+        <div class="cms-card">
+          <h3>Upload Influencer / Customer Photo or Video</h3>
+          <form onsubmit="uploadFeaturedMedia(event)" class="cms-grid">
+            <div><label>Section *</label><select id="fmSection"><option value="influencer">Seen On Creators (Influencers)</option><option value="customer">Worn By Scholars (Customers)</option></select></div>
+            <div><label>Creator / Customer Name</label><input id="fmName" placeholder="Optional name" /></div>
+            <div><label>Instagram Handle</label><input id="fmHandle" placeholder="gsp.eklavya" /></div>
+            <div><label>Link Product (optional)</label><select id="fmProduct"><option value="">— None —</option></select></div>
+            <div class="full"><label>Caption</label><input id="fmCaption" placeholder="Short caption shown on the reel/card" /></div>
+            <div><label>Upload Photo or Video (JPG/PNG/MP4/WebM)</label><input id="fmFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" /></div>
+            <div><label>Or Direct Media URL</label><input id="fmUrl" placeholder="https://..." /></div>
+            <div><label>Type (if using URL)</label><select id="fmType"><option value="image">Image</option><option value="video">Video</option></select></div>
+            <div class="full" style="display:flex;justify-content:flex-end;gap:10px;align-items:center;">
+              <span id="fmUploadStatus" class="muted"></span>
+              <button class="btn btn-primary btn-sm" id="fmSubmitBtn" type="submit">Publish to Storefront</button>
+            </div>
+          </form>
+        </div>
+        <div class="cms-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">Featured Media Library</h3>
+            <button class="btn btn-sm" onclick="loadFeatured()">Refresh</button>
+          </div>
+          <div class="media-grid" id="featuredList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SITE CONTENT & HERO -->
+      <div id="tab-settings" class="cms-panel">
+        <div class="cms-card">
+          <h3>Homepage &amp; Store Settings</h3>
+          <form onsubmit="saveSiteSettings(event)" class="cms-grid">
+            <div><label>Brand Wordmark</label><input id="stBrand" /></div>
+            <div><label>Instagram Handle</label><input id="stIg" /></div>
+            <div><label>Free Shipping Above (₹)</label><input id="stShipFree" type="number" min="0" /></div>
+            <div><label>Flat Shipping Fee (₹)</label><input id="stShipFee" type="number" min="0" /></div>
+            <div class="full"><label>Closing Statement Quote</label><textarea id="stQuote" rows="2"></textarea></div>
+            <div class="full"><label>Hero Slides JSON (image, title, cta, filter)</label><textarea id="stHero" rows="7" style="font-family:monospace;font-size:0.76rem;"></textarea></div>
+            <div class="full" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary btn-sm" type="submit">Save Site Changes Live</button></div>
+          </form>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -1206,6 +1331,254 @@
       a.click();
       URL.revokeObjectURL(url);
       toast(`Exported ${rows.length} orders`);
+    }
+
+    // ==========================================================
+    // CMS TABS: PRODUCTS, DISCOUNTS, FEATURED MEDIA, SETTINGS
+    // ==========================================================
+    let adminProducts = [];
+    let adminCoupons = [];
+    let adminFeatured = [];
+
+    function authHeaders(extra = {}) {
+      return { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json', ...extra };
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('#cmsTabs .cms-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.cms-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+      if (isPreviewMode && tab !== 'orders') { toast('Connect Supabase to edit live store data'); return; }
+      if (tab === 'products') loadProducts();
+      if (tab === 'discounts') loadCoupons();
+      if (tab === 'featured') { loadProducts().then(() => loadFeatured()); }
+      if (tab === 'settings') loadSettings();
+    }
+
+    async function uploadToStorage(file, folder = 'featured') {
+      const signRes = await fetch('/api/admin/upload', {
+        method: 'POST', headers: authHeaders(),
+        body: JSON.stringify({ mode: 'signed', fileName: file.name, contentType: file.type, folder }),
+      });
+      const signData = await signRes.json().catch(() => ({}));
+      if (!signRes.ok || !signData.uploadUrl) throw new Error(signData.error || 'Could not initialize upload');
+      const putRes = await fetch(signData.uploadUrl, {
+        method: 'PUT', headers: { 'Content-Type': file.type }, body: file,
+      });
+      if (!putRes.ok) throw new Error('Direct storage upload failed.');
+      return signData.publicUrl;
+    }
+
+    // --- PRODUCTS ---
+    async function loadProducts() {
+      const res = await fetch('/api/admin/products', { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(data.error || 'Failed to load products');
+      adminProducts = data.products || [];
+      document.getElementById('prodCount').textContent = adminProducts.length;
+      const sel = document.getElementById('fmProduct');
+      if (sel) sel.innerHTML = '<option value="">— None —</option>' + adminProducts.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+      document.getElementById('productsBody').innerHTML = adminProducts.map(p => {
+        const img = (p.styles && p.styles[0] && p.styles[0].img) || '';
+        return `
+          <tr>
+            <td><img src="${esc(img)}" class="prod-row-img" alt="" /></td>
+            <td><strong>${esc(p.name)}</strong><div class="muted">${esc(p.category)} · ${(p.styles||[]).length} eds</div></td>
+            <td><input type="number" min="0" value="${p.price}" style="width:82px;padding:5px;" id="pp-${esc(p.id)}" /></td>
+            <td><input type="number" min="0" value="${p.mrp}" style="width:82px;padding:5px;" id="pm-${esc(p.id)}" /></td>
+            <td><button class="btn btn-sm" onclick="promptAddEdition('${esc(p.id)}')">+ Photo/Ed</button></td>
+            <td><input type="checkbox" ${p.active ? 'checked' : ''} onchange="patchProduct('${esc(p.id)}',{active:this.checked})" /></td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-primary btn-sm" onclick="saveProductPrice('${esc(p.id)}')">Save</button>
+              <button class="btn btn-sm" style="color:#b91c1c;" onclick="deleteProduct('${esc(p.id)}')">Del</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+    async function saveProductPrice(id) {
+      const price = Number(document.getElementById(`pp-${id}`).value);
+      const mrp = Number(document.getElementById(`pm-${id}`).value);
+      await patchProduct(id, { price, mrp });
+    }
+    async function patchProduct(id, patch) {
+      const res = await fetch('/api/admin/products', { method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ id, ...patch }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(data.error || 'Update failed');
+      toast('Product updated live'); loadProducts();
+    }
+    async function deleteProduct(id) {
+      if (!confirm(`Delete product "${id}" from storefront?`)) return;
+      const res = await fetch(`/api/admin/products?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() });
+      if (!res.ok) return toast('Delete failed');
+      toast('Deleted'); loadProducts();
+    }
+    async function promptAddEdition(id) {
+      const p = adminProducts.find(x => x.id === id); if (!p) return;
+      const name = prompt('Edition name (e.g. Black — New Drop):'); if (!name) return;
+      const img = prompt('Image URL (https://... or assets/merch/...):'); if (!img) return;
+      const styles = [...(p.styles || []), { id: name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,30), name, theme: 'gsp', img }];
+      await patchProduct(id, { styles });
+    }
+    async function createProduct(e) {
+      e.preventDefault();
+      try {
+        let img = document.getElementById('npImgUrl').value.trim();
+        const file = document.getElementById('npFile').files[0];
+        if (file) { toast('Uploading photo...'); img = await uploadToStorage(file, 'products'); }
+        if (!img) return toast('Add a product photo or URL');
+        const name = document.getElementById('npName').value.trim();
+        const stName = document.getElementById('npStyleName').value.trim();
+        const res = await fetch('/api/admin/products', {
+          method: 'POST', headers: authHeaders(),
+          body: JSON.stringify({
+            name,
+            category: document.getElementById('npCat').value,
+            category_label: document.getElementById('npCatLbl').value.trim(),
+            price: Number(document.getElementById('npPrice').value),
+            mrp: Number(document.getElementById('npMrp').value || document.getElementById('npPrice').value),
+            sizes: document.getElementById('npSizes').value,
+            description: document.getElementById('npDesc').value.trim(),
+            styles: [{ id: stName.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,30), name: stName, theme: 'gsp', img }],
+          })
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(d.error || 'Could not add product');
+        e.target.reset(); toast('New product is LIVE!'); loadProducts();
+      } catch (err) { toast(err.message); }
+    }
+
+    // --- DISCOUNTS ---
+    async function loadCoupons() {
+      const res = await fetch('/api/admin/coupons', { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(data.error || 'Failed to load codes');
+      adminCoupons = data.coupons || [];
+      document.getElementById('couponsBody').innerHTML = adminCoupons.map(c => `
+        <tr>
+          <td><strong>${esc(c.code)}</strong></td>
+          <td>${c.discount_percent}%</td>
+          <td class="muted">${esc(c.notes || '')}</td>
+          <td><input type="checkbox" ${c.active ? 'checked' : ''} onchange="toggleCoupon('${esc(c.code)}', this.checked)" /></td>
+          <td><button class="btn btn-sm" style="color:#b91c1c;" onclick="deleteCoupon('${esc(c.code)}')">Delete</button></td>
+        </tr>`).join('');
+    }
+    async function createCoupon(e) {
+      e.preventDefault();
+      const res = await fetch('/api/admin/coupons', {
+        method: 'POST', headers: authHeaders(),
+        body: JSON.stringify({ code: document.getElementById('ncCode').value, discount_percent: Number(document.getElementById('ncPct').value), notes: document.getElementById('ncNote').value })
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(d.error || 'Failed');
+      e.target.reset(); toast('Promo code live!'); loadCoupons();
+    }
+    async function toggleCoupon(code, active) {
+      await fetch('/api/admin/coupons', { method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ code, active }) });
+      toast(active ? 'Code active' : 'Code paused');
+    }
+    async function deleteCoupon(code) {
+      if (!confirm(`Delete promo code ${code}?`)) return;
+      await fetch(`/api/admin/coupons?code=${encodeURIComponent(code)}`, { method: 'DELETE', headers: authHeaders() });
+      toast('Deleted'); loadCoupons();
+    }
+
+    // --- FEATURED MEDIA (INFLUENCERS & CUSTOMERS) ---
+    async function loadFeatured() {
+      const res = await fetch('/api/admin/featured', { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(data.error || 'Failed to load media');
+      adminFeatured = data.featured || [];
+      const wrap = document.getElementById('featuredList');
+      if (!adminFeatured.length) {
+        wrap.innerHTML = '<div class="muted" style="padding:20px;">No uploads yet. Upload your first creator reel or customer photo above!</div>';
+        return;
+      }
+      wrap.innerHTML = adminFeatured.map(m => `
+        <div class="media-card">
+          ${m.media_type === 'video' ? `<video src="${esc(m.media_url)}" controls muted playsinline></video>` : `<img src="${esc(m.media_url)}" alt="" />`}
+          <div class="media-card-body">
+            <div><strong>${m.section === 'influencer' ? 'Creator' : 'Customer'}</strong> · @${esc(m.creator_handle || 'gsp.eklavya')}</div>
+            <div class="muted">${esc(m.caption || '')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <label style="display:inline-flex;align-items:center;gap:4px;margin:0;text-transform:none;"><input type="checkbox" ${m.featured ? 'checked' : ''} onchange="toggleFeatured('${m.id}', this.checked)" /> Featured</label>
+              <button class="btn btn-sm" style="color:#b91c1c;" onclick="deleteFeatured('${m.id}')">Del</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    async function uploadFeaturedMedia(e) {
+      e.preventDefault();
+      const btn = document.getElementById('fmSubmitBtn');
+      const status = document.getElementById('fmUploadStatus');
+      btn.disabled = true; status.textContent = 'Uploading...';
+      try {
+        const file = document.getElementById('fmFile').files[0];
+        let media_url = document.getElementById('fmUrl').value.trim();
+        let media_type = document.getElementById('fmType').value;
+        if (file) {
+          media_type = file.type.startsWith('video/') ? 'video' : 'image';
+          media_url = await uploadToStorage(file, 'featured');
+        }
+        if (!media_url) throw new Error('Choose a photo/video file or paste a URL.');
+        const res = await fetch('/api/admin/featured', {
+          method: 'POST', headers: authHeaders(),
+          body: JSON.stringify({
+            section: document.getElementById('fmSection').value,
+            media_type, media_url,
+            creator_name: document.getElementById('fmName').value.trim(),
+            creator_handle: document.getElementById('fmHandle').value.trim(),
+            caption: document.getElementById('fmCaption').value.trim(),
+            product_id: document.getElementById('fmProduct').value,
+          })
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(d.error || 'Could not publish');
+        e.target.reset(); status.textContent = ''; toast('Featured live on storefront!'); loadFeatured();
+      } catch (err) {
+        status.textContent = ''; toast(err.message);
+      } finally { btn.disabled = false; }
+    }
+    async function toggleFeatured(id, featured) {
+      await fetch('/api/admin/featured', { method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ id, featured }) });
+      toast(featured ? 'Shown on storefront' : 'Hidden');
+    }
+    async function deleteFeatured(id) {
+      if (!confirm('Remove this featured media?')) return;
+      await fetch(`/api/admin/featured?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() });
+      toast('Removed'); loadFeatured();
+    }
+
+    // --- SITE SETTINGS ---
+    async function loadSettings() {
+      const res = await fetch('/api/admin/settings', { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.settings) return;
+      const s = data.settings;
+      document.getElementById('stBrand').value = s.brand_name || 'GSP ARCHIVE';
+      document.getElementById('stIg').value = s.instagram_handle || 'gsp.eklavya';
+      document.getElementById('stShipFree').value = s.free_shipping_threshold ?? 999;
+      document.getElementById('stShipFee').value = s.flat_shipping_fee ?? 79;
+      document.getElementById('stQuote').value = s.manifesto_quote || '';
+      document.getElementById('stHero').value = JSON.stringify(s.hero_slides || [], null, 2);
+    }
+    async function saveSiteSettings(e) {
+      e.preventDefault();
+      let hero_slides;
+      try { hero_slides = JSON.parse(document.getElementById('stHero').value || '[]'); }
+      catch { return toast('Invalid JSON in Hero Slides'); }
+      const res = await fetch('/api/admin/settings', {
+        method: 'PATCH', headers: authHeaders(),
+        body: JSON.stringify({
+          brand_name: document.getElementById('stBrand').value.trim(),
+          instagram_handle: document.getElementById('stIg').value.trim(),
+          free_shipping_threshold: Number(document.getElementById('stShipFree').value),
+          flat_shipping_fee: Number(document.getElementById('stShipFee').value),
+          manifesto_quote: document.getElementById('stQuote').value.trim(),
+          hero_slides,
+        })
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(d.error || 'Save failed');
+      toast('Site settings saved live!');
     }
 
     init();

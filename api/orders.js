@@ -97,10 +97,33 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Your order must include between 1 and 30 items.' });
   }
 
+  // Load live catalog + shipping settings from Supabase (fallback to built-in catalog)
+  let productMap = PRODUCT_MAP;
+  let freeShipThreshold = 999;
+  let flatShipFee = 79;
+  try {
+    const [liveProds, settingsRows] = await Promise.all([
+      supabaseRest('products?active=eq.true').catch(() => null),
+      supabaseRest('site_settings?id=eq.main&limit=1').catch(() => null),
+    ]);
+    if (Array.isArray(liveProds) && liveProds.length) {
+      productMap = new Map(liveProds.map((r) => [r.id, {
+        id: r.id, name: r.name, price: Number(r.price) || 0, mrp: Number(r.mrp) || 0,
+        sizes: Array.isArray(r.sizes) ? r.sizes : [], styles: Array.isArray(r.styles) ? r.styles : [],
+      }]));
+    }
+    if (Array.isArray(settingsRows) && settingsRows[0]) {
+      freeShipThreshold = Number(settingsRows[0].free_shipping_threshold ?? 999);
+      flatShipFee = Number(settingsRows[0].flat_shipping_fee ?? 79);
+    }
+  } catch (err) {
+    console.warn('live catalog fallback:', err.message);
+  }
+
   // Build authoritative line items from server catalog (never trust client price/name/img)
   const verifiedItems = [];
   for (const raw of rawItems) {
-    const product = PRODUCT_MAP.get(cleanStr(raw.prodId, 60));
+    const product = productMap.get(cleanStr(raw.prodId, 60));
     const style = findStyle(product, cleanStr(raw.styleId, 60));
     const qty = Number(raw.qty);
     if (!product || !style || !Number.isInteger(qty) || qty < 1 || qty > 50) {
@@ -123,7 +146,11 @@ module.exports = async function handler(req, res) {
   }
 
   const coupon = await lookupCouponPercent(body.promoCode);
-  const totals = computeTotals(verifiedItems, coupon.percent);
+  const subtotal = verifiedItems.reduce((s, i) => s + i.unit_price_inr * i.qty, 0);
+  const discount = Math.round(subtotal * (Math.max(0, Math.min(100, coupon.percent)) / 100));
+  const afterDiscount = Math.max(0, subtotal - discount);
+  const shipping = afterDiscount === 0 ? 0 : (afterDiscount >= freeShipThreshold ? 0 : flatShipFee);
+  const totals = { subtotal, discount, shipping, total: afterDiscount + shipping, discountPercent: coupon.percent };
   const isCOD = /cod|cash on delivery/i.test(paymentMethod);
   const paymentStatus = isCOD ? 'cod' : 'pending';
 
