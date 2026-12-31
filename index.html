@@ -376,10 +376,9 @@
       transition: transform 0.18s, background 0.18s;
     }
     .g-circle:hover { background: var(--accent); transform: scale(1.08); }
-    .g-meta { padding: 12px 4px 0; text-align: center; display: flex; flex-direction: column; gap: 3px; }
-    .g-cat { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-    .g-title { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); line-height: 1.3; }
-    .g-price { font-size: 0.74rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .g-meta { padding: 10px 4px 0; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+    .g-title { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0c0e11; line-height: 1.25; }
+    .g-price { font-size: 0.66rem; font-weight: 500; color: #1a1e24; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 
     /* ---------- 4. Editorial Duo Showcase ---------- */
     .duo {
@@ -1236,9 +1235,8 @@
                 </div>
               </div>
               <div class="g-meta">
-                <span class="g-cat">${p.name}</span>
-                <span class="g-title">${title}</span>
-                <span class="g-price">Rs. ${Number(p.price).toLocaleString('en-IN')}.00</span>
+                <span class="g-title">${esc(title)}</span>
+                <span class="g-price">₹${Number(p.price).toLocaleString('en-IN')}</span>
               </div>
             </div>
           </article>`;
