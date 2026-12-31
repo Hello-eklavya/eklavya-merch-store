@@ -227,6 +227,9 @@
       position: relative; width: 100%; height: 100svh; min-height: 580px;
       overflow: hidden; background: #141210;
     }
+    #heroSlides {
+      position: absolute; inset: 0; will-change: transform;
+    }
     .hero-slide {
       position: absolute; inset: 0; opacity: 0; pointer-events: none;
       transition: opacity 0.9s var(--ease), transform 6s ease-out;
@@ -1092,11 +1095,11 @@
       const slides = Array.isArray(SETTINGS.hero_slides) && SETTINGS.hero_slides.length ? SETTINGS.hero_slides : FALLBACK_HERO;
       document.getElementById('heroSlides').innerHTML = slides.map((s, i) => `
         <div class="hero-slide ${i === heroIdx ? 'active' : ''}">
-          <img src="${s.image}" alt="" />
+          <img src="${esc(safeUrl(s.image))}" alt="" />
           <div class="hero-shade"></div>
           <div class="hero-copy">
-            <h1 class="hero-title">${String(s.title || '').replace(/</g,'&lt;')}</h1>
-            <button class="hero-pill" onclick="jumpFilter('${s.filter || 'all'}')">${String(s.cta || 'Shop now').replace(/</g,'&lt;')}</button>
+            <h1 class="hero-title">${esc(s.title || '')}</h1>
+            <button class="hero-pill" onclick="jumpFilter('${esc(s.filter || 'all')}')">${esc(s.cta || 'Shop now')}</button>
           </div>
         </div>`).join('');
       document.getElementById('heroDots').innerHTML = slides.map((_, i) => `<button class="hero-dot ${i === heroIdx ? 'active' : ''}" onclick="goHero(${i})" aria-label="Slide ${i+1}"></button>`).join('');
@@ -1192,24 +1195,24 @@
 
       document.getElementById('influencerGrid').innerHTML = iList.map((m) => {
         const media = m.media_type === 'video'
-          ? `<video src="${m.media_url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
-          : `<img src="${m.media_url}" alt="${m.caption || ''}" loading="lazy" />`;
+          ? `<video src="${esc(safeUrl(m.media_url))}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+          : `<img src="${esc(safeUrl(m.media_url))}" alt="${esc(m.caption || '')}" loading="lazy" />`;
         return `
           <div class="reel-card" onclick='openLB(${JSON.stringify(m).replace(/'/g,"&#39;")})'>
             ${media}
             <div class="reel-shade"></div>
             ${m.media_type === 'video' ? `<div class="reel-play">&#9654;</div>` : ''}
             <div class="reel-info">
-              <div class="reel-handle">@${(m.creator_handle || 'gsp.eklavya').replace(/^@/,'')}</div>
-              ${m.caption ? `<div class="reel-cap">${m.caption}</div>` : ''}
+              <div class="reel-handle">@${esc((m.creator_handle || 'gsp.eklavya').replace(/^@/,''))}</div>
+              ${m.caption ? `<div class="reel-cap">${esc(m.caption)}</div>` : ''}
             </div>
           </div>`;
       }).join('');
 
       document.getElementById('customerGrid').innerHTML = cList.map(m => {
         const media = m.media_type === 'video'
-          ? `<video src="${m.media_url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
-          : `<img src="${m.media_url}" alt="${m.caption || ''}" loading="lazy" />`;
+          ? `<video src="${esc(safeUrl(m.media_url))}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+          : `<img src="${esc(safeUrl(m.media_url))}" alt="${esc(m.caption || '')}" loading="lazy" />`;
         return `<div class="cust-tile" onclick='openLB(${JSON.stringify(m).replace(/'/g,"&#39;")})'>${media}</div>`;
       }).join('');
 
@@ -1217,17 +1220,17 @@
       if (ag) {
         ag.innerHTML = aList.map(m => {
           const media = m.media_type === 'video'
-            ? `<video src="${m.media_url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
-            : `<img src="${m.media_url}" alt="${m.creator_name || ''}" loading="lazy" />`;
+            ? `<video src="${esc(safeUrl(m.media_url))}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+            : `<img src="${esc(safeUrl(m.media_url))}" alt="${esc(m.creator_name || '')}" loading="lazy" />`;
           return `
             <div class="artist-card" onclick='openLB(${JSON.stringify(m).replace(/'/g,"&#39;")})'>
               ${media}
               <div class="artist-shade"></div>
               <span class="artist-pill">${m.media_type === 'video' ? '▶ Studio Reel' : 'Artist Feature'}</span>
               <div class="artist-info">
-                <div class="artist-name">${(m.creator_name || 'Featured Artist').replace(/</g,'&lt;')}</div>
-                <div class="artist-handle">@${(m.creator_handle || 'gsp.eklavya').replace(/^@/,'')}</div>
-                ${m.caption ? `<div class="artist-bio">${String(m.caption).replace(/</g,'&lt;')}</div>` : ''}
+                <div class="artist-name">${esc(m.creator_name || 'Featured Artist')}</div>
+                <div class="artist-handle">@${esc((m.creator_handle || 'gsp.eklavya').replace(/^@/,''))}</div>
+                ${m.caption ? `<div class="artist-bio">${esc(m.caption)}</div>` : ''}
               </div>
             </div>`;
         }).join('');
@@ -1313,8 +1316,8 @@
 
     function openLB(m) {
       document.getElementById('lbMediaWrap').innerHTML = m.media_type === 'video'
-        ? `<video class="lightbox-media" src="${m.media_url}" controls autoplay playsinline></video>`
-        : `<img class="lightbox-media" src="${m.media_url}" alt="" />`;
+        ? `<video class="lightbox-media" src="${esc(safeUrl(m.media_url))}" controls autoplay playsinline></video>`
+        : `<img class="lightbox-media" src="${esc(safeUrl(m.media_url))}" alt="" />`;
       document.getElementById('lbHandle').textContent = `@${(m.creator_handle || 'gsp.eklavya').replace(/^@/,'')}`;
       document.getElementById('lbCap').textContent = m.caption || '';
       const shopBtn = document.getElementById('lbShopBtn');
@@ -1543,6 +1546,8 @@
     }
 
     let tt; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function safeUrl(u) { const s = String(u || '').trim(); return /^(https?:\/\/|assets\/|\/)/i.test(s) ? s : ''; }
 
     // Initial render + live Supabase hydration
     renderHero(); applySettingsUI(); renderGrid(); renderSocial(); updateCart();
