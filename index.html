@@ -461,6 +461,35 @@
     }
     .manifesto-links button:hover, .manifesto-links a:hover { color: var(--ink); }
 
+    /* Founder's Note (subtle closing trust statement) */
+    .founder-note {
+      max-width: 920px; margin: 56px auto 20px; padding: 0 28px;
+    }
+    .founder-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 40px 44px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .founder-eye {
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    .founder-body {
+      font-family: var(--serif); font-size: clamp(1.2rem, 2.1vw, 1.52rem);
+      line-height: 1.52; color: var(--ink); max-width: 54ch; margin: 0 auto;
+    }
+    .founder-sign {
+      margin-top: 18px; font-family: var(--mono); font-size: 0.66rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3);
+    }
+    @media (max-width: 640px) {
+      .founder-note { padding: 0 16px; margin-top: 36px; }
+      .founder-card { padding: 28px 22px; }
+    }
+
     .footer {
       max-width: 1520px; margin: 0 auto; padding: 34px 28px 40px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
@@ -853,6 +882,17 @@
       <button onclick="applyPromo('FIRSTGEN10')">FIRSTGEN10</button>
       <button onclick="applyPromo('EKLAVYA20')">EKLAVYA20</button>
       <a id="manifestoIg" href="https://www.instagram.com/gsp.eklavya/" target="_blank" rel="noopener">@gsp.eklavya</a>
+    </div>
+  </section>
+
+  <!-- 8. A Note From The Founder -->
+  <section class="founder-note reveal" aria-label="Note from the Founder">
+    <div class="founder-card">
+      <div class="founder-eye">A Note From The Founder</div>
+      <p class="founder-body">
+        “This store was never built to chase profit. Every single rupee generated here goes directly to Eklavya India Foundation — helping first-generation learners from rural and marginalised communities step into world-class universities, fellowships, and rooms that were never meant to be easy to enter. When you wear or carry a piece from this archive, you are not just buying merch; you are backing a scholar’s journey.”
+      </p>
+      <div class="founder-sign">— Founder, Eklavya India Foundation &nbsp;&middot;&nbsp; 100% Proceeds to the Mission</div>
     </div>
   </section>
 
