@@ -28,18 +28,19 @@ const CATALOG = [
       },
       {
         id: 'tote-bags',
-        name: 'Heavy Canvas Scholar Tote Bag',
+        name: 'Bakery Prasad × GSP Canvas Tote Bag',
         category: 'accessories',
         categoryLabel: 'Accessories · 12 oz Organic Canvas',
         price: 399,
         mrp: 549,
         sizes: ['Standard (15" x 16")'],
-        desc: 'Reinforced 12 oz unbleached cotton canvas tote built for laptops, hardcovers, and field notes.',
+        desc: 'Reinforced 12 oz unbleached cotton canvas tote featuring official Bakery Prasad (Siddhesh Gautam) archival artworks in collaboration with GSP.',
         styles: [
-          { id: 'tote-gsp', name: 'Natural — Global Scholars Program', theme: 'gsp', color: '#e8dec9', img: 'assets/merch/tote_s1_gsp.jpg' },
-          { id: 'tote-reformers', name: 'Natural — Radical Reformers', theme: 'reformers', color: '#b9482e', img: 'assets/merch/tote_s2_reformers.jpg' },
-          { id: 'tote-thought', name: 'Natural — Eklavya Icon & Thought', theme: 'thought', color: '#5b3416', img: 'assets/merch/tote_s3_thought.jpg' },
-          { id: 'tote-grassroots', name: 'Natural — From Grassroots to Global', theme: 'gsp', color: '#422006', img: 'assets/merch/tote_s4_grassroots.jpg' }
+          { id: 'tote-bp-jaatimukt', name: 'Jaati-Mukt Bharat — Casteless India', theme: 'reformers', color: '#e6b818', img: 'assets/merch/tote_bp_1_jaatimukt.jpg' },
+          { id: 'tote-bp-ambedkar', name: 'Dr. B.R. Ambedkar — Mooknayak Archive', theme: 'reformers', color: '#1f508c', img: 'assets/merch/tote_bp_2_ambedkar.jpg' },
+          { id: 'tote-bp-phule', name: 'Phule — Knowledge & Liberation', theme: 'reformers', color: '#a82b24', img: 'assets/merch/tote_bp_3_phule.jpg' },
+          { id: 'tote-bp-roti', name: 'Shared Roti — Questions & Equality', theme: 'thought', color: '#7a5c44', img: 'assets/merch/tote_bp_4_roti.jpg' },
+          { id: 'tote-bp-artists', name: 'Artists Disturb The Peace — Baldwin', theme: 'thought', color: '#1f8a96', img: 'assets/merch/tote_bp_5_artists.jpg' }
         ]
       },
       {
@@ -57,19 +58,18 @@ const CATALOG = [
       },
       {
         id: 'keychains',
-        name: 'Enamel & Leather Collector Keychain',
+        name: 'GSP Archival Acrylic Keychain',
         category: 'accessories',
-        categoryLabel: 'Accessories · Die-Cast Brass & Leather',
+        categoryLabel: 'Accessories · Polished Acrylic & Steel Ring',
         price: 249,
         mrp: 349,
         sizes: ['Collector Edition'],
-        desc: 'Cloisonné enamel medallions, antique brass hex fobs, and embossed full-grain leather keychains.',
+        desc: 'Glossy printed rounded-edge acrylic tag with polished silver eyelet, curb chain, and split ring. Artwork designed by Ajay Gaikwad.',
         styles: [
-          { id: 'kc-gsp', name: 'Gold & Navy — Global Scholars Coin', theme: 'gsp', color: '#1f3359', img: 'assets/merch/keychain_s1_gsp.jpg' },
-          { id: 'kc-reformers', name: 'Antique Brass — Radical Reformers Hex', theme: 'reformers', color: '#8f6b32', img: 'assets/merch/keychain_s2_reformers.jpg' },
-          { id: 'kc-thought', name: 'Gold Die-Cut — Eklavya Crest + Quote Tag', theme: 'thought', color: '#c48f29', img: 'assets/merch/keychain_s3_thought.jpg' },
-          { id: 'kc-crest', name: 'Brass Chain — Classic Eklavya Emblem', theme: 'thought', color: '#a57227', img: 'assets/merch/keychain_s4_crest.jpg' },
-          { id: 'kc-leather', name: 'Saddle Leather — Eklavya India Strap', theme: 'gsp', color: '#5c3317', img: 'assets/merch/keychain_s5_leather.jpg' }
+          { id: 'kc-emancipator', name: 'Emancipator — Educate, Agitate, Organise', theme: 'reformers', color: '#dc2626', img: 'assets/merch/keychain_gsp_1_emancipator.jpg' },
+          { id: 'kc-ambedkar', name: 'Ambedkar — Stacked Red Edition', theme: 'reformers', color: '#e11d48', img: 'assets/merch/keychain_gsp_2_ambedkar.jpg' },
+          { id: 'kc-rebels', name: 'The World Owes Much to Rebels', theme: 'thought', color: '#1e3a8a', img: 'assets/merch/keychain_gsp_3_rebels.jpg' },
+          { id: 'kc-life', name: 'Life Should Be Great Rather Than Long', theme: 'gsp', color: '#1d4ed8', img: 'assets/merch/keychain_gsp_4_life.jpg' }
         ]
       },
       {
@@ -90,19 +90,21 @@ const CATALOG = [
       },
       {
         id: 'tasseled-bookmarks',
-        name: 'Tasseled Scholar Bookmark',
+        name: 'GSP Archival Die-Cut Bookmark',
         category: 'stationery',
-        categoryLabel: 'Stationery · 400 GSM Textured Card',
+        categoryLabel: 'Stationery · 400 GSM Matte Card + Brass Eyelet',
         price: 149,
         mrp: 199,
-        sizes: ['Single Bookmark + Silk Tassel'],
-        desc: '400 GSM cotton-textured bookmark topped with a woven silk tassel and gold-foil artwork.',
+        sizes: ['2" × 6" Die-Cut + Sleeve'],
+        desc: '400 GSM textured matte archival bookmark with dedicated brass-eyelet punch tab and companion dark-espresso collector sleeve card.',
         styles: [
-          { id: 'bm-gsp', name: 'Ivory & Navy — Global Scholars Program', theme: 'gsp', color: '#f2ece0', img: 'assets/merch/bookmark_s1_gsp.jpg' },
-          { id: 'bm-reformers', name: 'Terracotta — Radical Reformers', theme: 'reformers', color: '#9c3e26', img: 'assets/merch/bookmark_s2_reformers.jpg' },
-          { id: 'bm-thought', name: 'Forest Green — Ultimate Aim Quote', theme: 'thought', color: '#244535', img: 'assets/merch/bookmark_s3_thought.jpg' },
-          { id: 'bm-educate', name: 'Cream & Gold — Educate. Agitate. Organize.', theme: 'reformers', color: '#ede7db', img: 'assets/merch/bookmark_s4_educate.jpg' },
-          { id: 'bm-rewrite', name: 'Forest Green — Rewrite The Future', theme: 'gsp', color: '#1e4231', img: 'assets/merch/bookmark_s5_rewrite.jpg' }
+          { id: 'bm-freedom', name: 'Freedom of Mind — Ambedkar', theme: 'gsp', color: '#1550b8', img: 'assets/merch/bookmark_gsp_1_freedom.jpg' },
+          { id: 'bm-marathi', name: 'Shika, Sanghatit Vha, Sangharsh Kara', theme: 'reformers', color: '#1d3257', img: 'assets/merch/bookmark_gsp_2_marathi.jpg' },
+          { id: 'bm-educate', name: 'Educate, Agitate, Organise', theme: 'reformers', color: '#facc15', img: 'assets/merch/bookmark_gsp_3_educate.jpg' },
+          { id: 'bm-mission', name: 'Grassroots Leadership Edition', theme: 'gsp', color: '#9c5221', img: 'assets/merch/bookmark_gsp_4_mission.jpg' },
+          { id: 'bm-phule', name: 'Vidye Vina Mati Geli — Phule', theme: 'reformers', color: '#b91c1c', img: 'assets/merch/bookmark_gsp_5_phule.jpg' },
+          { id: 'bm-muktidata', name: 'Muktidata — Ambedkar', theme: 'thought', color: '#1e40af', img: 'assets/merch/bookmark_gsp_6_muktidata.jpg' },
+          { id: 'bm-bodhisattva', name: 'Bodhisattva — Ambedkar', theme: 'thought', color: '#1e3a8a', img: 'assets/merch/bookmark_gsp_7_bodhisattva.jpg' }
         ]
       },
       {
