@@ -27,6 +27,16 @@ module.exports = async function handler(req, res) {
       if (b.manifesto_quote !== undefined) patch.manifesto_quote = cleanStr(b.manifesto_quote, 400);
       if (b.free_shipping_threshold !== undefined) patch.free_shipping_threshold = Math.max(0, Math.round(Number(b.free_shipping_threshold) || 0));
       if (b.flat_shipping_fee !== undefined) patch.flat_shipping_fee = Math.max(0, Math.round(Number(b.flat_shipping_fee) || 0));
+      if (b.razorpay_link !== undefined) {
+        const rzp = cleanStr(b.razorpay_link, 500);
+        if (rzp && !/^https:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.me|pay\.razorpay\.com|[a-z0-9.-]+\.[a-z]{2,})/i.test(rzp)) {
+          return res.status(400).json({ error: 'Razorpay payment link must start with https://' });
+        }
+        patch.razorpay_link = rzp;
+      }
+      if (b.upi_id !== undefined) patch.upi_id = cleanStr(b.upi_id, 120);
+      if (b.cod_enabled !== undefined) patch.cod_enabled = Boolean(b.cod_enabled);
+      if (b.payment_note !== undefined) patch.payment_note = cleanStr(b.payment_note, 300);
       if (Array.isArray(b.hero_slides)) patch.hero_slides = b.hero_slides;
       const updated = await supabaseRest('site_settings?id=eq.main', {
         method: 'PATCH',

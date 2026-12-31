@@ -955,9 +955,20 @@
             <select id="coCohort"><option>General Supporter</option><option>Global Scholars Program (GSP)</option><option>Alumni / Fellow</option></select>
           </div>
           <div class="co-field"><label>Payment</label>
-            <select id="coPay" onchange="toggleUpi()"><option value="UPI">UPI (Manual Verification)</option><option value="COD">Cash on Delivery</option></select>
+            <select id="coPay" onchange="toggleUpi()">
+              <option value="Razorpay / UPI">Razorpay / UPI</option>
+              <option value="COD">Cash on Delivery</option>
+            </select>
           </div>
-          <div class="co-field co-full" id="upiWrap"><label>UPI Ref / UTR (Optional)</label><input id="coUpi" /></div>
+          <div class="co-field co-full" id="payBox" style="background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <a id="rzpPayBtn" href="#" target="_blank" rel="noopener" style="display:none;height:42px;border-radius:999px;background:#072654;color:#fff;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;align-items:center;justify-content:center;gap:8px;">Pay via Razorpay &rarr;</a>
+            <div id="upiRow" style="display:none;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;font-size:0.78rem;">
+              <span>UPI: <strong id="upiIdTxt" style="font-family:var(--mono);"></strong></span>
+              <button type="button" onclick="copyUpi()" style="padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;">Copy</button>
+            </div>
+            <div id="payNoteTxt" style="font-size:0.72rem;color:var(--ink-2);line-height:1.4;"></div>
+          </div>
+          <div class="co-field co-full" id="upiWrap"><label>Razorpay Payment ID / UPI UTR (Optional)</label><input id="coUpi" placeholder="e.g. pay_xxx or 12-digit UTR" /></div>
           <div class="co-field co-full"><label>Address *</label><input id="coAddr" required /></div>
           <div class="co-field"><label>Landmark</label><input id="coLand" /></div>
           <div class="co-field"><label>City *</label><input id="coCity" required /></div>
@@ -971,7 +982,8 @@
       <div id="coDone" style="display:none;text-align:center;padding:30px 10px;">
         <div class="qv-cat">Confirmed</div>
         <h2 class="qv-name" style="margin:6px 0 10px;color:var(--success);">Order Saved</h2>
-        <p id="coDoneMsg" style="font-size:0.84rem;color:var(--ink-2);margin-bottom:20px;"></p>
+        <p id="coDoneMsg" style="font-size:0.84rem;color:var(--ink-2);margin-bottom:16px;"></p>
+        <a id="coDoneRzp" href="#" target="_blank" rel="noopener" style="display:none;max-width:260px;margin:0 auto 12px;height:42px;border-radius:999px;background:#072654;color:#fff;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;align-items:center;justify-content:center;">Complete Payment on Razorpay &rarr;</a>
         <button class="qv-cta-primary" style="max-width:220px;" onclick="closeCO()">Continue</button>
       </div>
     </div>
@@ -1481,7 +1493,34 @@
 
     // Checkout
     let coCartMode = false, coItems = [], coTot = 0;
-    function toggleUpi() { document.getElementById('upiWrap').style.display = /cod/i.test(document.getElementById('coPay').value) ? 'none' : 'block'; }
+    function copyUpi() {
+      const id = String(SETTINGS.upi_id || '').trim();
+      if (!id) return;
+      navigator.clipboard.writeText(id).then(() => toast('UPI ID copied')).catch(() => toast(id));
+    }
+    function toggleUpi() {
+      const isCod = /cod/i.test(document.getElementById('coPay').value);
+      const rzpUrl = safeUrl(SETTINGS.razorpay_link || '');
+      const upiId = String(SETTINGS.upi_id || '').trim();
+      const note = String(SETTINGS.payment_note || '').trim();
+      const rzpBtn = document.getElementById('rzpPayBtn');
+      const upiRow = document.getElementById('upiRow');
+      const payBox = document.getElementById('payBox');
+      document.getElementById('upiWrap').style.display = isCod ? 'none' : 'block';
+      if (isCod) { payBox.style.display = 'none'; return; }
+      rzpBtn.style.display = /^https:\/\//i.test(rzpUrl) ? 'inline-flex' : 'none';
+      if (/^https:\/\//i.test(rzpUrl)) { rzpBtn.href = rzpUrl; rzpBtn.textContent = `Pay Rs. ${coTot.toLocaleString('en-IN')} via Razorpay →`; }
+      upiRow.style.display = upiId ? 'flex' : 'none';
+      document.getElementById('upiIdTxt').textContent = upiId;
+      document.getElementById('payNoteTxt').textContent = note;
+      payBox.style.display = (rzpUrl || upiId || note) ? 'flex' : 'none';
+    }
+    function syncPayOptions() {
+      const sel = document.getElementById('coPay');
+      const codOn = SETTINGS.cod_enabled !== false;
+      sel.innerHTML = `<option value="Razorpay / UPI">${SETTINGS.razorpay_link ? 'Razorpay / UPI' : 'UPI (Manual Verification)'}</option>` +
+        (codOn ? `<option value="COD">Cash on Delivery</option>` : '');
+    }
     function openCheckoutFromCart() { if (!cart.length) return toast('Bag is empty'); coCartMode = true; closeCart(); openCO(cart); }
     function openCO(items) {
       coItems = items;
@@ -1499,6 +1538,7 @@
         (disc ? `<div style="display:flex;justify-content:space-between;color:var(--success);"><span>${promo}</span><span>-Rs. ${disc.toLocaleString('en-IN')}</span></div>` : '') +
         `<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:600;"><span>Total</span><span>Rs. ${coTot.toLocaleString('en-IN')}</span></div>`;
       document.getElementById('coTotalBtn').textContent = `Rs. ${coTot.toLocaleString('en-IN')}`;
+      syncPayOptions();
       toggleUpi();
       document.getElementById('overlay').classList.add('open');
       document.getElementById('coModal').classList.add('open');
@@ -1531,6 +1571,11 @@
         document.getElementById('coFormWrap').style.display = 'none';
         document.getElementById('coDone').style.display = 'block';
         document.getElementById('coDoneMsg').textContent = `Order ${data.orderNumber} received (Rs. ${Number(data.total).toLocaleString('en-IN')}).`;
+        const doneRzp = document.getElementById('coDoneRzp');
+        const rzpUrl = safeUrl(SETTINGS.razorpay_link || '');
+        const paidCod = /cod/i.test(document.getElementById('coPay').value);
+        if (!paidCod && /^https:\/\//i.test(rzpUrl)) { doneRzp.href = rzpUrl; doneRzp.style.display = 'inline-flex'; }
+        else { doneRzp.style.display = 'none'; }
         if (coCartMode) { cart = []; saveCart(); }
       } catch (ex) {
         err.textContent = ex.message; err.style.display = 'block';

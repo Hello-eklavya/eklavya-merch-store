@@ -663,6 +663,17 @@
             <div><label>Instagram Handle</label><input id="stIg" /></div>
             <div><label>Free Shipping Above (₹)</label><input id="stShipFree" type="number" min="0" /></div>
             <div><label>Flat Shipping Fee (₹)</label><input id="stShipFee" type="number" min="0" /></div>
+            <div class="full" style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px;">
+              <strong style="font-size:0.86rem;color:var(--brand-espresso);">Payments — Razorpay Link, UPI &amp; COD</strong>
+            </div>
+            <div class="full"><label>Razorpay Payment Link URL (e.g. https://rzp.io/l/... or https://pages.razorpay.com/...)</label><input id="stRzp" type="url" placeholder="https://rzp.io/l/..." /></div>
+            <div><label>UPI ID (optional, shows Copy button)</label><input id="stUpi" placeholder="e.g. eklavya@okaxis" /></div>
+            <div style="display:flex;align-items:center;gap:8px;padding-top:18px;">
+              <input id="stCod" type="checkbox" style="width:auto;" checked />
+              <label for="stCod" style="margin:0;text-transform:none;font-size:0.82rem;color:var(--text-main);">Allow Cash on Delivery (COD)</label>
+            </div>
+            <div class="full"><label>Payment Note shown in Checkout</label><input id="stPayNote" placeholder="Pay via Razorpay or UPI, then paste your Payment ID / UTR below." /></div>
+            <div class="full" style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px;"></div>
             <div class="full"><label>Closing Statement Quote</label><textarea id="stQuote" rows="2"></textarea></div>
             <div class="full"><label>Hero Slides JSON (image, title, cta, filter)</label><textarea id="stHero" rows="7" style="font-family:monospace;font-size:0.76rem;"></textarea></div>
             <div class="full" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary btn-sm" type="submit">Save Site Changes Live</button></div>
@@ -1623,6 +1634,10 @@
       document.getElementById('stIg').value = s.instagram_handle || 'gsp.eklavya';
       document.getElementById('stShipFree').value = s.free_shipping_threshold ?? 999;
       document.getElementById('stShipFee').value = s.flat_shipping_fee ?? 79;
+      document.getElementById('stRzp').value = s.razorpay_link || '';
+      document.getElementById('stUpi').value = s.upi_id || '';
+      document.getElementById('stCod').checked = s.cod_enabled !== false;
+      document.getElementById('stPayNote').value = s.payment_note || '';
       document.getElementById('stQuote').value = s.manifesto_quote || '';
       document.getElementById('stHero').value = JSON.stringify(s.hero_slides || [], null, 2);
     }
@@ -1638,6 +1653,10 @@
           instagram_handle: document.getElementById('stIg').value.trim(),
           free_shipping_threshold: Number(document.getElementById('stShipFree').value),
           flat_shipping_fee: Number(document.getElementById('stShipFee').value),
+          razorpay_link: document.getElementById('stRzp').value.trim(),
+          upi_id: document.getElementById('stUpi').value.trim(),
+          cod_enabled: document.getElementById('stCod').checked,
+          payment_note: document.getElementById('stPayNote').value.trim(),
           manifesto_quote: document.getElementById('stQuote').value.trim(),
           hero_slides,
         })
