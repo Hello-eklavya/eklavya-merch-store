@@ -38,8 +38,129 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     img, video { display: block; max-width: 100%; }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    /* Scroll progress hairline */
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: linear-gradient(90deg, #111110, #6e1c22, #111110);
+      z-index: 100; pointer-events: none; transition: width 0.08s linear;
+    }
+
+    /* Kinetic reveal */
+    .reveal {
+      opacity: 0; transform: translateY(28px) scale(0.985); filter: blur(4px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease), filter 0.75s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    /* Infinite luxury marquee ribbon */
+    .marquee-strip {
+      width: 100%; overflow: hidden; border-bottom: 1px solid var(--line);
+      background: #111110; color: #f6f5f2; padding: 13px 0;
+    }
+    .marquee-track {
+      display: flex; width: max-content; gap: 38px; align-items: center;
+      animation: mqScroll 28s linear infinite;
+      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: #e6b818; display: inline-block; }
+    @keyframes mqScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Product card silent ambient float + scroll velocity physics */
+    @keyframes gFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .g-card {
+      will-change: transform;
+      transform: translate3d(0, var(--sv-y, 0px), 0) rotate(var(--sv-r, 0deg));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s var(--ease);
+    }
+    .g-card.in-view .g-float-wrap {
+      animation: gFloat var(--float-dur, 6.2s) ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+    .g-card:hover .g-float-wrap { animation-play-state: paused; }
+    .g-card:hover { transform: translate3d(0, -6px, 0) rotate(0deg); z-index: 3; }
+
+    /* Featured Artists Showcase */
+    .artist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .artist-card {
+      position: relative; aspect-ratio: 4 / 5; overflow: hidden; cursor: pointer;
+      border-radius: 24px; background: #141210;
+      transition: transform 0.45s cubic-bezier(0.34, 1.35, 0.64, 1), box-shadow 0.45s var(--ease);
+    }
+    .artist-card:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(0,0,0,0.14); }
+    .artist-card img, .artist-card video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+    .artist-card:hover img, .artist-card:hover video { transform: scale(1.05); }
+    .artist-shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06) 35%, rgba(0,0,0,0.82) 100%);
+      pointer-events: none;
+    }
+    .artist-pill {
+      position: absolute; top: 16px; left: 16px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); color: var(--ink);
+      font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .artist-info { position: absolute; left: 22px; right: 22px; bottom: 20px; color: #fff; }
+    .artist-name { font-family: var(--display); font-size: 2rem; font-weight: 900; line-height: 0.92; text-transform: uppercase; }
+    .artist-handle { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; opacity: 0.85; margin-top: 4px; }
+    .artist-bio { font-size: 0.8rem; line-height: 1.4; opacity: 0.88; margin-top: 6px; }
+
+    /* Open Call / Artist Submission Section */
+    .opencall-sec {
+      max-width: 1520px; margin: 0 auto; padding: 36px 28px 80px;
+    }
+    .oc-shell {
+      background: #111110; color: #f6f5f2; border-radius: 30px;
+      padding: 56px 52px;
+      display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 48px; align-items: start;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.14);
+    }
+    .oc-eyebrow { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #e6b818; margin-bottom: 12px; }
+    .oc-title { font-family: var(--display); font-size: clamp(2.6rem, 4.6vw, 4.1rem); font-weight: 900; line-height: 0.88; text-transform: uppercase; }
+    .oc-desc { font-size: 0.92rem; line-height: 1.6; color: rgba(246,245,242,0.78); margin-top: 16px; max-width: 40ch; }
+    .oc-email-link {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .oc-email-link:hover { background: #fff; color: #111110; }
+    .oc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .oc-full { grid-column: 1 / -1; }
+    .oc-form label { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(246,245,242,0.62); margin-bottom: 5px; }
+    .oc-form input, .oc-form select, .oc-form textarea {
+      width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff;
+      padding: 12px 14px; font-family: var(--font); font-size: 0.86rem; outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .oc-form select option { background: #1a1918; color: #fff; }
+    .oc-form input:focus, .oc-form select:focus, .oc-form textarea:focus { border-color: #e6b818; background: rgba(255,255,255,0.1); }
+    .oc-form textarea { min-height: 92px; resize: vertical; }
+    .oc-submit {
+      height: 46px; padding: 0 28px; border-radius: 999px;
+      background: #fff; color: #111110;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.22s; justify-self: start;
+    }
+    .oc-submit:hover { background: #e6b818; transform: translateY(-2px); }
+    .oc-done {
+      display: none; padding: 28px; border-radius: 20px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(230,184,24,0.4);
+      grid-column: 1 / -1;
+    }
+    .oc-done h4 { font-family: var(--display); font-size: 1.8rem; text-transform: uppercase; color: #e6b818; }
+    .oc-done p { font-size: 0.86rem; color: rgba(246,245,242,0.84); margin-top: 6px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .g-card.in-view .g-float-wrap { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+    }
 
     /* ---------- Transparent Floating Header -> Crisp White on Scroll ---------- */
     .header {
@@ -490,6 +611,9 @@
       .qv-x { top: 22px; right: 22px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); }
       .qv-body { padding: 18px 16px 22px; gap: 14px; }
       .duo { grid-template-columns: 1fr; }
+      .artist-grid { grid-template-columns: 1fr; }
+      .oc-shell { grid-template-columns: 1fr; padding: 36px 24px; gap: 28px; }
+      .oc-form { grid-template-columns: 1fr; }
       .influencer-grid, .customer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
@@ -505,6 +629,7 @@
   </style>
 </head>
 <body>
+  <div id="scrollProgress"></div>
 
   <header class="header" id="siteHeader">
     <div class="h-left">
@@ -513,11 +638,10 @@
       </button>
       <a href="#top" class="brand" id="brandWordmark">GSP ARCHIVE</a>
       <nav class="nav" aria-label="Navigation">
-        <button class="active" onclick="jumpFilter('all')">New Drop</button>
-        <button onclick="jumpFilter('apparel')">Apparel</button>
-        <button onclick="jumpFilter('accessories')">Carry</button>
-        <button onclick="jumpFilter('stationery')">Print</button>
         <a href="#seenOn">Seen On</a>
+        <button class="active" onclick="jumpFilter('all')">Shop</button>
+        <a href="#artists">Artists</a>
+        <a href="#openCall">Open Call</a>
       </nav>
     </div>
     <div class="h-right">
@@ -541,12 +665,11 @@
   </div>
 
   <div class="mobile-menu" id="mobileMenu">
-    <button onclick="jumpFilter('all'); toggleMobile()">New Drop</button>
-    <button onclick="jumpFilter('apparel'); toggleMobile()">Apparel</button>
-    <button onclick="jumpFilter('accessories'); toggleMobile()">Carry</button>
-    <button onclick="jumpFilter('stationery'); toggleMobile()">Print</button>
-    <a href="#seenOn" onclick="toggleMobile()">Seen On</a>
-    <a href="#community" onclick="toggleMobile()">Community</a>
+    <a href="#seenOn" onclick="toggleMobile()">Seen On Creators</a>
+    <a href="#community" onclick="toggleMobile()">Worn By Scholars</a>
+    <button onclick="jumpFilter('all'); toggleMobile()">Shop All</button>
+    <a href="#artists" onclick="toggleMobile()">Featured Artists</a>
+    <a href="#openCall" onclick="toggleMobile()">Open Call · Submit Art</a>
   </div>
 
   <!-- 1. Full-Bleed 100svh Hero -->
@@ -557,7 +680,43 @@
     <div class="hero-dots" id="heroDots"></div>
   </section>
 
-  <!-- 2. Quiet Filter Tabs -->
+  <!-- Kinetic Infinite Marquee -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Archive 01 · First-Gen Drop</span><span class="marquee-dot"></span>
+      <span>Bakery Prasad &times; GSP</span><span class="marquee-dot"></span>
+      <span>Seen On Creators</span><span class="marquee-dot"></span>
+      <span>Open Call For Artists</span><span class="marquee-dot"></span>
+      <span>400 GSM Heavyweight Fleece</span><span class="marquee-dot"></span>
+      <span>@gsp.eklavya</span><span class="marquee-dot"></span>
+      <span>Archive 01 · First-Gen Drop</span><span class="marquee-dot"></span>
+      <span>Bakery Prasad &times; GSP</span><span class="marquee-dot"></span>
+      <span>Seen On Creators</span><span class="marquee-dot"></span>
+      <span>Open Call For Artists</span><span class="marquee-dot"></span>
+      <span>400 GSM Heavyweight Fleece</span><span class="marquee-dot"></span>
+      <span>@gsp.eklavya</span><span class="marquee-dot"></span>
+    </div>
+  </div>
+
+  <!-- 2. HOOK FIRST: Seen On Creators (live from Admin -> Featured Media) -->
+  <section class="social-sec reveal" id="seenOn" style="padding-top:52px;padding-bottom:36px;">
+    <div class="social-head">
+      <h2 class="social-title">Seen On Creators</h2>
+      <span class="social-sub">Reels &amp; Lookbooks</span>
+    </div>
+    <div class="influencer-grid" id="influencerGrid"></div>
+  </section>
+
+  <!-- 3. Community Hook: Worn By Scholars (live from Admin -> Featured Media) -->
+  <section class="social-sec reveal" id="community" style="padding-top:16px;padding-bottom:44px;">
+    <div class="social-head">
+      <h2 class="social-title">Worn By Scholars</h2>
+      <span class="social-sub" id="communityHandle">@gsp.eklavya</span>
+    </div>
+    <div class="customer-grid" id="customerGrid"></div>
+  </section>
+
+  <!-- 4. Quiet Filter Tabs -->
   <div class="filters reveal" id="catalog">
     <div class="f-tabs" id="catTabs">
       <button class="f-tab active" data-cat="all" onclick="setCat('all', this)">All</button>
@@ -574,18 +733,27 @@
     </div>
   </div>
 
-  <!-- 3. Pure Frameless 5-Col Gallery Grid -->
+  <!-- 5. Floating Frameless 5-Col Gallery Grid -->
   <main class="grid-wrap reveal">
     <div class="gallery-grid" id="galleryGrid"></div>
   </main>
 
-  <!-- 4. Editorial Duo -->
+  <!-- 6. Featured Artists (live from Admin -> Featured Media section='artist') -->
+  <section class="social-sec reveal" id="artists">
+    <div class="social-head">
+      <h2 class="social-title">Featured Artists</h2>
+      <span class="social-sub">Contributors &amp; Collaborators</span>
+    </div>
+    <div class="artist-grid" id="artistGrid"></div>
+  </section>
+
+  <!-- 7. Editorial Duo -->
   <section class="duo reveal">
-    <div class="duo-card" onclick="openQV('gsp-hoodies', 3)">
-      <img src="assets/merch/hoodie_gsp_obsidian_mind.jpg" alt="Sovereign Republic Hoodie" />
+    <div class="duo-card" onclick="openQV('gsp-hoodies', 1)">
+      <img src="assets/merch/hoodie_bp_2_eao.jpg" alt="Educate Agitate Organise Hoodie" />
       <div class="duo-shade"></div>
       <div class="duo-label">
-        <h3>Sovereign Republic</h3>
+        <h3>Educate. Agitate.</h3>
         <span>400 GSM Heavy Fleece</span>
       </div>
     </div>
@@ -599,22 +767,62 @@
     </div>
   </section>
 
-  <!-- 5. Influencer Features (live from Admin -> Featured Media) -->
-  <section class="social-sec reveal" id="seenOn">
-    <div class="social-head">
-      <h2 class="social-title">Seen On Creators</h2>
-      <span class="social-sub">Featured Reels &amp; Lookbooks</span>
-    </div>
-    <div class="influencer-grid" id="influencerGrid"></div>
-  </section>
+  <!-- 8. Open Call — Artist Submission & Collaboration Application -->
+  <section class="opencall-sec reveal" id="openCall">
+    <div class="oc-shell">
+      <div>
+        <div class="oc-eyebrow">Open Call · Issue 02</div>
+        <h2 class="oc-title">Contribute<br>Your Art.</h2>
+        <p class="oc-desc">
+          We commission illustrators, typographers, photographers, and printmakers creating sharp, scholarly, anti-caste visual culture. Submit your portfolio or pitch a drop — selected artists are credited, featured on the storefront, and paid per edition.
+        </p>
+        <a class="oc-email-link" href="mailto:hello@eklavyaindia.org?subject=Open%20Call%20—%20Artist%20Collaboration">
+          <span>&#9993;</span><span>hello@eklavyaindia.org</span>
+        </a>
+      </div>
 
-  <!-- 6. Customer Community Gallery (live from Admin -> Featured Media) -->
-  <section class="social-sec reveal" id="community">
-    <div class="social-head">
-      <h2 class="social-title">Worn By Scholars</h2>
-      <span class="social-sub" id="communityHandle">@gsp.eklavya</span>
+      <form class="oc-form" id="openCallForm" onsubmit="submitOpenCall(event)">
+        <input type="text" name="_hp" id="ocHp" style="display:none;" tabindex="-1" autocomplete="off" />
+        <div>
+          <label for="ocName">Full Name *</label>
+          <input id="ocName" required placeholder="Your name or studio" />
+        </div>
+        <div>
+          <label for="ocEmail">Email *</label>
+          <input id="ocEmail" type="email" required placeholder="you@studio.com" />
+        </div>
+        <div>
+          <label for="ocIg">Instagram Handle</label>
+          <input id="ocIg" placeholder="@yourhandle" />
+        </div>
+        <div>
+          <label for="ocDisc">Discipline</label>
+          <select id="ocDisc">
+            <option>Illustration / Pop Art</option>
+            <option>Typography / Poster</option>
+            <option>Apparel / Textile</option>
+            <option>Photography / Film</option>
+            <option>Mixed Media / Print</option>
+          </select>
+        </div>
+        <div class="oc-full">
+          <label for="ocPortfolio">Portfolio or Drive Link</label>
+          <input id="ocPortfolio" type="url" placeholder="https://instagram.com/... or Google Drive folder" />
+        </div>
+        <div class="oc-full">
+          <label for="ocPitch">Concept / Pitch *</label>
+          <textarea id="ocPitch" required placeholder="Tell us about your work, theme, or the merch piece you'd love to design..."></textarea>
+        </div>
+        <div class="oc-full" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <button type="submit" class="oc-submit" id="ocSubmitBtn">Submit Application &rarr;</button>
+          <span id="ocErr" style="font-size:0.78rem;color:#fca5a5;"></span>
+        </div>
+        <div class="oc-done" id="ocDone">
+          <h4>Application Received.</h4>
+          <p id="ocDoneMsg">Thank you for submitting to Open Call. Our curation team reviews entries weekly and replies via email.</p>
+        </div>
+      </form>
     </div>
-    <div class="customer-grid" id="customerGrid"></div>
   </section>
 
   <!-- 7. Closing Manifesto -->
@@ -857,6 +1065,12 @@
       { section:'customer', media_type:'image', media_url:'assets/merch/bookmark_gsp_5_phule.jpg', creator_handle:'gsp.eklavya', caption:'Die-Cut Phule Bookmark', product_id:'tasseled-bookmarks' }
     ];
 
+    const FALLBACK_ARTISTS = [
+      { section:'artist', media_type:'image', media_url:'assets/merch/diary_bp_2_phule.jpg', creator_name:'Bakery Prasad', creator_handle:'bakeryprasad', caption:'Siddhesh Gautam — Anti-caste pop art across totes, diaries, stickers & apparel.', product_id:'tote-bags' },
+      { section:'artist', media_type:'image', media_url:'assets/merch/keychain_gsp_3_rebels.jpg', creator_name:'Ajay Gaikwad', creator_handle:'gsp.eklavya', caption:'Archival halftone typography & collector keychain series.', product_id:'keychains' },
+      { section:'artist', media_type:'image', media_url:'assets/merch/hoodie_bp_4_1848.jpg', creator_name:'GSP Studio', creator_handle:'gsp.eklavya', caption:'Minimalist scholarly streetwear — 1848 Savitribai Phule & Ambedkarite editions.', product_id:'gsp-hoodies' }
+    ];
+
     let PRODUCTS = FALLBACK_PRODUCTS;
     let COUPONS = { FIRSTGEN10: 10, EKLAVYA20: 20 };
     let SETTINGS = { brand_name: 'GSP ARCHIVE', instagram_handle: 'gsp.eklavya', free_shipping_threshold: 999, flat_shipping_fee: 79, manifesto_quote: 'The mind is a sovereign republic — quietly, dangerously well-read.', hero_slides: FALLBACK_HERO };
@@ -929,37 +1143,54 @@
         grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 0;color:var(--ink-3);font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;">No pieces found</div>`;
         return;
       }
-      grid.innerHTML = flat.map(({ p, st, idx }) => {
+      grid.innerHTML = flat.map(({ p, st, idx }, cardI) => {
         const title = (st.name || p.name).split('—').pop().replace(/\(.*?\)/g,'').trim();
+        const dur = (5.6 + (cardI % 5) * 0.55).toFixed(2) + 's';
+        const delay = (-0.7 * (cardI % 7)).toFixed(2) + 's';
         return `
-          <article class="g-card" onclick="openQV('${p.id}', ${idx})">
-            <div class="g-media ${p.contain ? 'contain' : ''}" data-pid="${p.id}">
-              <img src="${st.img}" alt="${title}" loading="lazy" />
-              <div class="g-actions" onclick="event.stopPropagation()">
-                <button class="g-circle" onclick="quickAddOne('${p.id}', ${idx})" aria-label="Quick add">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </button>
-                <button class="g-circle" onclick="openQV('${p.id}', ${idx})" aria-label="View">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+          <article class="g-card" data-ci="${cardI}" style="--float-dur:${dur};--float-delay:${delay};" onclick="openQV('${p.id}', ${idx})">
+            <div class="g-float-wrap">
+              <div class="g-media ${p.contain ? 'contain' : ''}" data-pid="${p.id}">
+                <img src="${st.img}" alt="${title}" loading="lazy" />
+                <div class="g-actions" onclick="event.stopPropagation()">
+                  <button class="g-circle" onclick="quickAddOne('${p.id}', ${idx})" aria-label="Quick add">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </button>
+                  <button class="g-circle" onclick="openQV('${p.id}', ${idx})" aria-label="View">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
               </div>
-            </div>
-            <div class="g-meta">
-              <span class="g-cat">${p.name}</span>
-              <span class="g-title">${title}</span>
-              <span class="g-price">Rs. ${Number(p.price).toLocaleString('en-IN')}.00</span>
+              <div class="g-meta">
+                <span class="g-cat">${p.name}</span>
+                <span class="g-title">${title}</span>
+                <span class="g-price">Rs. ${Number(p.price).toLocaleString('en-IN')}.00</span>
+              </div>
             </div>
           </article>`;
       }).join('');
+      observeCards();
+    }
+
+    const cardIO = new IntersectionObserver((es) => {
+      es.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in-view');
+        else e.target.classList.remove('in-view');
+      });
+    }, { threshold: 0.08 });
+    function observeCards() {
+      document.querySelectorAll('#galleryGrid .g-card').forEach(el => cardIO.observe(el));
     }
 
     function renderSocial() {
       const infl = FEATURED.filter(f => f.section === 'influencer');
       const cust = FEATURED.filter(f => f.section === 'customer');
+      const arts = FEATURED.filter(f => f.section === 'artist');
       const iList = infl.length ? infl : FALLBACK_INFLUENCERS;
       const cList = cust.length ? cust : FALLBACK_CUSTOMERS;
+      const aList = arts.length ? arts : FALLBACK_ARTISTS;
 
-      document.getElementById('influencerGrid').innerHTML = iList.map((m, idx) => {
+      document.getElementById('influencerGrid').innerHTML = iList.map((m) => {
         const media = m.media_type === 'video'
           ? `<video src="${m.media_url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
           : `<img src="${m.media_url}" alt="${m.caption || ''}" loading="lazy" />`;
@@ -981,7 +1212,104 @@
           : `<img src="${m.media_url}" alt="${m.caption || ''}" loading="lazy" />`;
         return `<div class="cust-tile" onclick='openLB(${JSON.stringify(m).replace(/'/g,"&#39;")})'>${media}</div>`;
       }).join('');
+
+      const ag = document.getElementById('artistGrid');
+      if (ag) {
+        ag.innerHTML = aList.map(m => {
+          const media = m.media_type === 'video'
+            ? `<video src="${m.media_url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+            : `<img src="${m.media_url}" alt="${m.creator_name || ''}" loading="lazy" />`;
+          return `
+            <div class="artist-card" onclick='openLB(${JSON.stringify(m).replace(/'/g,"&#39;")})'>
+              ${media}
+              <div class="artist-shade"></div>
+              <span class="artist-pill">${m.media_type === 'video' ? '▶ Studio Reel' : 'Artist Feature'}</span>
+              <div class="artist-info">
+                <div class="artist-name">${(m.creator_name || 'Featured Artist').replace(/</g,'&lt;')}</div>
+                <div class="artist-handle">@${(m.creator_handle || 'gsp.eklavya').replace(/^@/,'')}</div>
+                ${m.caption ? `<div class="artist-bio">${String(m.caption).replace(/</g,'&lt;')}</div>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
+
+    async function submitOpenCall(e) {
+      e.preventDefault();
+      const btn = document.getElementById('ocSubmitBtn');
+      const err = document.getElementById('ocErr');
+      err.textContent = '';
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      try {
+        const res = await fetch('/api/artist-applications', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            _hp: document.getElementById('ocHp').value,
+            full_name: document.getElementById('ocName').value.trim(),
+            email: document.getElementById('ocEmail').value.trim(),
+            instagram_handle: document.getElementById('ocIg').value.trim(),
+            discipline: document.getElementById('ocDisc').value,
+            portfolio_url: document.getElementById('ocPortfolio').value.trim(),
+            pitch: document.getElementById('ocPitch').value.trim(),
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not submit application.');
+        document.getElementById('ocDone').style.display = 'block';
+        document.getElementById('ocDoneMsg').textContent = data.message || 'Submitted! We review Open Call entries weekly.';
+        e.target.reset();
+        toast('Application sent!');
+      } catch (ex) {
+        err.textContent = ex.message;
+      } finally {
+        btn.disabled = false; btn.innerHTML = 'Submit Application &rarr;';
+      }
+    }
+
+    // Silky Scroll Velocity Float & Hero Parallax Engine
+    (function startMotionEngine() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let lastY = window.scrollY, vel = 0, smoothVel = 0, wasMoving = false;
+      const bar = document.getElementById('scrollProgress');
+      const hero = document.getElementById('heroSlides');
+
+      function tick() {
+        const y = window.scrollY;
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (bar) bar.style.width = `${Math.min(100, (y / maxS) * 100)}%`;
+
+        // Smooth hero parallax
+        if (hero && y < window.innerHeight * 1.1) {
+          hero.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0)`;
+        }
+
+        // Scroll velocity physics (gentle silk float + micro tilt)
+        vel = y - lastY;
+        lastY = y;
+        smoothVel += (vel - smoothVel) * 0.14;
+        const clamped = Math.max(-24, Math.min(24, smoothVel));
+
+        if (Math.abs(clamped) > 0.08) {
+          wasMoving = true;
+          const cards = document.querySelectorAll('#galleryGrid .g-card.in-view');
+          cards.forEach((el, k) => {
+            const lane = (k % 5) - 2;
+            const shiftY = (clamped * (0.28 + Math.abs(lane) * 0.12)).toFixed(2);
+            const rot = (clamped * lane * 0.022).toFixed(3);
+            el.style.setProperty('--sv-y', `${shiftY}px`);
+            el.style.setProperty('--sv-r', `${rot}deg`);
+          });
+        } else if (wasMoving) {
+          wasMoving = false;
+          document.querySelectorAll('#galleryGrid .g-card').forEach((el) => {
+            el.style.setProperty('--sv-y', '0px');
+            el.style.setProperty('--sv-r', '0deg');
+          });
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
 
     function openLB(m) {
       document.getElementById('lbMediaWrap').innerHTML = m.media_type === 'video'

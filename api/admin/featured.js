@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'POST') {
       const b = parseBody(req);
-      const section = b.section === 'customer' ? 'customer' : 'influencer';
+      const section = ['influencer', 'customer', 'artist'].includes(b.section) ? b.section : 'influencer';
       const mediaType = b.media_type === 'video' ? 'video' : 'image';
       const mediaUrl = cleanStr(b.media_url, 1000);
       if (!mediaUrl) return res.status(400).json({ error: 'Photo or video URL is required.' });
@@ -48,7 +48,7 @@ module.exports = async function handler(req, res) {
       const id = cleanStr(b.id, 60);
       if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: 'Invalid ID.' });
       const patch = {};
-      if (b.section && ['influencer', 'customer'].includes(b.section)) patch.section = b.section;
+      if (b.section && ['influencer', 'customer', 'artist'].includes(b.section)) patch.section = b.section;
       if (b.caption !== undefined) patch.caption = cleanStr(b.caption, 240);
       if (b.creator_name !== undefined) patch.creator_name = cleanStr(b.creator_name, 80);
       if (b.creator_handle !== undefined) patch.creator_handle = cleanStr(b.creator_handle, 80).replace(/^@/, '');

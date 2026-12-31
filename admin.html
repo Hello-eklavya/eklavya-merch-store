@@ -485,7 +485,8 @@
         <button class="cms-tab active" data-tab="orders" onclick="switchTab('orders')">Orders</button>
         <button class="cms-tab" data-tab="products" onclick="switchTab('products')">Products &amp; Pricing</button>
         <button class="cms-tab" data-tab="discounts" onclick="switchTab('discounts')">Discounts</button>
-        <button class="cms-tab" data-tab="featured" onclick="switchTab('featured')">Influencers &amp; Customers</button>
+        <button class="cms-tab" data-tab="featured" onclick="switchTab('featured')">Creators &amp; Artists</button>
+        <button class="cms-tab" data-tab="applications" onclick="switchTab('applications')">Open Call</button>
         <button class="cms-tab" data-tab="settings" onclick="switchTab('settings')">Site Content</button>
       </nav>
 
@@ -614,7 +615,7 @@
         <div class="cms-card">
           <h3>Upload Influencer / Customer Photo or Video</h3>
           <form onsubmit="uploadFeaturedMedia(event)" class="cms-grid">
-            <div><label>Section *</label><select id="fmSection"><option value="influencer">Seen On Creators (Influencers)</option><option value="customer">Worn By Scholars (Customers)</option></select></div>
+            <div><label>Section *</label><select id="fmSection"><option value="influencer">Seen On Creators (Influencers)</option><option value="customer">Worn By Scholars (Customers)</option><option value="artist">Featured Artist (Merch Contributor)</option></select></div>
             <div><label>Creator / Customer Name</label><input id="fmName" placeholder="Optional name" /></div>
             <div><label>Instagram Handle</label><input id="fmHandle" placeholder="gsp.eklavya" /></div>
             <div><label>Link Product (optional)</label><select id="fmProduct"><option value="">— None —</option></select></div>
@@ -637,7 +638,23 @@
         </div>
       </div>
 
-      <!-- TAB 5: SITE CONTENT & HERO -->
+      <!-- TAB 5: OPEN CALL ARTIST APPLICATIONS -->
+      <div id="tab-applications" class="cms-panel">
+        <div class="cms-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">Artist Open Call Applications (<span id="appCount">0</span>)</h3>
+            <button class="btn btn-sm" onclick="loadApplications()">Refresh</button>
+          </div>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead><tr><th>Artist</th><th>Discipline</th><th>Portfolio / Handle</th><th>Concept Pitch</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="appsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: SITE CONTENT & HERO -->
       <div id="tab-settings" class="cms-panel">
         <div class="cms-card">
           <h3>Homepage &amp; Store Settings</h3>
@@ -1351,6 +1368,7 @@
       if (tab === 'products') loadProducts();
       if (tab === 'discounts') loadCoupons();
       if (tab === 'featured') { loadProducts().then(() => loadFeatured()); }
+      if (tab === 'applications') loadApplications();
       if (tab === 'settings') loadSettings();
     }
 
@@ -1496,7 +1514,7 @@
         <div class="media-card">
           ${m.media_type === 'video' ? `<video src="${esc(m.media_url)}" controls muted playsinline></video>` : `<img src="${esc(m.media_url)}" alt="" />`}
           <div class="media-card-body">
-            <div><strong>${m.section === 'influencer' ? 'Creator' : 'Customer'}</strong> · @${esc(m.creator_handle || 'gsp.eklavya')}</div>
+            <div><strong>${m.section === 'influencer' ? 'Creator' : (m.section === 'artist' ? 'Artist' : 'Customer')}</strong> · @${esc(m.creator_handle || 'gsp.eklavya')}</div>
             <div class="muted">${esc(m.caption || '')}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
               <label style="display:inline-flex;align-items:center;gap:4px;margin:0;text-transform:none;"><input type="checkbox" ${m.featured ? 'checked' : ''} onchange="toggleFeatured('${m.id}', this.checked)" /> Featured</label>
@@ -1545,6 +1563,54 @@
       if (!confirm('Remove this featured media?')) return;
       await fetch(`/api/admin/featured?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() });
       toast('Removed'); loadFeatured();
+    }
+
+    // --- OPEN CALL ARTIST APPLICATIONS ---
+    async function loadApplications() {
+      const res = await fetch('/api/admin/applications', { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(data.error || 'Failed to load applications');
+      const list = data.applications || [];
+      document.getElementById('appCount').textContent = list.length;
+      const body = document.getElementById('appsBody');
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h3>No submissions yet</h3><p>Artists who apply through the Open Call section on the store will appear here.</p></div></td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(a => `
+        <tr>
+          <td>
+            <strong>${esc(a.full_name)}</strong>
+            <div class="muted">${esc(a.email)}</div>
+            <div class="subtle">${esc(fmtDate(a.created_at))}</div>
+          </td>
+          <td><span class="badge b-confirmed">${esc(a.discipline || 'Art')}</span></td>
+          <td>
+            ${a.instagram_handle ? `<div class="mono">@${esc(a.instagram_handle)}</div>` : ''}
+            ${a.portfolio_url ? `<a href="${esc(a.portfolio_url)}" target="_blank" rel="noopener" style="color:var(--brand-maroon);text-decoration:underline;font-size:0.76rem;">Open Portfolio &#8599;</a>` : '<span class="subtle">—</span>'}
+          </td>
+          <td style="max-width:300px;white-space:pre-wrap;font-size:0.8rem;">${esc(a.pitch)}</td>
+          <td>
+            <select style="padding:5px 8px;border:1px solid var(--border-strong);border-radius:6px;font-size:0.76rem;" onchange="patchApp('${esc(a.id)}', this.value)">
+              ${['new','reviewing','accepted','archived'].map(s => `<option value="${s}" ${a.status === s ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}
+            </select>
+          </td>
+          <td style="white-space:nowrap;">
+            <a class="btn btn-sm" href="mailto:${esc(a.email)}?subject=${encodeURIComponent('GSP Open Call — ' + a.full_name)}">Email</a>
+            <button class="btn btn-sm" style="color:#b91c1c;" onclick="deleteApp('${esc(a.id)}')">Del</button>
+          </td>
+        </tr>`).join('');
+    }
+    async function patchApp(id, status) {
+      const res = await fetch('/api/admin/applications', { method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ id, status }) });
+      if (!res.ok) return toast('Update failed');
+      toast('Status updated');
+    }
+    async function deleteApp(id) {
+      if (!confirm('Delete this artist application?')) return;
+      const res = await fetch(`/api/admin/applications?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() });
+      if (!res.ok) return toast('Delete failed');
+      toast('Deleted'); loadApplications();
     }
 
     // --- SITE SETTINGS ---
