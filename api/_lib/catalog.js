@@ -11,19 +11,36 @@ const DEFAULT_COUPONS = {
 
 const CATALOG = [
       {
+        id: 'gsp-hoodies',
+        name: 'GSP Heavyweight Hoodie',
+        category: 'apparel',
+        categoryLabel: 'Apparel · 400 GSM Fleece',
+        price: 1499,
+        mrp: 1899,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        desc: '400 GSM drop-shoulder combed fleece. Minimal scholarly editions with subtle @gsp.eklavya hem mark.',
+        styles: [
+          { id: 'hoodie-oat', name: 'Oatmeal — First-Gen Scholar (Front & Back)', theme: 'gsp', color: '#dcd2c0', img: 'assets/merch/hoodie_gsp_oat_front.jpg', backImg: 'assets/merch/hoodie_gsp_oat_back.jpg' },
+          { id: 'hoodie-charcoal', name: 'Acid Charcoal — Global Scholars', theme: 'gsp', color: '#3b3d40', img: 'assets/merch/hoodie_gsp_charcoal_globe.jpg' },
+          { id: 'hoodie-savitribai', name: 'Slate — Savitribai Phule (1848)', theme: 'reformers', color: '#6b727a', img: 'assets/merch/hoodie_gsp_slate_savitribai.jpg' },
+          { id: 'hoodie-obsidian', name: 'Obsidian — Sovereign Republic', theme: 'thought', color: '#1b1b1d', img: 'assets/merch/hoodie_gsp_obsidian_mind.jpg' }
+        ]
+      },
+      {
         id: 'oversized-tees',
-        name: 'Eklavya Oversized Graphic Tee',
+        name: 'GSP Oversized Graphic Tee',
         category: 'apparel',
         categoryLabel: 'Apparel · 240 GSM Combed Cotton',
         price: 699,
         mrp: 899,
         sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-        desc: '240 GSM drop-shoulder oversized tee with matte archival screen prints.',
+        desc: '240 GSM drop-shoulder boxy tee with matte editorial prints and subtle @gsp.eklavya hem mark.',
         styles: [
-          { id: 'tee-gsp', name: 'Cream — Global Scholars Program', theme: 'gsp', color: '#f3ebd8', img: 'assets/merch/tee_s1_gsp.jpg' },
-          { id: 'tee-reformers', name: 'Washed Black — Radical Reformers', theme: 'reformers', color: '#2b2c2e', img: 'assets/merch/tee_s2_reformers.jpg' },
-          { id: 'tee-thought', name: 'Forest Green — Eklavya Icon & Thought', theme: 'thought', color: '#214533', img: 'assets/merch/tee_s3_thought.jpg' },
-          { id: 'tee-aim', name: 'Charcoal Black — Ultimate Aim Crest', theme: 'thought', color: '#1f2022', img: 'assets/merch/tee_s4_aim.jpg' }
+          { id: 'tee-mind', name: 'Charcoal — Cultivate The Mind', theme: 'gsp', color: '#3c3e40', img: 'assets/merch/tee_gsp_charcoal_mind.jpg' },
+          { id: 'tee-savitribai', name: 'Bone — First Rebellion (1848)', theme: 'reformers', color: '#ece5d8', img: 'assets/merch/tee_gsp_bone_savitribai.jpg' },
+          { id: 'tee-global', name: 'Forest Pine — Global Scholars', theme: 'gsp', color: '#264435', img: 'assets/merch/tee_gsp_pine_global.jpg' },
+          { id: 'tee-preamble', name: 'Stone Slate — Preamble Archive', theme: 'reformers', color: '#8f9294', img: 'assets/merch/tee_gsp_slate_preamble.jpg' },
+          { id: 'tee-library', name: 'Taupe — Borrow Books. Return Ideas.', theme: 'thought', color: '#6e6055', img: 'assets/merch/tee_gsp_taupe_library.jpg' }
         ]
       },
       {
